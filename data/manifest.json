@@ -1,0 +1,90 @@
+[
+  {
+    "slug": "ldhtf",
+    "title": "中华人民共和国劳动合同法",
+    "doc_no": "主席令第六十五号",
+    "version": "2012年修正",
+    "effective_date": "2013-07-01",
+    "source_url": "https://flk.npc.gov.cn/detail?title=%E4%B8%AD%E5%8D%8E%E4%BA%BA%E6%B0%91%E5%85%B1%E5%92%8C%E5%9B%BD%E5%8A%B3%E5%8A%A8%E5%90%88%E5%90%8C%E6%B3%95&id=2c909fdd678bf17901678bf74d7106b3",
+    "downloaded_at": "2026-11-25",
+    "article_count": 98,
+    "status": "ok"
+  },
+  {
+    "slug": "ldf",
+    "title": "中华人民共和国劳动法",
+    "doc_no": "主席令第二十八号",
+    "version": "2018年修正",
+    "effective_date": "2018-12-29",
+    "source_url": "https://flk.npc.gov.cn/detail?title=%E4%B8%AD%E5%8D%8E%E4%BA%BA%E6%B0%91%E5%85%B1%E5%92%8C%E5%9B%BD%E5%8A%B3%E5%8A%A8%E6%B3%95&id=ff8080816f135f46016f20f16ee11737",
+    "downloaded_at": "2026-11-25",
+    "article_count": 107,
+    "status": "ok"
+  },
+  {
+    "slug": "ldhtf_ssl",
+    "title": "中华人民共和国劳动合同法实施条例",
+    "doc_no": "国务院令第535号",
+    "version": "2008年公布",
+    "effective_date": "2008-09-18",
+    "source_url": "https://flk.npc.gov.cn/detail?title=%E4%B8%AD%E5%8D%8E%E4%BA%BA%E6%B0%91%E5%85%B1%E5%92%8C%E5%9B%BD%E5%8A%B3%E5%8A%A8%E5%90%88%E5%90%8C%E6%B3%95%E5%AE%9E%E6%96%BD%E6%9D%A1%E4%BE%8B&id=ff8080816f3cbb3c016f40927caf049c",
+    "downloaded_at": "2026-11-25",
+    "article_count": 38,
+    "status": "ok"
+  },
+  {
+    "slug": "ldzytjzcf",
+    "title": "中华人民共和国劳动争议调解仲裁法",
+    "doc_no": "主席令第八十号",
+    "version": "2007年通过",
+    "effective_date": "2008-05-01",
+    "source_url": "https://flk.npc.gov.cn/detail?title=%E4%B8%AD%E5%8D%8E%E4%BA%BA%E6%B0%91%E5%85%B1%E5%92%8C%E5%9B%BD%E5%8A%B3%E5%8A%A8%E4%BA%89%E8%AE%AE%E8%B0%83%E8%A7%A3%E4%BB%B2%E8%A3%81%E6%B3%95&id=2c909fdd678bf17901678bf64f28039d",
+    "downloaded_at": "2026-11-25",
+    "article_count": 54,
+    "status": "ok"
+  },
+  {
+    "slug": "jieshi1",
+    "title": "最高人民法院关于审理劳动争议案件适用法律问题的解释（一）",
+    "doc_no": "法释〔2020〕26号",
+    "version": "2020年制定",
+    "effective_date": "2021-01-01",
+    "source_url": "https://flk.npc.gov.cn/detail?title=%E6%9C%80%E9%AB%98%E4%BA%BA%E6%B0%91%E6%B3%95%E9%99%A2%E5%85%B3%E4%BA%8E%E5%AE%A1%E7%90%86%E5%8A%B3%E5%8A%A8%E4%BA%89%E8%AE%AE%E6%A1%88%E4%BB%B6%E9%80%82%E7%94%A8%E6%B3%95%E5%BE%8B%E9%97%AE%E9%A2%98%E7%9A%84%E8%A7%A3%E9%87%8A%EF%BC%88%E4%B8%80%EF%BC%89&id=ff80808177e75f88017800739d621b12",
+    "downloaded_at": "2026-11-25",
+    "article_count": 54,
+    "status": "ok"
+  },
+  {
+    "slug": "jieshi2",
+    "title": "最高人民法院关于审理劳动争议案件适用法律问题的解释（二）",
+    "doc_no": "法释〔2025〕12号",
+    "version": "2025年制定",
+    "effective_date": "2025-09-01",
+    "source_url": "https://flk.npc.gov.cn/detail?title=%E6%9C%80%E9%AB%98%E4%BA%BA%E6%B0%91%E6%B3%95%E9%99%A2%E5%85%B3%E4%BA%8E%E5%AE%A1%E7%90%86%E5%8A%B3%E5%8A%A8%E4%BA%89%E8%AE%AE%E6%A1%88%E4%BB%B6%E9%80%82%E7%94%A8%E6%B3%95%E5%BE%8B%E9%97%AE%E9%A2%98%E7%9A%84%E8%A7%A3%E9%87%8A%EF%BC%88%E4%BA%8C%EF%BC%89&id=ff80818198a7eafa0199329bcc11687f",
+    "downloaded_at": "2026-11-25",
+    "article_count": 21,
+    "status": "ok"
+  },
+  {
+    "slug": "shbxf",
+    "title": "中华人民共和国社会保险法",
+    "doc_no": "主席令第三十五号",
+    "version": "2018年修正",
+    "effective_date": "2018-12-29",
+    "source_url": "https://flk.npc.gov.cn/detail?title=%E4%B8%AD%E5%8D%8E%E4%BA%BA%E6%B0%91%E5%85%B1%E5%92%8C%E5%9B%BD%E7%A4%BE%E4%BC%9A%E4%BF%9D%E9%99%A9%E6%B3%95&id=ff8080816f135f46016f210989b9179a",
+    "downloaded_at": "2026-11-25",
+    "article_count": 98,
+    "status": "ok"
+  },
+  {
+    "slug": "gsbxtl",
+    "title": "工伤保险条例",
+    "doc_no": "国务院令第375号",
+    "version": "2010年修订",
+    "effective_date": "2011-01-01",
+    "source_url": "https://flk.npc.gov.cn/detail?title=%E5%B7%A5%E4%BC%A4%E4%BF%9D%E9%99%A9%E6%9D%A1%E4%BE%8B&id=ff8080816f3cbb3c016f40d5bc0f0659",
+    "downloaded_at": "2026-11-25",
+    "article_count": 67,
+    "status": "ok"
+  }
+]
