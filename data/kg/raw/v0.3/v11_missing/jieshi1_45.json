@@ -1,0 +1,52 @@
+{
+  "model": "deepseek-flash",
+  "called_at": "2026-11-26T07:25:51+00:00",
+  "prompt_hash": "98fb1d26781d68aec3a5782d3c63ea5b29c61886bd41ad3dbd36358c0a4cac8d",
+  "request": {
+    "model": "deepseek-flash",
+    "temperature": 0,
+    "thinking": {
+      "type": "disabled"
+    },
+    "response_format": {
+      "type": "json_object"
+    },
+    "max_tokens": 4096,
+    "messages": [
+      {
+        "role": "user",
+        "content": "任务：检查法条中下列尚未抽到的类别 法律后果。只补明确且具体的条件或法律后果。若法条只表达宗旨、范围、原则，或没有明确触发条件、权利、义务或责任，返回相应空数组。不要把义务主体自身、条号、重述结果或同义循环当作条件。完整表达原文明示的关键触发事实或具体法律后果。只用给定法条。\n\n只返回 JSON 对象，键限 consequences，值为数组。每条填写 name、paragraph（整数）、item（整数，无项为 null）、evidence（逐字连续原文，同款同项）。situations 另填 actors，consequences 另填 bearers、polarity（positive 或 negative）。主体属性为非空数组，只能从 用人单位、劳动者、用工单位、劳务派遣单位、发包或被挂靠单位、工伤保险基金、失业保险基金、其他社会保险基金、劳动行政部门、社会保险经办机构、社会保险费征收机构、仲裁机构、人民法院、其他 选择。\n情形名为主体加具体行为或状态，最多 24 字。后果名为承担方加具体动作和对象，最多 20 字，统一肯定式，否定或禁止放在 polarity=negative。不要把罚款等不利后果标为 negative。名称用简体，不以“的”“等”结尾，数字仅在构成要件或分档需要时保留。\n\n法条原文\n【第1款】\n用人单位有下列情形之一，迫使劳动者提出解除劳动合同的，用人单位应当支付劳动者的劳动报酬和经济补偿，并可支付赔偿金：\n（一）以暴力、威胁或者非法限制人身自由的手段强迫劳动的；\n（二）未按照劳动合同约定支付劳动报酬或者提供劳动条件的；\n（三）克扣或者无故拖欠劳动者工资的；\n（四）拒不支付劳动者延长工作时间工资报酬的；\n（五）低于当地最低工资标准支付劳动者工资的。\n"
+      }
+    ]
+  },
+  "response": {
+    "id": "8ba40d28-9ee0-45e1-ad87-4c033a3d73a7",
+    "object": "chat.completion",
+    "created": 1795677949,
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"consequences\":[{\"name\":\"用人单位支付劳动报酬和经济补偿\",\"paragraph\":1,\"item\":null,\"evidence\":\"用人单位应当支付劳动者的劳动报酬和经济补偿，并可支付赔偿金\",\"bearers\":[\"用人单位\"],\"polarity\":\"positive\"}]}"
+        },
+        "logprobs": null,
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 417,
+      "completion_tokens": 52,
+      "total_tokens": 469,
+      "prompt_tokens_details": {
+        "cached_tokens": 256
+      },
+      "prompt_cache_hit_tokens": 256,
+      "prompt_cache_miss_tokens": 161
+    },
+    "system_fingerprint": "bc19ba97cbe016479903222bb1578db6"
+  },
+  "attempts": 1,
+  "request_errors": []
+}

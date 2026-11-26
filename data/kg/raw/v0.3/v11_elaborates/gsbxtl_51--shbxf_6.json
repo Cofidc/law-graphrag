@@ -1,0 +1,52 @@
+{
+  "model": "deepseek-flash",
+  "called_at": "2026-11-26T07:24:55+00:00",
+  "prompt_hash": "d806b206aa565735e28f8605a2c8dd7962e59370af02f5589c8b58d59b352bf3",
+  "request": {
+    "model": "deepseek-flash",
+    "temperature": 0,
+    "thinking": {
+      "type": "disabled"
+    },
+    "response_format": {
+      "type": "json_object"
+    },
+    "max_tokens": 1024,
+    "messages": [
+      {
+        "role": "user",
+        "content": "复核固定方向 A → B 是否应保留 ELABORATES（A 细化 B）。B 必须是对同一具体事项作出规定的条文，不能是总则性原则条文。即使 B 在总则章，只要 B 已明确规定同一具体事项，仍可保留。A 必须为 B 已有的具体权利、义务、程序或标准提供可以指出的执行细节。仅同主题、列举劳动权利、适用范围、基本原则，或把计算规则当成 entitlement（是否应当给付）的细化，一律拒绝。两条规定仅相邻、关联或反方向才成立，也拒绝。无显式引用才保留。\n返回 JSON 对象，relation 只能是 ELABORATES 或 NONE，confidence 为 0 到 1 的数字，reason 用中文说明关键对应点或拒绝原因。\n\nA 《工伤保险条例》第五十一条 第六章 监督管理\n【第1款】\n社会保险行政部门依法对工伤保险费的征缴和工伤保险基金的支付情况进行监督检查。\n【第2款】\n财政部门和审计机关依法对工伤保险基金的收支、管理情况进行监督。\n\nB 《社会保险法》第六条 第一章 总则\n【第1款】\n国家对社会保险基金实行严格监管。\n【第2款】\n国务院和省、自治区、直辖市人民政府建立健全社会保险基金监督管理制度，保障社会保险基金安全、有效运行。\n【第3款】\n县级以上人民政府采取措施，鼓励和支持社会各方面参与社会保险基金的监督。\n"
+      }
+    ]
+  },
+  "response": {
+    "id": "9f3bcc6a-9542-435e-8726-9c80c73ee048",
+    "object": "chat.completion",
+    "created": 1795677893,
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"type\":\"json_object\",\"relation\":\"NONE\",\"confidence\":0.95,\"reason\":\"B为总则性监管原则条款，仅概括规定严格监管、建立制度及鼓励社会监督，未对同一具体事项作出明确规定；A虽涉及工伤保险基金监督，但属于具体部门监督检查职责，B未提供可指出的执行细节对应，不构成细化关系。\"}"
+        },
+        "logprobs": null,
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 321,
+      "completion_tokens": 79,
+      "total_tokens": 400,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 321
+    },
+    "system_fingerprint": "bc19ba97cbe016479903222bb1578db6"
+  },
+  "attempts": 1,
+  "request_errors": []
+}

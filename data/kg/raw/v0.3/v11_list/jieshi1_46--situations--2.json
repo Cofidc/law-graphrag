@@ -1,0 +1,52 @@
+{
+  "model": "deepseek-flash",
+  "called_at": "2026-11-26T07:24:45+00:00",
+  "prompt_hash": "ef4d3bf3983055fc8280fe235fbda85a565e81ae4a7656f5ab57933b80fcbe1d",
+  "request": {
+    "model": "deepseek-flash",
+    "temperature": 0,
+    "thinking": {
+      "type": "disabled"
+    },
+    "response_format": {
+      "type": "json_object"
+    },
+    "max_tokens": 4096,
+    "messages": [
+      {
+        "role": "user",
+        "content": "任务：只补抽下列法条指定款项中的 适用情形。只用所给法条原文，禁止引用其他条文或补写原文未明确规定的内容。\n逐项检查 第2款第3项、第2款第4项、第2款第5项。每个指定款项单独列出，确无此类内容就不返回该项。已有部分覆盖时，只返回提示中标明的遗漏含义：各指定项的独立含义。\n\n只返回 JSON 对象，键为 \"situations\"，值为数组。每条填写 name、paragraph（整数）、item（整数，无项为 null）、evidence（该款该项的逐字连续原文）、actors。每项通常一条，同一独立含义只返回一次。\n情形名为主体加具体行为或状态，最多 24 字。后果名为承担方加具体动作和对象，最多 20 字，统一肯定式，否定或禁止放在 polarity=negative。不要把罚款等不利后果标为 negative。名称用简体，不以“的”“等”结尾，数字仅在构成要件或分档需要时保留。主体属性为非空数组，取值只能从 用人单位、劳动者、用工单位、劳务派遣单位、发包或被挂靠单位、工伤保险基金、失业保险基金、其他社会保险基金、劳动行政部门、社会保险经办机构、社会保险费征收机构、仲裁机构、人民法院、其他 选择。\n\n法条原文\n【第1款】\n劳动者非因本人原因从原用人单位被安排到新用人单位工作，原用人单位未支付经济补偿，劳动者依据劳动合同法第三十八条规定与新用人单位解除劳动合同，或者新用人单位向劳动者提出解除、终止劳动合同，在计算支付经济补偿或赔偿金的工作年限时，劳动者请求把在原用人单位的工作年限合并计算为新用人单位工作年限的，人民法院应予支持。\n【第2款】\n用人单位符合下列情形之一的，应当认定属于“劳动者非因本人原因从原用人单位被安排到新用人单位工作”：\n（一）劳动者仍在原工作场所、工作岗位工作，劳动合同主体由原用人单位变更为新用人单位；\n（二）用人单位以组织委派或任命形式对劳动者进行工作调动；\n（三）因用人单位合并、分立等原因导致劳动者工作调动；\n（四）用人单位及其关联企业与劳动者轮流订立劳动合同；\n（五）其他合理情形。\n"
+      }
+    ]
+  },
+  "response": {
+    "id": "41b66c0d-bbf5-4731-a878-e370cb1274d9",
+    "object": "chat.completion",
+    "created": 1795677883,
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"situations\":[{\"name\":\"用人单位合并分立致劳动者工作调动\",\"paragraph\":2,\"item\":3,\"evidence\":\"因用人单位合并、分立等原因导致劳动者工作调动\",\"actors\":[\"用人单位\",\"劳动者\"]},{\"name\":\"用人单位及关联企业轮流订立劳动合同\",\"paragraph\":2,\"item\":4,\"evidence\":\"用人单位及其关联企业与劳动者轮流订立劳动合同\",\"actors\":[\"用人单位\",\"劳动者\"]},{\"name\":\"其他合理情形\",\"paragraph\":2,\"item\":5,\"evidence\":\"其他合理情形\",\"actors\":[\"用人单位\",\"劳动者\"]}]}"
+        },
+        "logprobs": null,
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 498,
+      "completion_tokens": 111,
+      "total_tokens": 609,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 370
+    },
+    "system_fingerprint": "bc19ba97cbe016479903222bb1578db6"
+  },
+  "attempts": 1,
+  "request_errors": []
+}

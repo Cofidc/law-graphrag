@@ -1,0 +1,52 @@
+{
+  "model": "deepseek-flash",
+  "called_at": "2026-11-26T07:24:53+00:00",
+  "prompt_hash": "2b68b8b799b171c48b62f65d7341f610319b22b50a4dd0455b89c169d73aee2b",
+  "request": {
+    "model": "deepseek-flash",
+    "temperature": 0,
+    "thinking": {
+      "type": "disabled"
+    },
+    "response_format": {
+      "type": "json_object"
+    },
+    "max_tokens": 1024,
+    "messages": [
+      {
+        "role": "user",
+        "content": "复核固定方向 A → B 是否应保留 ELABORATES（A 细化 B）。B 必须是对同一具体事项作出规定的条文，不能是总则性原则条文。即使 B 在总则章，只要 B 已明确规定同一具体事项，仍可保留。A 必须为 B 已有的具体权利、义务、程序或标准提供可以指出的执行细节。仅同主题、列举劳动权利、适用范围、基本原则，或把计算规则当成 entitlement（是否应当给付）的细化，一律拒绝。两条规定仅相邻、关联或反方向才成立，也拒绝。无显式引用才保留。\n返回 JSON 对象，relation 只能是 ELABORATES 或 NONE，confidence 为 0 到 1 的数字，reason 用中文说明关键对应点或拒绝原因。\n\nA 《劳动争议解释（一）》第四十四条 \n【第1款】\n因用人单位作出的开除、除名、辞退、解除劳动合同、减少劳动报酬、计算劳动者工作年限等决定而发生的劳动争议，用人单位负举证责任。\n\nB 《劳动争议调解仲裁法》第六条 第一章 总则\n【第1款】\n发生劳动争议，当事人对自己提出的主张，有责任提供证据。与争议事项有关的证据属于用人单位掌握管理的，用人单位应当提供；用人单位不提供的，应当承担不利后果。\n"
+      }
+    ]
+  },
+  "response": {
+    "id": "3e73c26d-16f6-4ecb-a09a-e9c61389001d",
+    "object": "chat.completion",
+    "created": 1795677891,
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"type\":\"json_object\",\"relation\":\"ELABORATES\",\"confidence\":0.82,\"reason\":\"A对B第1款中用人单位提供其掌握管理证据的义务作出了具体化：明确在开除、除名、辞退、解除劳动合同、减少劳动报酬、计算工作年限等特定争议中，举证责任由用人单位承担，属于对同一举证责任事项的执行细节细化，且B虽在总则章但已规定同一具体事项，故保留。\"}"
+        },
+        "logprobs": null,
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 304,
+      "completion_tokens": 98,
+      "total_tokens": 402,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 304
+    },
+    "system_fingerprint": "bc19ba97cbe016479903222bb1578db6"
+  },
+  "attempts": 1,
+  "request_errors": []
+}

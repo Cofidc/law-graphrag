@@ -1,0 +1,52 @@
+{
+  "model": "deepseek-flash",
+  "called_at": "2026-11-26T07:24:49+00:00",
+  "prompt_hash": "f973e0d58c184e2980347eb7ebce8c7f0a313d7e4829d934dcea57663085fb9c",
+  "request": {
+    "model": "deepseek-flash",
+    "temperature": 0,
+    "thinking": {
+      "type": "disabled"
+    },
+    "response_format": {
+      "type": "json_object"
+    },
+    "max_tokens": 1024,
+    "messages": [
+      {
+        "role": "user",
+        "content": "复核固定方向 A → B 是否应保留 ELABORATES（A 细化 B）。B 必须是对同一具体事项作出规定的条文，不能是总则性原则条文。即使 B 在总则章，只要 B 已明确规定同一具体事项，仍可保留。A 必须为 B 已有的具体权利、义务、程序或标准提供可以指出的执行细节。仅同主题、列举劳动权利、适用范围、基本原则，或把计算规则当成 entitlement（是否应当给付）的细化，一律拒绝。两条规定仅相邻、关联或反方向才成立，也拒绝。无显式引用才保留。\n返回 JSON 对象，relation 只能是 ELABORATES 或 NONE，confidence 为 0 到 1 的数字，reason 用中文说明关键对应点或拒绝原因。\n\nA 《劳动合同法》第六十四条 第五章 特别规定\n【第1款】\n被派遣劳动者有权在劳务派遣单位或者用工单位依法参加或者组织工会，维护自身的合法权益。\n\nB 《劳动法》第七条 第一章 总则\n【第1款】\n劳动者有权依法参加和组织工会。\n【第2款】\n工会代表和维护劳动者的合法权益，依法独立自主地开展活动。\n"
+      }
+    ]
+  },
+  "response": {
+    "id": "5e144212-50db-4c42-a197-428d0605dd06",
+    "object": "chat.completion",
+    "created": 1795677887,
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"relation\":\"NONE\",\"confidence\":0.95,\"reason\":\"B是《劳动法》总则中关于劳动者参加和组织工会权利及工会职责的原则性规定，未针对劳务派遣这一具体事项作出规定；A虽涉及被派遣劳动者参加工会的具体主体选择，但B并未就同一具体事项设定可指出的执行细节，二者仅为同主题（工会权利）的一般与特别关系，不构成A对B的细化。\"}"
+        },
+        "logprobs": null,
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 282,
+      "completion_tokens": 94,
+      "total_tokens": 376,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 282
+    },
+    "system_fingerprint": "bc19ba97cbe016479903222bb1578db6"
+  },
+  "attempts": 1,
+  "request_errors": []
+}

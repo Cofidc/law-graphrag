@@ -1,0 +1,52 @@
+{
+  "model": "deepseek-flash",
+  "called_at": "2026-11-26T07:24:55+00:00",
+  "prompt_hash": "4f53c7f8761abb49f7a6675790303bbfc58add3f1f42402e0ce98db3b32c0d14",
+  "request": {
+    "model": "deepseek-flash",
+    "temperature": 0,
+    "thinking": {
+      "type": "disabled"
+    },
+    "response_format": {
+      "type": "json_object"
+    },
+    "max_tokens": 1024,
+    "messages": [
+      {
+        "role": "user",
+        "content": "复核固定方向 A → B 是否应保留 ELABORATES（A 细化 B）。B 必须是对同一具体事项作出规定的条文，不能是总则性原则条文。即使 B 在总则章，只要 B 已明确规定同一具体事项，仍可保留。A 必须为 B 已有的具体权利、义务、程序或标准提供可以指出的执行细节。仅同主题、列举劳动权利、适用范围、基本原则，或把计算规则当成 entitlement（是否应当给付）的细化，一律拒绝。两条规定仅相邻、关联或反方向才成立，也拒绝。无显式引用才保留。\n返回 JSON 对象，relation 只能是 ELABORATES 或 NONE，confidence 为 0 到 1 的数字，reason 用中文说明关键对应点或拒绝原因。\n\nA 《工伤保险条例》第五十三条 第六章 监督管理\n【第1款】\n工会组织依法维护工伤职工的合法权益，对用人单位的工伤保险工作实行监督。\n\nB 《社会保险法》第九条 第一章 总则\n【第1款】\n工会依法维护职工的合法权益，有权参与社会保险重大事项的研究，参加社会保险监督委员会，对与职工社会保险权益有关的事项进行监督。\n"
+      }
+    ]
+  },
+  "response": {
+    "id": "2d2e24d3-4de1-425c-9fd3-9b7396e1e8de",
+    "object": "chat.completion",
+    "created": 1795677893,
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"relation\": \"NONE\", \"confidence\": 0.9, \"reason\": \"B 是总则性、概括性的工会监督权规定，未对同一具体事项作出规定；A 虽涉及工会监督工伤保险，但 B 并未给出可指出的具体执行细节（如程序、标准、权利义务），二者仅为同主题的概括与具体领域关系，不构成 A 细化 B。\"}"
+        },
+        "logprobs": null,
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 280,
+      "completion_tokens": 87,
+      "total_tokens": 367,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 280
+    },
+    "system_fingerprint": "bc19ba97cbe016479903222bb1578db6"
+  },
+  "attempts": 1,
+  "request_errors": []
+}

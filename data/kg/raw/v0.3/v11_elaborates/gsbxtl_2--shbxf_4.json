@@ -1,0 +1,52 @@
+{
+  "model": "deepseek-flash",
+  "called_at": "2026-11-26T07:24:56+00:00",
+  "prompt_hash": "89eca355662612a4b489389e9da5e247bc26a47e1cfd496c7562ec230158b895",
+  "request": {
+    "model": "deepseek-flash",
+    "temperature": 0,
+    "thinking": {
+      "type": "disabled"
+    },
+    "response_format": {
+      "type": "json_object"
+    },
+    "max_tokens": 1024,
+    "messages": [
+      {
+        "role": "user",
+        "content": "复核固定方向 A → B 是否应保留 ELABORATES（A 细化 B）。B 必须是对同一具体事项作出规定的条文，不能是总则性原则条文。即使 B 在总则章，只要 B 已明确规定同一具体事项，仍可保留。A 必须为 B 已有的具体权利、义务、程序或标准提供可以指出的执行细节。仅同主题、列举劳动权利、适用范围、基本原则，或把计算规则当成 entitlement（是否应当给付）的细化，一律拒绝。两条规定仅相邻、关联或反方向才成立，也拒绝。无显式引用才保留。\n返回 JSON 对象，relation 只能是 ELABORATES 或 NONE，confidence 为 0 到 1 的数字，reason 用中文说明关键对应点或拒绝原因。\n\nA 《工伤保险条例》第二条 第一章 总则\n【第1款】\n中华人民共和国境内的企业、事业单位、社会团体、民办非企业单位、基金会、律师事务所、会计师事务所等组织和有雇工的个体工商户(以下称用人单位)应当依照本条例规定参加工伤保险，为本单位全部职工或者雇工(以下称职工)缴纳工伤保险费。\n【第2款】\n中华人民共和国境内的企业、事业单位、社会团体、民办非企业单位、基金会、律师事务所、会计师事务所等组织的职工和个体工商户的雇工，均有依照本条例的规定享受工伤保险待遇的权利。\n\nB 《社会保险法》第四条 第一章 总则\n【第1款】\n中华人民共和国境内的用人单位和个人依法缴纳社会保险费，有权查询缴费记录、个人权益记录，要求社会保险经办机构提供社会保险咨询等相关服务。\n【第2款】\n个人依法享受社会保险待遇，有权监督本单位为其缴费情况。\n"
+      }
+    ]
+  },
+  "response": {
+    "id": "b91ce87a-75e5-49b3-a424-106d4636ceef",
+    "object": "chat.completion",
+    "created": 1795677893,
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"type\":\"json_object\",\"relation\":\"NONE\",\"confidence\":0.95,\"reason\":\"B为总则性、概括性规定，仅泛泛列举用人单位和个人缴纳社保费及享受待遇的权利，未对工伤保险这一具体事项作出可指出的执行细节；A虽涉及工伤保险参保缴费与待遇权利，但B并未细化A的具体权利义务或程序标准，二者仅为同主题关联，不构成ELABORATES。\"}"
+        },
+        "logprobs": null,
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 376,
+      "completion_tokens": 91,
+      "total_tokens": 467,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 248
+    },
+    "system_fingerprint": "bc19ba97cbe016479903222bb1578db6"
+  },
+  "attempts": 1,
+  "request_errors": []
+}

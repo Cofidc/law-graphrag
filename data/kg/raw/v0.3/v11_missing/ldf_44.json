@@ -1,0 +1,52 @@
+{
+  "model": "deepseek-flash",
+  "called_at": "2026-11-26T07:25:45+00:00",
+  "prompt_hash": "c921e7ad9f34e96598bcd25b56398deb46e9826ffdf902eef948537131f5d603",
+  "request": {
+    "model": "deepseek-flash",
+    "temperature": 0,
+    "thinking": {
+      "type": "disabled"
+    },
+    "response_format": {
+      "type": "json_object"
+    },
+    "max_tokens": 4096,
+    "messages": [
+      {
+        "role": "user",
+        "content": "任务：检查法条中下列尚未抽到的类别 法律后果。只补明确且具体的条件或法律后果。若法条只表达宗旨、范围、原则，或没有明确触发条件、权利、义务或责任，返回相应空数组。不要把义务主体自身、条号、重述结果或同义循环当作条件。完整表达原文明示的关键触发事实或具体法律后果。只用给定法条。\n\n只返回 JSON 对象，键限 consequences，值为数组。每条填写 name、paragraph（整数）、item（整数，无项为 null）、evidence（逐字连续原文，同款同项）。situations 另填 actors，consequences 另填 bearers、polarity（positive 或 negative）。主体属性为非空数组，只能从 用人单位、劳动者、用工单位、劳务派遣单位、发包或被挂靠单位、工伤保险基金、失业保险基金、其他社会保险基金、劳动行政部门、社会保险经办机构、社会保险费征收机构、仲裁机构、人民法院、其他 选择。\n情形名为主体加具体行为或状态，最多 24 字。后果名为承担方加具体动作和对象，最多 20 字，统一肯定式，否定或禁止放在 polarity=negative。不要把罚款等不利后果标为 negative。名称用简体，不以“的”“等”结尾，数字仅在构成要件或分档需要时保留。\n\n法条原文\n【第1款】\n有下列情形之一的，用人单位应当按照下列标准支付高于劳动者正常工作时间工资的工资报酬：\n（一）安排劳动者延长工作时间的，支付不低于工资的百分之一百五十的工资报酬；\n（二）休息日安排劳动者工作又不能安排补休的，支付不低于工资的百分之二百的工资报酬；\n（三）法定休假日安排劳动者工作的，支付不低于工资的百分之三百的工资报酬。\n"
+      }
+    ]
+  },
+  "response": {
+    "id": "fb166586-cf59-429d-aee1-0701255a7491",
+    "object": "chat.completion",
+    "created": 1795677943,
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"consequences\":[{\"name\":\"用人单位安排劳动者延长工作时间\",\"paragraph\":1,\"item\":1,\"evidence\":\"安排劳动者延长工作时间的，支付不低于工资的百分之一百五十的工资报酬；\",\"actors\":[\"用人单位\"],\"bearers\":[\"用人单位\"],\"polarity\":\"positive\"},{\"name\":\"用人单位休息日安排工作不补休\",\"paragraph\":1,\"item\":2,\"evidence\":\"休息日安排劳动者工作又不能安排补休的，支付不低于工资的百分之二百的工资报酬；\",\"actors\":[\"用人单位\"],\"bearers\":[\"用人单位\"],\"polarity\":\"positive\"},{\"name\":\"用人单位法定休假日安排劳动者工作\",\"paragraph\":1,\"item\":3,\"evidence\":\"法定休假日安排劳动者工作的，支付不低于工资的百分之三百的工资报酬。\",\"actors\":[\"用人单位\"],\"bearers\":[\"用人单位\"],\"polarity\":\"positive\"}]}"
+        },
+        "logprobs": null,
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 405,
+      "completion_tokens": 181,
+      "total_tokens": 586,
+      "prompt_tokens_details": {
+        "cached_tokens": 256
+      },
+      "prompt_cache_hit_tokens": 256,
+      "prompt_cache_miss_tokens": 149
+    },
+    "system_fingerprint": "bc19ba97cbe016479903222bb1578db6"
+  },
+  "attempts": 1,
+  "request_errors": []
+}

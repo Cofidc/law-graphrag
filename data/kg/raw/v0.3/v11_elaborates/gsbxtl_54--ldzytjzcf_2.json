@@ -1,0 +1,52 @@
+{
+  "model": "deepseek-flash",
+  "called_at": "2026-11-26T07:24:55+00:00",
+  "prompt_hash": "6277a047bb07968f20fe91147c7ec751c2116e0283db8431d08eb989c4c0198c",
+  "request": {
+    "model": "deepseek-flash",
+    "temperature": 0,
+    "thinking": {
+      "type": "disabled"
+    },
+    "response_format": {
+      "type": "json_object"
+    },
+    "max_tokens": 1024,
+    "messages": [
+      {
+        "role": "user",
+        "content": "复核固定方向 A → B 是否应保留 ELABORATES（A 细化 B）。B 必须是对同一具体事项作出规定的条文，不能是总则性原则条文。即使 B 在总则章，只要 B 已明确规定同一具体事项，仍可保留。A 必须为 B 已有的具体权利、义务、程序或标准提供可以指出的执行细节。仅同主题、列举劳动权利、适用范围、基本原则，或把计算规则当成 entitlement（是否应当给付）的细化，一律拒绝。两条规定仅相邻、关联或反方向才成立，也拒绝。无显式引用才保留。\n返回 JSON 对象，relation 只能是 ELABORATES 或 NONE，confidence 为 0 到 1 的数字，reason 用中文说明关键对应点或拒绝原因。\n\nA 《工伤保险条例》第五十四条 第六章 监督管理\n【第1款】\n职工与用人单位发生工伤待遇方面的争议，按照处理劳动争议的有关规定处理。\n\nB 《劳动争议调解仲裁法》第二条 第一章 总则\n【第1款】\n中华人民共和国境内的用人单位与劳动者发生的下列劳动争议，适用本法：\n（一）因确认劳动关系发生的争议；\n（二）因订立、履行、变更、解除和终止劳动合同发生的争议；\n（三）因除名、辞退和辞职、离职发生的争议；\n（四）因工作时间、休息休假、社会保险、福利、培训以及劳动保护发生的争议；\n（五）因劳动报酬、工伤医疗费、经济补偿或者赔偿金等发生的争议；\n（六）法律、法规规定的其他劳动争议。\n"
+      }
+    ]
+  },
+  "response": {
+    "id": "9b190ebd-4cc6-45d9-942b-068c437cf926",
+    "object": "chat.completion",
+    "created": 1795677893,
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"relation\": \"ELABORATES\", \"confidence\": 0.85, \"reason\": \"A规定工伤待遇争议按劳动争议规定处理，属于对争议处理程序的指引；B在总则中明确将'因社会保险、福利'及'工伤医疗费'等争议纳入劳动争议受案范围，为A所指的'工伤待遇争议'提供了具体的适用范围和程序依据，A为B已有的具体程序/标准提供了可指出的执行细节（即工伤待遇争议属于B所列劳动争议类型），且B对同一具体事项（工伤待遇争议的受理范围）作出规定，非仅原则性条文。\"}"
+        },
+        "logprobs": null,
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 356,
+      "completion_tokens": 130,
+      "total_tokens": 486,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 356
+    },
+    "system_fingerprint": "bc19ba97cbe016479903222bb1578db6"
+  },
+  "attempts": 1,
+  "request_errors": []
+}

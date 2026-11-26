@@ -1,0 +1,52 @@
+{
+  "model": "deepseek-flash",
+  "called_at": "2026-11-26T07:29:20+00:00",
+  "prompt_hash": "65fdd2a408a66cac024c081feefbf0e463139673e2115603573b2d08d40141ff",
+  "request": {
+    "model": "deepseek-flash",
+    "temperature": 0,
+    "thinking": {
+      "type": "disabled"
+    },
+    "response_format": {
+      "type": "json_object"
+    },
+    "max_tokens": 4096,
+    "messages": [
+      {
+        "role": "user",
+        "content": "对所列款项逐项复核并补抽 法律后果。只使用下文中的直接依据，禁止借用其他规定。\n指定位置 第1款第1项、第1款第2项、第1款第3项。每项尽量概括完整，可用精简并列短语。\n\n只返回 JSON 对象，键为 \"consequences\"，值为数组。每个指定位置最多一条，选能概括该项主要含义的短语，无法表达具体法律含义的纯兜底项可留空。用明确主体，避免遗漏并列选项，也避免把该项拆成多个节点。name 用简体，20 字以内，不以“的”或“等”结尾。后果名用肯定式，原文禁止时用 polarity=negative。paragraph 只填写本条款号，item 只填写该款自身独立列出的项号。该款仅引用其他款的项号时，item 必须为 null。例如第2款正文提到前款第(三)项，位置为 paragraph=2、item=null。evidence 必须为相应位置的连续原文。每条填写 name、paragraph、item、evidence、bearers、polarity（positive 或 negative）。主体属性为非空数组，仅取 用人单位、劳动者、用工单位、劳务派遣单位、发包或被挂靠单位、工伤保险基金、失业保险基金、其他社会保险基金、劳动行政部门、社会保险经办机构、社会保险费征收机构、仲裁机构、人民法院、其他。\n\n法条原文\n【第1款】\n提出工伤认定申请应当提交下列材料：\n(一)工伤认定申请表；\n(二)与用人单位存在劳动关系(包括事实劳动关系)的证明材料；\n(三)医疗诊断证明或者职业病诊断证明书(或者职业病诊断鉴定书)。\n【第2款】\n工伤认定申请表应当包括事故发生的时间、地点、原因以及职工伤害程度等基本情况。\n【第3款】\n工伤认定申请人提供材料不完整的，社会保险行政部门应当一次性书面告知工伤认定申请人需要补正的全部材料。申请人按照书面告知要求补正材料后，社会保险行政部门应当受理。\n"
+      }
+    ]
+  },
+  "response": {
+    "id": "cd2066a2-8d20-4ab6-be34-eb6c4eff2a7d",
+    "object": "chat.completion",
+    "created": 1795678159,
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"consequences\":[{\"name\":\"提交工伤认定申请表\",\"paragraph\":1,\"item\":1,\"evidence\":\"(一)工伤认定申请表；\",\"bearers\":[\"劳动者\"],\"polarity\":\"positive\"},{\"name\":\"提交劳动关系证明材料\",\"paragraph\":1,\"item\":2,\"evidence\":\"(二)与用人单位存在劳动关系(包括事实劳动关系)的证明材料；\",\"bearers\":[\"劳动者\"],\"polarity\":\"positive\"},{\"name\":\"提交医疗或职业病诊断证明\",\"paragraph\":1,\"item\":3,\"evidence\":\"(三)医疗诊断证明或者职业病诊断证明书(或者职业病诊断鉴定书)。\",\"bearers\":[\"劳动者\"],\"polarity\":\"positive\"}]}"
+        },
+        "logprobs": null,
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 454,
+      "completion_tokens": 140,
+      "total_tokens": 594,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 326
+    },
+    "system_fingerprint": "bc19ba97cbe016479903222bb1578db6"
+  },
+  "attempts": 1,
+  "request_errors": []
+}

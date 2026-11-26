@@ -1,0 +1,52 @@
+{
+  "model": "deepseek-flash",
+  "called_at": "2026-11-26T07:24:55+00:00",
+  "prompt_hash": "a6bf5cf7f2e42944fb1f101025267f097cf1af65f084606077d7fb67fe71baa8",
+  "request": {
+    "model": "deepseek-flash",
+    "temperature": 0,
+    "thinking": {
+      "type": "disabled"
+    },
+    "response_format": {
+      "type": "json_object"
+    },
+    "max_tokens": 1024,
+    "messages": [
+      {
+        "role": "user",
+        "content": "复核固定方向 A → B 是否应保留 ELABORATES（A 细化 B）。B 必须是对同一具体事项作出规定的条文，不能是总则性原则条文。即使 B 在总则章，只要 B 已明确规定同一具体事项，仍可保留。A 必须为 B 已有的具体权利、义务、程序或标准提供可以指出的执行细节。仅同主题、列举劳动权利、适用范围、基本原则，或把计算规则当成 entitlement（是否应当给付）的细化，一律拒绝。两条规定仅相邻、关联或反方向才成立，也拒绝。无显式引用才保留。\n返回 JSON 对象，relation 只能是 ELABORATES 或 NONE，confidence 为 0 到 1 的数字，reason 用中文说明关键对应点或拒绝原因。\n\nA 《工伤保险条例》第四十六条 第六章 监督管理\n【第1款】\n经办机构具体承办工伤保险事务，履行下列职责：\n(一)根据省、自治区、直辖市人民政府规定，征收工伤保险费；\n(二)核查用人单位的工资总额和职工人数，办理工伤保险登记，并负责保存用人单位缴费和职工享受工伤保险待遇情况的记录；\n(三)进行工伤保险的调查、统计；\n(四)按照规定管理工伤保险基金的支出；\n(五)按照规定核定工伤保险待遇；\n(六)为工伤职工或者其近亲属免费提供咨询服务。\n\nB 《社会保险法》第八条 第一章 总则\n【第1款】\n社会保险经办机构提供社会保险服务，负责社会保险登记、个人权益记录、社会保险待遇支付等工作。\n"
+      }
+    ]
+  },
+  "response": {
+    "id": "5ab5a268-59ae-44e0-9d97-e38af18b038e",
+    "object": "chat.completion",
+    "created": 1795677893,
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"type\":\"json_object\",\"relation\":\"NONE\",\"confidence\":0.9,\"reason\":\"B为总则性条文，仅概括社保经办机构的一般职责，未对工伤保险这一具体事项作出规定；A虽细化经办机构职责，但B并非同一具体事项的明确规定，且A的工伤保险具体职责不能视为对B概括性职责的可指出的执行细节，故不构成ELABORATES。\"}"
+        },
+        "logprobs": null,
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 352,
+      "completion_tokens": 87,
+      "total_tokens": 439,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 352
+    },
+    "system_fingerprint": "bc19ba97cbe016479903222bb1578db6"
+  },
+  "attempts": 1,
+  "request_errors": []
+}

@@ -1,0 +1,52 @@
+{
+  "model": "deepseek-flash",
+  "called_at": "2026-11-26T07:29:20+00:00",
+  "prompt_hash": "569e0354611a33603cd03e497c03c38a4d3d0c5154a3d6f227f53409654b4fc7",
+  "request": {
+    "model": "deepseek-flash",
+    "temperature": 0,
+    "thinking": {
+      "type": "disabled"
+    },
+    "response_format": {
+      "type": "json_object"
+    },
+    "max_tokens": 4096,
+    "messages": [
+      {
+        "role": "user",
+        "content": "对所列款项逐项复核并补抽 适用情形。只使用下文中的直接依据，禁止借用其他规定。\n指定位置 第1款第6项。第（六）项用一条情形并列概括仲裁员索贿受贿、徇私舞弊或枉法裁决。\n\n只返回 JSON 对象，键为 \"situations\"，值为数组。每个指定位置最多一条，选能概括该项主要含义的短语，无法表达具体法律含义的纯兜底项可留空。用明确主体，避免遗漏并列选项，也避免把该项拆成多个节点。name 用简体，20 字以内，不以“的”或“等”结尾。后果名用肯定式，原文禁止时用 polarity=negative。paragraph 只填写本条款号，item 只填写该款自身独立列出的项号。该款仅引用其他款的项号时，item 必须为 null。例如第2款正文提到前款第(三)项，位置为 paragraph=2、item=null。evidence 必须为相应位置的连续原文。每条填写 name、paragraph、item、evidence、actors。主体属性为非空数组，仅取 用人单位、劳动者、用工单位、劳务派遣单位、发包或被挂靠单位、工伤保险基金、失业保险基金、其他社会保险基金、劳动行政部门、社会保险经办机构、社会保险费征收机构、仲裁机构、人民法院、其他。\n\n法条原文\n【第1款】\n用人单位有证据证明本法第四十七条规定的仲裁裁决有下列情形之一，可以自收到仲裁裁决书之日起三十日内向劳动争议仲裁委员会所在地的中级人民法院申请撤销裁决：\n（一）适用法律、法规确有错误的；\n（二）劳动争议仲裁委员会无管辖权的；\n（三）违反法定程序的；\n（四）裁决所根据的证据是伪造的；\n（五）对方当事人隐瞒了足以影响公正裁决的证据的；\n（六）仲裁员在仲裁该案时有索贿受贿、徇私舞弊、枉法裁决行为的。\n【第2款】\n人民法院经组成合议庭审查核实裁决有前款规定情形之一的，应当裁定撤销。\n【第3款】\n仲裁裁决被人民法院裁定撤销的，当事人可以自收到裁定书之日起十五日内就该劳动争议事项向人民法院提起诉讼。\n"
+      }
+    ]
+  },
+  "response": {
+    "id": "ebd67389-f4d3-46b3-bb85-17feccd75bd6",
+    "object": "chat.completion",
+    "created": 1795678159,
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"situations\":[{\"name\":\"仲裁员索贿受贿徇私舞弊枉法裁决\",\"paragraph\":1,\"item\":6,\"evidence\":\"（六）仲裁员在仲裁该案时有索贿受贿、徇私舞弊、枉法裁决行为的。\",\"actors\":[\"仲裁机构\"]}]}"
+        },
+        "logprobs": null,
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 493,
+      "completion_tokens": 64,
+      "total_tokens": 557,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 493
+    },
+    "system_fingerprint": "bc19ba97cbe016479903222bb1578db6"
+  },
+  "attempts": 1,
+  "request_errors": []
+}

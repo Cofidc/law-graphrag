@@ -1,0 +1,52 @@
+{
+  "model": "deepseek-flash",
+  "called_at": "2026-11-26T07:29:19+00:00",
+  "prompt_hash": "db2ae37e762830c35b11f70d6e86b7bdeb8818d3a03b743481bcf6e21184b9f6",
+  "request": {
+    "model": "deepseek-flash",
+    "temperature": 0,
+    "thinking": {
+      "type": "disabled"
+    },
+    "response_format": {
+      "type": "json_object"
+    },
+    "max_tokens": 4096,
+    "messages": [
+      {
+        "role": "user",
+        "content": "对所列款项逐项复核并补抽 法律后果。只使用下文中的直接依据，禁止借用其他规定。\n指定位置 第1款第1项、第1款第2项、第1款第3项。每项尽量概括完整，可用精简并列短语。\n\n只返回 JSON 对象，键为 \"consequences\"，值为数组。每个指定位置最多一条，选能概括该项主要含义的短语，无法表达具体法律含义的纯兜底项可留空。用明确主体，避免遗漏并列选项，也避免把该项拆成多个节点。name 用简体，20 字以内，不以“的”或“等”结尾。后果名用肯定式，原文禁止时用 polarity=negative。paragraph 只填写本条款号，item 只填写该款自身独立列出的项号。该款仅引用其他款的项号时，item 必须为 null。例如第2款正文提到前款第(三)项，位置为 paragraph=2、item=null。evidence 必须为相应位置的连续原文。每条填写 name、paragraph、item、evidence、bearers、polarity（positive 或 negative）。主体属性为非空数组，仅取 用人单位、劳动者、用工单位、劳务派遣单位、发包或被挂靠单位、工伤保险基金、失业保险基金、其他社会保险基金、劳动行政部门、社会保险经办机构、社会保险费征收机构、仲裁机构、人民法院、其他。\n\n法条原文\n【第1款】\n发生劳动争议，当事人可以到下列调解组织申请调解：\n（一）企业劳动争议调解委员会；\n（二）依法设立的基层人民调解组织；\n（三）在乡镇、街道设立的具有劳动争议调解职能的组织。\n【第2款】\n企业劳动争议调解委员会由职工代表和企业代表组成。职工代表由工会成员担任或者由全体职工推举产生，企业代表由企业负责人指定。企业劳动争议调解委员会主任由工会成员或者双方推举的人员担任。\n"
+      }
+    ]
+  },
+  "response": {
+    "id": "52c489f4-7512-493f-8ee8-be371f169e37",
+    "object": "chat.completion",
+    "created": 1795678157,
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"consequences\":[{\"name\":\"申请企业劳动争议调解委员会调解\",\"paragraph\":1,\"item\":1,\"evidence\":\"（一）企业劳动争议调解委员会；\",\"bearers\":[\"劳动者\",\"用人单位\"],\"polarity\":\"positive\"},{\"name\":\"申请基层人民调解组织调解\",\"paragraph\":1,\"item\":2,\"evidence\":\"（二）依法设立的基层人民调解组织；\",\"bearers\":[\"劳动者\",\"用人单位\"],\"polarity\":\"positive\"},{\"name\":\"申请乡镇街道劳动争议调解组织调解\",\"paragraph\":1,\"item\":3,\"evidence\":\"（三）在乡镇、街道设立的具有劳动争议调解职能的组织。\",\"bearers\":[\"劳动者\",\"用人单位\"],\"polarity\":\"positive\"}]}"
+        },
+        "logprobs": null,
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 435,
+      "completion_tokens": 144,
+      "total_tokens": 579,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 435
+    },
+    "system_fingerprint": "bc19ba97cbe016479903222bb1578db6"
+  },
+  "attempts": 1,
+  "request_errors": []
+}

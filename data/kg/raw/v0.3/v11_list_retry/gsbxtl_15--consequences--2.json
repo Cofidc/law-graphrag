@@ -1,0 +1,52 @@
+{
+  "model": "deepseek-flash",
+  "called_at": "2026-11-26T07:29:20+00:00",
+  "prompt_hash": "0765163ca45b638ec236b663935a4f4ffe27de25cadb28d3ca61bbfcab470775",
+  "request": {
+    "model": "deepseek-flash",
+    "temperature": 0,
+    "thinking": {
+      "type": "disabled"
+    },
+    "response_format": {
+      "type": "json_object"
+    },
+    "max_tokens": 4096,
+    "messages": [
+      {
+        "role": "user",
+        "content": "对所列款项逐项复核并补抽 法律后果。只使用下文中的直接依据，禁止借用其他规定。\n指定位置 第2款（item=null）。用肯定式名写职工领取一次性伤残补助金，并用 negative 表示旧伤复发待遇排除该项。evidence 包含第2款后半句的待遇排除，item 为 null。\n\n只返回 JSON 对象，键为 \"consequences\"，值为数组。每个指定位置最多一条，选能概括该项主要含义的短语，无法表达具体法律含义的纯兜底项可留空。用明确主体，避免遗漏并列选项，也避免把该项拆成多个节点。name 用简体，20 字以内，不以“的”或“等”结尾。后果名用肯定式，原文禁止时用 polarity=negative。paragraph 只填写本条款号，item 只填写该款自身独立列出的项号。该款仅引用其他款的项号时，item 必须为 null。例如第2款正文提到前款第(三)项，位置为 paragraph=2、item=null。evidence 必须为相应位置的连续原文。每条填写 name、paragraph、item、evidence、bearers、polarity（positive 或 negative）。主体属性为非空数组，仅取 用人单位、劳动者、用工单位、劳务派遣单位、发包或被挂靠单位、工伤保险基金、失业保险基金、其他社会保险基金、劳动行政部门、社会保险经办机构、社会保险费征收机构、仲裁机构、人民法院、其他。\n\n法条原文\n【第1款】\n职工有下列情形之一的，视同工伤：\n(一)在工作时间和工作岗位，突发疾病死亡或者在48小时之内经抢救无效死亡的；\n(二)在抢险救灾等维护国家利益、公共利益活动中受到伤害的；\n(三)职工原在军队服役，因战、因公负伤致残，已取得革命伤残军人证，到用人单位后旧伤复发的。\n【第2款】\n职工有前款第(一)项、第(二)项情形的，按照本条例的有关规定享受工伤保险待遇；职工有前款第(三)项情形的，按照本条例的有关规定享受除一次性伤残补助金以外的工伤保险待遇。\n"
+      }
+    ]
+  },
+  "response": {
+    "id": "b4d8f9de-fdcd-4587-940a-b18985b6d0f1",
+    "object": "chat.completion",
+    "created": 1795678159,
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"consequences\":[{\"name\":\"职工领取一次性伤残补助金\",\"paragraph\":2,\"item\":null,\"evidence\":\"职工有前款第(三)项情形的，按照本条例的有关规定享受除一次性伤残补助金以外的工伤保险待遇。\",\"bearers\":[\"劳动者\"],\"polarity\":\"negative\"}]}"
+        },
+        "logprobs": null,
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 488,
+      "completion_tokens": 64,
+      "total_tokens": 552,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 488
+    },
+    "system_fingerprint": "bc19ba97cbe016479903222bb1578db6"
+  },
+  "attempts": 1,
+  "request_errors": []
+}

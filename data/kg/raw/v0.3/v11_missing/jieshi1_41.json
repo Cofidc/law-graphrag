@@ -1,0 +1,52 @@
+{
+  "model": "deepseek-flash",
+  "called_at": "2026-11-26T07:25:51+00:00",
+  "prompt_hash": "b03db1d7908ff7a115b611d0c5c353dd410a7be78bc663ee68a8eb6a32a7f346",
+  "request": {
+    "model": "deepseek-flash",
+    "temperature": 0,
+    "thinking": {
+      "type": "disabled"
+    },
+    "response_format": {
+      "type": "json_object"
+    },
+    "max_tokens": 4096,
+    "messages": [
+      {
+        "role": "user",
+        "content": "任务：检查法条中下列尚未抽到的类别 法律后果。只补明确且具体的条件或法律后果。若法条只表达宗旨、范围、原则，或没有明确触发条件、权利、义务或责任，返回相应空数组。不要把义务主体自身、条号、重述结果或同义循环当作条件。完整表达原文明示的关键触发事实或具体法律后果。只用给定法条。\n\n只返回 JSON 对象，键限 consequences，值为数组。每条填写 name、paragraph（整数）、item（整数，无项为 null）、evidence（逐字连续原文，同款同项）。situations 另填 actors，consequences 另填 bearers、polarity（positive 或 negative）。主体属性为非空数组，只能从 用人单位、劳动者、用工单位、劳务派遣单位、发包或被挂靠单位、工伤保险基金、失业保险基金、其他社会保险基金、劳动行政部门、社会保险经办机构、社会保险费征收机构、仲裁机构、人民法院、其他 选择。\n情形名为主体加具体行为或状态，最多 24 字。后果名为承担方加具体动作和对象，最多 20 字，统一肯定式，否定或禁止放在 polarity=negative。不要把罚款等不利后果标为 negative。名称用简体，不以“的”“等”结尾，数字仅在构成要件或分档需要时保留。\n\n法条原文\n【第1款】\n劳动合同被确认为无效，劳动者已付出劳动的，用人单位应当按照劳动合同法第二十八条、第四十六条、第四十七条的规定向劳动者支付劳动报酬和经济补偿。\n【第2款】\n由于用人单位原因订立无效劳动合同，给劳动者造成损害的，用人单位应当赔偿劳动者因合同无效所造成的经济损失。\n"
+      }
+    ]
+  },
+  "response": {
+    "id": "b4a93f54-69d5-471f-9f59-e3df38fbf887",
+    "object": "chat.completion",
+    "created": 1795677949,
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"consequences\":[{\"name\":\"用人单位支付劳动报酬和经济补偿\",\"paragraph\":1,\"item\":null,\"evidence\":\"劳动合同被确认为无效，劳动者已付出劳动的，用人单位应当按照劳动合同法第二十八条、第四十六条、第四十七条的规定向劳动者支付劳动报酬和经济补偿。\",\"bearers\":[\"用人单位\"],\"polarity\":\"positive\"},{\"name\":\"用人单位赔偿劳动者经济损失\",\"paragraph\":2,\"item\":null,\"evidence\":\"由于用人单位原因订立无效劳动合同，给劳动者造成损害的，用人单位应当赔偿劳动者因合同无效所造成的经济损失。\",\"bearers\":[\"用人单位\"],\"polarity\":\"positive\"}]}"
+        },
+        "logprobs": null,
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 382,
+      "completion_tokens": 124,
+      "total_tokens": 506,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 254
+    },
+    "system_fingerprint": "bc19ba97cbe016479903222bb1578db6"
+  },
+  "attempts": 1,
+  "request_errors": []
+}

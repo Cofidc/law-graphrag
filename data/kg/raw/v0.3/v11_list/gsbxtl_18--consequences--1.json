@@ -1,0 +1,52 @@
+{
+  "model": "deepseek-flash",
+  "called_at": "2026-11-26T07:24:46+00:00",
+  "prompt_hash": "3e21051648c0b18dcd24e6480f96bc3712c79db3c7c5beab454a86abafde2da0",
+  "request": {
+    "model": "deepseek-flash",
+    "temperature": 0,
+    "thinking": {
+      "type": "disabled"
+    },
+    "response_format": {
+      "type": "json_object"
+    },
+    "max_tokens": 4096,
+    "messages": [
+      {
+        "role": "user",
+        "content": "任务：只补抽下列法条指定款项中的 法律后果。只用所给法条原文，禁止引用其他条文或补写原文未明确规定的内容。\n逐项检查 第1款第1项、第1款第2项、第1款第3项。每个指定款项单独列出，确无此类内容就不返回该项。已有部分覆盖时，只返回提示中标明的遗漏含义：各指定项的独立含义。\n\n只返回 JSON 对象，键为 \"consequences\"，值为数组。每条填写 name、paragraph（整数）、item（整数，无项为 null）、evidence（该款该项的逐字连续原文）、bearers、polarity（positive 或 negative）。每项通常一条，同一独立含义只返回一次。\n情形名为主体加具体行为或状态，最多 24 字。后果名为承担方加具体动作和对象，最多 20 字，统一肯定式，否定或禁止放在 polarity=negative。不要把罚款等不利后果标为 negative。名称用简体，不以“的”“等”结尾，数字仅在构成要件或分档需要时保留。主体属性为非空数组，取值只能从 用人单位、劳动者、用工单位、劳务派遣单位、发包或被挂靠单位、工伤保险基金、失业保险基金、其他社会保险基金、劳动行政部门、社会保险经办机构、社会保险费征收机构、仲裁机构、人民法院、其他 选择。\n\n法条原文\n【第1款】\n提出工伤认定申请应当提交下列材料：\n(一)工伤认定申请表；\n(二)与用人单位存在劳动关系(包括事实劳动关系)的证明材料；\n(三)医疗诊断证明或者职业病诊断证明书(或者职业病诊断鉴定书)。\n【第2款】\n工伤认定申请表应当包括事故发生的时间、地点、原因以及职工伤害程度等基本情况。\n【第3款】\n工伤认定申请人提供材料不完整的，社会保险行政部门应当一次性书面告知工伤认定申请人需要补正的全部材料。申请人按照书面告知要求补正材料后，社会保险行政部门应当受理。\n"
+      }
+    ]
+  },
+  "response": {
+    "id": "c92f8491-86bf-4e8d-9bc9-23bd08ed8bc4",
+    "object": "chat.completion",
+    "created": 1795677885,
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"consequences\":[]}"
+        },
+        "logprobs": null,
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 443,
+      "completion_tokens": 6,
+      "total_tokens": 449,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 315
+    },
+    "system_fingerprint": "bc19ba97cbe016479903222bb1578db6"
+  },
+  "attempts": 1,
+  "request_errors": []
+}

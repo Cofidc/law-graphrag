@@ -1,0 +1,52 @@
+{
+  "model": "deepseek-flash",
+  "called_at": "2026-11-26T07:24:51+00:00",
+  "prompt_hash": "ae3338d04d96aef749878e7c8580dc626ef11aff8e9b19ce1a02bff822e88797",
+  "request": {
+    "model": "deepseek-flash",
+    "temperature": 0,
+    "thinking": {
+      "type": "disabled"
+    },
+    "response_format": {
+      "type": "json_object"
+    },
+    "max_tokens": 1024,
+    "messages": [
+      {
+        "role": "user",
+        "content": "复核固定方向 A → B 是否应保留 ELABORATES（A 细化 B）。B 必须是对同一具体事项作出规定的条文，不能是总则性原则条文。即使 B 在总则章，只要 B 已明确规定同一具体事项，仍可保留。A 必须为 B 已有的具体权利、义务、程序或标准提供可以指出的执行细节。仅同主题、列举劳动权利、适用范围、基本原则，或把计算规则当成 entitlement（是否应当给付）的细化，一律拒绝。两条规定仅相邻、关联或反方向才成立，也拒绝。无显式引用才保留。\n返回 JSON 对象，relation 只能是 ELABORATES 或 NONE，confidence 为 0 到 1 的数字，reason 用中文说明关键对应点或拒绝原因。\n\nA 《劳动合同法实施条例》第四条 第二章 劳动合同的订立\n【第1款】\n劳动合同法规定的用人单位设立的分支机构，依法取得营业执照或者登记证书的，可以作为用人单位与劳动者订立劳动合同；未依法取得营业执照或者登记证书的，受用人单位委托可以与劳动者订立劳动合同。\n\nB 《劳动合同法》第二条 第一章 总则\n【第1款】\n中华人民共和国境内的企业、个体经济组织、民办非企业单位等组织（以下称用人单位）与劳动者建立劳动关系，订立、履行、变更、解除或者终止劳动合同，适用本法。\n【第2款】\n国家机关、事业单位、社会团体和与其建立劳动关系的劳动者，订立、履行、变更、解除或者终止劳动合同，依照本法执行。\n"
+      }
+    ]
+  },
+  "response": {
+    "id": "d1d7b019-1865-4bf6-a127-2c34b94a32b2",
+    "object": "chat.completion",
+    "created": 1795677889,
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"relation\": \"NONE\", \"confidence\": 0.9, \"reason\": \"B是总则中关于本法适用范围的原则性条文，仅规定哪些用人单位与劳动者订立劳动合同适用本法，并未对分支机构订立劳动合同这一具体事项作出规定；A规定的是分支机构作为用人单位或受委托订立劳动合同的具体规则，属于对用人单位主体资格的具体展开，而非对B已有具体权利义务、程序或标准的执行细节细化。二者仅为总则适用范围与分则具体规则的关联，不构成ELABORATES。\"}"
+        },
+        "logprobs": null,
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 350,
+      "completion_tokens": 109,
+      "total_tokens": 459,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 350
+    },
+    "system_fingerprint": "bc19ba97cbe016479903222bb1578db6"
+  },
+  "attempts": 1,
+  "request_errors": []
+}

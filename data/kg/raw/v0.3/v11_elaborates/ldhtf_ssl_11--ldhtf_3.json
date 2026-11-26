@@ -1,0 +1,52 @@
+{
+  "model": "deepseek-flash",
+  "called_at": "2026-11-26T07:24:49+00:00",
+  "prompt_hash": "fb9755f827198776628d9aa41066392c5f30ab65cb9937c011cfdf0c4a2a2b42",
+  "request": {
+    "model": "deepseek-flash",
+    "temperature": 0,
+    "thinking": {
+      "type": "disabled"
+    },
+    "response_format": {
+      "type": "json_object"
+    },
+    "max_tokens": 1024,
+    "messages": [
+      {
+        "role": "user",
+        "content": "复核固定方向 A → B 是否应保留 ELABORATES（A 细化 B）。B 必须是对同一具体事项作出规定的条文，不能是总则性原则条文。即使 B 在总则章，只要 B 已明确规定同一具体事项，仍可保留。A 必须为 B 已有的具体权利、义务、程序或标准提供可以指出的执行细节。仅同主题、列举劳动权利、适用范围、基本原则，或把计算规则当成 entitlement（是否应当给付）的细化，一律拒绝。两条规定仅相邻、关联或反方向才成立，也拒绝。无显式引用才保留。\n返回 JSON 对象，relation 只能是 ELABORATES 或 NONE，confidence 为 0 到 1 的数字，reason 用中文说明关键对应点或拒绝原因。\n\nA 《劳动合同法实施条例》第十一条 第二章 劳动合同的订立\n【第1款】\n除劳动者与用人单位协商一致的情形外，劳动者依照劳动合同法第十四条第二款的规定，提出订立无固定期限劳动合同的，用人单位应当与其订立无固定期限劳动合同。对劳动合同的内容，双方应当按照合法、公平、平等自愿、协商一致、诚实信用的原则协商确定；对协商不一致的内容，依照劳动合同法第十八条的规定执行。\n\nB 《劳动合同法》第三条 第一章 总则\n【第1款】\n订立劳动合同，应当遵循合法、公平、平等自愿、协商一致、诚实信用的原则。\n【第2款】\n依法订立的劳动合同具有约束力，用人单位与劳动者应当履行劳动合同约定的义务。\n"
+      }
+    ]
+  },
+  "response": {
+    "id": "d8e95501-445a-40b7-8c21-3031d21fe975",
+    "object": "chat.completion",
+    "created": 1795677887,
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"relation\": \"NONE\", \"confidence\": 0.95, \"reason\": \"B 第三条是总则中的基本原则条款，仅规定订立劳动合同应遵循合法、公平、平等自愿、协商一致、诚实信用原则，并未对同一具体事项作出可执行规定。A 第十一条虽在协商确定合同内容时援引这些原则，但核心是规定劳动者依劳动合同法第十四条第二款提出订立无固定期限劳动合同时用人单位应订立，以及协商不一致时依第十八条执行；这些具体权利义务与程序并非 B 所规定，B 只是原则性宣示，不构成对同一具体事项的规定，故不成立 ELABORATES。\"}"
+        },
+        "logprobs": null,
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 352,
+      "completion_tokens": 144,
+      "total_tokens": 496,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 352
+    },
+    "system_fingerprint": "bc19ba97cbe016479903222bb1578db6"
+  },
+  "attempts": 1,
+  "request_errors": []
+}

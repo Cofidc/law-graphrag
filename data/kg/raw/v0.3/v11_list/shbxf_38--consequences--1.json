@@ -1,0 +1,52 @@
+{
+  "model": "deepseek-flash",
+  "called_at": "2026-11-26T07:24:45+00:00",
+  "prompt_hash": "34d7042c2147e8e7fe666dc770c6cb69d24d802e190fde1b57dd2f0bf76015c0",
+  "request": {
+    "model": "deepseek-flash",
+    "temperature": 0,
+    "thinking": {
+      "type": "disabled"
+    },
+    "response_format": {
+      "type": "json_object"
+    },
+    "max_tokens": 4096,
+    "messages": [
+      {
+        "role": "user",
+        "content": "任务：只补抽下列法条指定款项中的 法律后果。只用所给法条原文，禁止引用其他条文或补写原文未明确规定的内容。\n逐项检查 第1款第6项、第1款第8项。每个指定款项单独列出，确无此类内容就不返回该项。已有部分覆盖时，只返回提示中标明的遗漏含义：各指定项的独立含义。\n\n只返回 JSON 对象，键为 \"consequences\"，值为数组。每条填写 name、paragraph（整数）、item（整数，无项为 null）、evidence（该款该项的逐字连续原文）、bearers、polarity（positive 或 negative）。每项通常一条，同一独立含义只返回一次。\n情形名为主体加具体行为或状态，最多 24 字。后果名为承担方加具体动作和对象，最多 20 字，统一肯定式，否定或禁止放在 polarity=negative。不要把罚款等不利后果标为 negative。名称用简体，不以“的”“等”结尾，数字仅在构成要件或分档需要时保留。主体属性为非空数组，取值只能从 用人单位、劳动者、用工单位、劳务派遣单位、发包或被挂靠单位、工伤保险基金、失业保险基金、其他社会保险基金、劳动行政部门、社会保险经办机构、社会保险费征收机构、仲裁机构、人民法院、其他 选择。\n\n法条原文\n【第1款】\n因工伤发生的下列费用，按照国家规定从工伤保险基金中支付：\n（一）治疗工伤的医疗费用和康复费用；\n（二）住院伙食补助费；\n（三）到统筹地区以外就医的交通食宿费；\n（四）安装配置伤残辅助器具所需费用；\n（五）生活不能自理的，经劳动能力鉴定委员会确认的生活护理费；\n（六）一次性伤残补助金和一至四级伤残职工按月领取的伤残津贴；\n（七）终止或者解除劳动合同时，应当享受的一次性医疗补助金；\n（八）因工死亡的，其遗属领取的丧葬补助金、供养亲属抚恤金和因工死亡补助金；\n（九）劳动能力鉴定费。\n"
+      }
+    ]
+  },
+  "response": {
+    "id": "80f5dbf1-5464-4da6-a360-c4489ba5f6fa",
+    "object": "chat.completion",
+    "created": 1795677883,
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"consequences\":[{\"name\":\"一至四级伤残职工按月领取伤残津贴\",\"paragraph\":1,\"item\":6,\"evidence\":\"（六）一次性伤残补助金和一至四级伤残职工按月领取的伤残津贴；\",\"bearers\":[\"工伤保险基金\"],\"polarity\":\"positive\"},{\"name\":\"因工死亡遗属领取丧葬补助金\",\"paragraph\":1,\"item\":8,\"evidence\":\"（八）因工死亡的，其遗属领取的丧葬补助金、供养亲属抚恤金和因工死亡补助金；\",\"bearers\":[\"工伤保险基金\"],\"polarity\":\"positive\"},{\"name\":\"因工死亡遗属领取供养亲属抚恤金\",\"paragraph\":1,\"item\":8,\"evidence\":\"（八）因工死亡的，其遗属领取的丧葬补助金、供养亲属抚恤金和因工死亡补助金；\",\"bearers\":[\"工伤保险基金\"],\"polarity\":\"positive\"},{\"name\":\"因工死亡遗属领取因工死亡补助金\",\"paragraph\":1,\"item\":8,\"evidence\":\"（八）因工死亡的，其遗属领取的丧葬补助金、供养亲属抚恤金和因工死亡补助金；\",\"bearers\":[\"工伤保险基金\"],\"polarity\":\"positive\"}]}"
+        },
+        "logprobs": null,
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 471,
+      "completion_tokens": 264,
+      "total_tokens": 735,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 471
+    },
+    "system_fingerprint": "bc19ba97cbe016479903222bb1578db6"
+  },
+  "attempts": 1,
+  "request_errors": []
+}

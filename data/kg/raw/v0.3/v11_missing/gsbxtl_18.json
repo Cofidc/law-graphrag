@@ -1,0 +1,52 @@
+{
+  "model": "deepseek-flash",
+  "called_at": "2026-11-26T07:25:53+00:00",
+  "prompt_hash": "d9f80af269957aadc231d27fe199feb6785a33f9e566dc1c2ca2e1a5fe5a3d43",
+  "request": {
+    "model": "deepseek-flash",
+    "temperature": 0,
+    "thinking": {
+      "type": "disabled"
+    },
+    "response_format": {
+      "type": "json_object"
+    },
+    "max_tokens": 4096,
+    "messages": [
+      {
+        "role": "user",
+        "content": "任务：检查法条中下列尚未抽到的类别 法律后果。只补明确且具体的条件或法律后果。若法条只表达宗旨、范围、原则，或没有明确触发条件、权利、义务或责任，返回相应空数组。不要把义务主体自身、条号、重述结果或同义循环当作条件。完整表达原文明示的关键触发事实或具体法律后果。只用给定法条。\n\n只返回 JSON 对象，键限 consequences，值为数组。每条填写 name、paragraph（整数）、item（整数，无项为 null）、evidence（逐字连续原文，同款同项）。situations 另填 actors，consequences 另填 bearers、polarity（positive 或 negative）。主体属性为非空数组，只能从 用人单位、劳动者、用工单位、劳务派遣单位、发包或被挂靠单位、工伤保险基金、失业保险基金、其他社会保险基金、劳动行政部门、社会保险经办机构、社会保险费征收机构、仲裁机构、人民法院、其他 选择。\n情形名为主体加具体行为或状态，最多 24 字。后果名为承担方加具体动作和对象，最多 20 字，统一肯定式，否定或禁止放在 polarity=negative。不要把罚款等不利后果标为 negative。名称用简体，不以“的”“等”结尾，数字仅在构成要件或分档需要时保留。\n\n法条原文\n【第1款】\n提出工伤认定申请应当提交下列材料：\n(一)工伤认定申请表；\n(二)与用人单位存在劳动关系(包括事实劳动关系)的证明材料；\n(三)医疗诊断证明或者职业病诊断证明书(或者职业病诊断鉴定书)。\n【第2款】\n工伤认定申请表应当包括事故发生的时间、地点、原因以及职工伤害程度等基本情况。\n【第3款】\n工伤认定申请人提供材料不完整的，社会保险行政部门应当一次性书面告知工伤认定申请人需要补正的全部材料。申请人按照书面告知要求补正材料后，社会保险行政部门应当受理。\n"
+      }
+    ]
+  },
+  "response": {
+    "id": "ce89ad44-c023-49f2-85e6-f3fcb0ab954b",
+    "object": "chat.completion",
+    "created": 1795677951,
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"consequences\":[{\"name\":\"申请人补正材料后行政部门受理\",\"paragraph\":3,\"item\":null,\"evidence\":\"申请人按照书面告知要求补正材料后，社会保险行政部门应当受理。\",\"bearers\":[\"社会保险经办机构\"],\"polarity\":\"positive\"}]}"
+        },
+        "logprobs": null,
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 438,
+      "completion_tokens": 57,
+      "total_tokens": 495,
+      "prompt_tokens_details": {
+        "cached_tokens": 256
+      },
+      "prompt_cache_hit_tokens": 256,
+      "prompt_cache_miss_tokens": 182
+    },
+    "system_fingerprint": "bc19ba97cbe016479903222bb1578db6"
+  },
+  "attempts": 1,
+  "request_errors": []
+}

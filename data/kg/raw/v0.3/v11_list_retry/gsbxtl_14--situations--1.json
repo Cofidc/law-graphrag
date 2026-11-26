@@ -1,0 +1,52 @@
+{
+  "model": "deepseek-flash",
+  "called_at": "2026-11-26T07:29:21+00:00",
+  "prompt_hash": "2780fd42344172ff236986249a528660545caf24e0d3d263217e6789a4afc56f",
+  "request": {
+    "model": "deepseek-flash",
+    "temperature": 0,
+    "thinking": {
+      "type": "disabled"
+    },
+    "response_format": {
+      "type": "json_object"
+    },
+    "max_tokens": 4096,
+    "messages": [
+      {
+        "role": "user",
+        "content": "对所列款项逐项复核并补抽 适用情形。只使用下文中的直接依据，禁止借用其他规定。\n指定位置 第1款第2项、第1款第3项、第1款第5项、第1款第6项、第1款第7项。每项尽量概括完整，可用精简并列短语。\n\n只返回 JSON 对象，键为 \"situations\"，值为数组。每个指定位置最多一条，选能概括该项主要含义的短语，无法表达具体法律含义的纯兜底项可留空。用明确主体，避免遗漏并列选项，也避免把该项拆成多个节点。name 用简体，20 字以内，不以“的”或“等”结尾。后果名用肯定式，原文禁止时用 polarity=negative。paragraph 只填写本条款号，item 只填写该款自身独立列出的项号。该款仅引用其他款的项号时，item 必须为 null。例如第2款正文提到前款第(三)项，位置为 paragraph=2、item=null。evidence 必须为相应位置的连续原文。每条填写 name、paragraph、item、evidence、actors。主体属性为非空数组，仅取 用人单位、劳动者、用工单位、劳务派遣单位、发包或被挂靠单位、工伤保险基金、失业保险基金、其他社会保险基金、劳动行政部门、社会保险经办机构、社会保险费征收机构、仲裁机构、人民法院、其他。\n\n法条原文\n【第1款】\n职工有下列情形之一的，应当认定为工伤：\n(一)在工作时间和工作场所内，因工作原因受到事故伤害的；\n(二)工作时间前后在工作场所内，从事与工作有关的预备性或者收尾性工作受到事故伤害的；\n(三)在工作时间和工作场所内，因履行工作职责受到暴力等意外伤害的；\n(四)患职业病的；\n(五)因工外出期间，由于工作原因受到伤害或者发生事故下落不明的；\n(六)在上下班途中，受到非本人主要责任的交通事故或者城市轨道交通、客运轮渡、火车事故伤害的；\n(七)法律、行政法规规定应当认定为工伤的其他情形。\n"
+      }
+    ]
+  },
+  "response": {
+    "id": "dd7ef6e9-0279-4e43-970f-fdaa05cd3233",
+    "object": "chat.completion",
+    "created": 1795678159,
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"situations\":[{\"name\":\"工作时间前后预备收尾工作受伤\",\"paragraph\":1,\"item\":2,\"evidence\":\"工作时间前后在工作场所内，从事与工作有关的预备性或者收尾性工作受到事故伤害的\",\"actors\":[\"劳动者\"]},{\"name\":\"履行工作职责受暴力意外伤害\",\"paragraph\":1,\"item\":3,\"evidence\":\"在工作时间和工作场所内，因履行工作职责受到暴力等意外伤害的\",\"actors\":[\"劳动者\"]},{\"name\":\"因工外出受伤或事故下落不明\",\"paragraph\":1,\"item\":5,\"evidence\":\"因工外出期间，由于工作原因受到伤害或者发生事故下落不明的\",\"actors\":[\"劳动者\"]},{\"name\":\"上下班途中非主责交通事故伤害\",\"paragraph\":1,\"item\":6,\"evidence\":\"在上下班途中，受到非本人主要责任的交通事故或者城市轨道交通、客运轮渡、火车事故伤害的\",\"actors\":[\"劳动者\"]},{\"name\":\"法律行政法规规定的其他工伤情形\",\"paragraph\":1,\"item\":7,\"evidence\":\"法律、行政法规规定应当认定为工伤的其他情形\",\"actors\":[\"劳动者\"]}]}"
+        },
+        "logprobs": null,
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 481,
+      "completion_tokens": 227,
+      "total_tokens": 708,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 481
+    },
+    "system_fingerprint": "bc19ba97cbe016479903222bb1578db6"
+  },
+  "attempts": 1,
+  "request_errors": []
+}

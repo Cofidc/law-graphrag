@@ -1,0 +1,52 @@
+{
+  "model": "deepseek-flash",
+  "called_at": "2026-11-26T07:24:45+00:00",
+  "prompt_hash": "6ce7fd6cc95decb7db6a99a7720e8f63995b1b0288ea10dddf2aa10790be2260",
+  "request": {
+    "model": "deepseek-flash",
+    "temperature": 0,
+    "thinking": {
+      "type": "disabled"
+    },
+    "response_format": {
+      "type": "json_object"
+    },
+    "max_tokens": 4096,
+    "messages": [
+      {
+        "role": "user",
+        "content": "任务：只补抽下列法条指定款项中的 适用情形。只用所给法条原文，禁止引用其他条文或补写原文未明确规定的内容。\n逐项检查 第1款第2项。每个指定款项单独列出，确无此类内容就不返回该项。已有部分覆盖时，只返回提示中标明的遗漏含义：各指定项的独立含义。\n\n只返回 JSON 对象，键为 \"situations\"，值为数组。每条填写 name、paragraph（整数）、item（整数，无项为 null）、evidence（该款该项的逐字连续原文）、actors。每项通常一条，同一独立含义只返回一次。\n情形名为主体加具体行为或状态，最多 24 字。后果名为承担方加具体动作和对象，最多 20 字，统一肯定式，否定或禁止放在 polarity=negative。不要把罚款等不利后果标为 negative。名称用简体，不以“的”“等”结尾，数字仅在构成要件或分档需要时保留。主体属性为非空数组，取值只能从 用人单位、劳动者、用工单位、劳务派遣单位、发包或被挂靠单位、工伤保险基金、失业保险基金、其他社会保险基金、劳动行政部门、社会保险经办机构、社会保险费征收机构、仲裁机构、人民法院、其他 选择。\n\n法条原文\n【第1款】\n用人单位有下列情形之一，迫使劳动者提出解除劳动合同的，用人单位应当支付劳动者的劳动报酬和经济补偿，并可支付赔偿金：\n（一）以暴力、威胁或者非法限制人身自由的手段强迫劳动的；\n（二）未按照劳动合同约定支付劳动报酬或者提供劳动条件的；\n（三）克扣或者无故拖欠劳动者工资的；\n（四）拒不支付劳动者延长工作时间工资报酬的；\n（五）低于当地最低工资标准支付劳动者工资的。\n"
+      }
+    ]
+  },
+  "response": {
+    "id": "4bdca609-bed0-4ec1-906a-6da847ac9ff9",
+    "object": "chat.completion",
+    "created": 1795677883,
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"situations\":[{\"name\":\"用人单位未按劳动合同约定支付劳动报酬\",\"paragraph\":1,\"item\":2,\"evidence\":\"未按照劳动合同约定支付劳动报酬或者提供劳动条件的\",\"actors\":[\"用人单位\"]},{\"name\":\"用人单位未按劳动合同约定提供劳动条件\",\"paragraph\":1,\"item\":2,\"evidence\":\"未按照劳动合同约定支付劳动报酬或者提供劳动条件的\",\"actors\":[\"用人单位\"]}]}"
+        },
+        "logprobs": null,
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 400,
+      "completion_tokens": 85,
+      "total_tokens": 485,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 400
+    },
+    "system_fingerprint": "bc19ba97cbe016479903222bb1578db6"
+  },
+  "attempts": 1,
+  "request_errors": []
+}

@@ -1,0 +1,52 @@
+{
+  "model": "deepseek-flash",
+  "called_at": "2026-11-26T07:24:50+00:00",
+  "prompt_hash": "a19e9f7fa512610bce7857a8a596fb526530d125693e527fa07f202a4c1ccaa8",
+  "request": {
+    "model": "deepseek-flash",
+    "temperature": 0,
+    "thinking": {
+      "type": "disabled"
+    },
+    "response_format": {
+      "type": "json_object"
+    },
+    "max_tokens": 1024,
+    "messages": [
+      {
+        "role": "user",
+        "content": "复核固定方向 A → B 是否应保留 ELABORATES（A 细化 B）。B 必须是对同一具体事项作出规定的条文，不能是总则性原则条文。即使 B 在总则章，只要 B 已明确规定同一具体事项，仍可保留。A 必须为 B 已有的具体权利、义务、程序或标准提供可以指出的执行细节。仅同主题、列举劳动权利、适用范围、基本原则，或把计算规则当成 entitlement（是否应当给付）的细化，一律拒绝。两条规定仅相邻、关联或反方向才成立，也拒绝。无显式引用才保留。\n返回 JSON 对象，relation 只能是 ELABORATES 或 NONE，confidence 为 0 到 1 的数字，reason 用中文说明关键对应点或拒绝原因。\n\nA 《劳动争议解释（一）》第二条 \n【第1款】\n下列纠纷不属于劳动争议：\n（一）劳动者请求社会保险经办机构发放社会保险金的纠纷；\n（二）劳动者与用人单位因住房制度改革产生的公有住房转让纠纷；\n（三）劳动者对劳动能力鉴定委员会的伤残等级鉴定结论或者对职业病诊断鉴定委员会的职业病诊断鉴定结论的异议纠纷；\n（四）家庭或者个人与家政服务人员之间的纠纷；\n（五）个体工匠与帮工、学徒之间的纠纷；\n（六）农村承包经营户与受雇人之间的纠纷。\n\nB 《劳动争议调解仲裁法》第二条 第一章 总则\n【第1款】\n中华人民共和国境内的用人单位与劳动者发生的下列劳动争议，适用本法：\n（一）因确认劳动关系发生的争议；\n（二）因订立、履行、变更、解除和终止劳动合同发生的争议；\n（三）因除名、辞退和辞职、离职发生的争议；\n（四）因工作时间、休息休假、社会保险、福利、培训以及劳动保护发生的争议；\n（五）因劳动报酬、工伤医疗费、经济补偿或者赔偿金等发生的争议；\n（六）法律、法规规定的其他劳动争议。\n"
+      }
+    ]
+  },
+  "response": {
+    "id": "6b0a180f-7776-45fd-b3ba-53f4b4d3636c",
+    "object": "chat.completion",
+    "created": 1795677889,
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"type\":\"json_object\",\"relation\":\"NONE\",\"confidence\":0.97,\"reason\":\"A是司法解释对不属于劳动争议情形的排除性列举，B是法律对属于劳动争议并适用本法情形的正面列举。两者方向相反（排除 vs 纳入），且A并非对B中某项具体权利、义务、程序或标准的执行细节细化，而是对受案范围的否定性界定，不构成ELABORATES关系。\"}"
+        },
+        "logprobs": null,
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 439,
+      "completion_tokens": 91,
+      "total_tokens": 530,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 439
+    },
+    "system_fingerprint": "bc19ba97cbe016479903222bb1578db6"
+  },
+  "attempts": 1,
+  "request_errors": []
+}

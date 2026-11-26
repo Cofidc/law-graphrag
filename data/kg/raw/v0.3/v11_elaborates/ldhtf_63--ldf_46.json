@@ -1,0 +1,52 @@
+{
+  "model": "deepseek-flash",
+  "called_at": "2026-11-26T07:24:49+00:00",
+  "prompt_hash": "af65437faaa6352343bc3d4447eb6a66e842d4931cfc785af2eab1eb0678346f",
+  "request": {
+    "model": "deepseek-flash",
+    "temperature": 0,
+    "thinking": {
+      "type": "disabled"
+    },
+    "response_format": {
+      "type": "json_object"
+    },
+    "max_tokens": 1024,
+    "messages": [
+      {
+        "role": "user",
+        "content": "复核固定方向 A → B 是否应保留 ELABORATES（A 细化 B）。B 必须是对同一具体事项作出规定的条文，不能是总则性原则条文。即使 B 在总则章，只要 B 已明确规定同一具体事项，仍可保留。A 必须为 B 已有的具体权利、义务、程序或标准提供可以指出的执行细节。仅同主题、列举劳动权利、适用范围、基本原则，或把计算规则当成 entitlement（是否应当给付）的细化，一律拒绝。两条规定仅相邻、关联或反方向才成立，也拒绝。无显式引用才保留。\n返回 JSON 对象，relation 只能是 ELABORATES 或 NONE，confidence 为 0 到 1 的数字，reason 用中文说明关键对应点或拒绝原因。\n\nA 《劳动合同法》第六十三条 第五章 特别规定\n【第1款】\n被派遣劳动者享有与用工单位的劳动者同工同酬的权利。用工单位应当按照同工同酬原则，对被派遣劳动者与本单位同类岗位的劳动者实行相同的劳动报酬分配办法。用工单位无同类岗位劳动者的，参照用工单位所在地相同或者相近岗位劳动者的劳动报酬确定。\n【第2款】\n劳务派遣单位与被派遣劳动者订立的劳动合同和与用工单位订立的劳务派遣协议，载明或者约定的向被派遣劳动者支付的劳动报酬应当符合前款规定。\n\nB 《劳动法》第四十六条 第五章 工资\n【第1款】\n工资分配应当遵循按劳分配原则，实行同工同酬。\n【第2款】\n工资水平在经济发展的基础上逐步提高。国家对工资总量实行宏观调控。\n"
+      }
+    ]
+  },
+  "response": {
+    "id": "7b78b7d8-95f4-4cbf-8556-2cfbaee1eb17",
+    "object": "chat.completion",
+    "created": 1795677887,
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"relation\": \"NONE\", \"confidence\": 0.95, \"reason\": \"B 第四十六条属于工资分配的总则性原则条文（按劳分配、同工同酬原则及宏观调控），并非对同一具体事项作出可执行规定；A 第六十三条虽涉及同工同酬，但 B 未规定被派遣劳动者与用工单位同类岗位的具体报酬分配办法、参照标准等执行细节，A 不是对 B 已有具体权利义务的细化，仅属同主题的原则性呼应，故不成立 ELABORATES。\"}"
+        },
+        "logprobs": null,
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 369,
+      "completion_tokens": 117,
+      "total_tokens": 486,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 369
+    },
+    "system_fingerprint": "bc19ba97cbe016479903222bb1578db6"
+  },
+  "attempts": 1,
+  "request_errors": []
+}

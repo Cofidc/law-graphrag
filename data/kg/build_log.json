@@ -2,7 +2,7 @@
   "schema": "0.3",
   "mode": "full",
   "status": "complete",
-  "built_at": "2026-11-26T07:06:58+00:00",
+  "built_at": "2026-11-26T07:33:05+00:00",
   "model": "deepseek-flash",
   "temperature": 0,
   "thinking": "disabled",
@@ -21,24 +21,24 @@
     "cached": 95
   },
   "nodes": {
-    "Law": 0,
-    "Article": 0,
+    "Law": 8,
+    "Article": 537,
     "Concept": 584,
-    "Situation": 1055,
-    "Consequence": 670,
+    "Situation": 1126,
+    "Consequence": 717,
     "Procedure": 18
   },
   "edges": {
-    "CONTAINS": 0,
-    "CITES": 0,
+    "CONTAINS": 537,
+    "CITES": 97,
     "REPEALS": 1,
     "SUPERSEDES": 12,
-    "ELABORATES": 253,
-    "SANCTIONS": 185,
-    "ABOUT": 1140,
-    "APPLIES_WHEN": 1235,
-    "PROVIDES": 804,
-    "GOVERNS": 217,
+    "ELABORATES": 226,
+    "SANCTIONS": 180,
+    "ABOUT": 1125,
+    "APPLIES_WHEN": 1301,
+    "PROVIDES": 852,
+    "GOVERNS": 193,
     "NEXT_STEP": 29
   },
   "discarded_counts": {
@@ -79452,7 +79452,7 @@
       }
     }
   },
-  "rule_about_edges": 74,
+  "rule_about_edges": 72,
   "api": {
     "attempts": 1467,
     "generation_attempts": 4437,
@@ -80473,27 +80473,26 @@
   ],
   "degrees": {
     "distribution": {
-      "1": 1893,
-      "2": 265,
-      "3": 84,
-      "4": 19,
-      "5": 18,
+      "1": 2010,
+      "2": 269,
+      "3": 79,
+      "4": 23,
+      "5": 16,
       "6": 9,
-      "7": 12,
-      "8": 8,
-      "9": 6,
+      "7": 13,
+      "8": 7,
+      "9": 7,
       "10": 2,
       "11": 3,
       "12": 3,
-      "21": 1,
       "32": 1,
+      "39": 1,
       "40": 1,
-      "42": 1,
       "50": 1
     },
-    "middle_nodes": 2327,
-    "bridge_nodes": 434,
-    "bridge_rate": 0.18650623119896864,
+    "middle_nodes": 2445,
+    "bridge_nodes": 435,
+    "bridge_rate": 0.17791411042944785,
     "hub_candidates": [
       {
         "id": "Procedure:诉讼",
@@ -80502,28 +80501,22 @@
         "article_count": 50
       },
       {
-        "id": "Concept:经济补偿",
-        "label": "Concept",
-        "name": "经济补偿",
-        "article_count": 42
-      },
-      {
         "id": "Procedure:劳动仲裁",
         "label": "Procedure",
         "name": "劳动仲裁",
         "article_count": 40
       },
       {
+        "id": "Concept:经济补偿",
+        "label": "Concept",
+        "name": "经济补偿",
+        "article_count": 39
+      },
+      {
         "id": "Procedure:劳动保障监察",
         "label": "Procedure",
         "name": "劳动保障监察",
         "article_count": 32
-      },
-      {
-        "id": "Procedure:协商",
-        "label": "Procedure",
-        "name": "协商",
-        "article_count": 21
       },
       {
         "id": "Concept:工伤保险待遇",
@@ -80601,6 +80594,12 @@
         "id": "Concept:试用期",
         "label": "Concept",
         "name": "试用期",
+        "article_count": 9
+      },
+      {
+        "id": "Consequence:追究刑事责任",
+        "label": "Consequence",
+        "name": "追究刑事责任",
         "article_count": 9
       },
       {
@@ -81378,20 +81377,6 @@
                 "ELABORATES",
                 "ldhtf_ssl:11",
                 true
-              ]
-            ],
-            [
-              [
-                "ldhtf:14",
-                "GOVERNS",
-                "Procedure:协商",
-                true
-              ],
-              [
-                "Procedure:协商",
-                "GOVERNS",
-                "ldhtf_ssl:11",
-                false
               ]
             ]
           ]
@@ -83354,7 +83339,7 @@
                 "gsbxtl:33",
                 "ELABORATES",
                 "shbxf:39",
-                false
+                true
               ]
             ],
             [
@@ -83383,7 +83368,7 @@
                 "gsbxtl:37",
                 "ELABORATES",
                 "shbxf:38",
-                false
+                true
               ]
             ],
             [
@@ -83596,20 +83581,6 @@
                 "ABOUT",
                 "ldhtf:46",
                 false
-              ]
-            ],
-            [
-              [
-                "ldhtf:38",
-                "CITES",
-                "jieshi1:46",
-                false
-              ],
-              [
-                "jieshi1:46",
-                "ELABORATES",
-                "ldhtf:46",
-                true
               ]
             ],
             [
@@ -84328,5 +84299,3230 @@
         }
       ]
     }
-  ]
+  ],
+  "v11": {
+    "model": "deepseek-flash",
+    "temperature": 0,
+    "steps": {
+      "1": {
+        "instances": 41,
+        "supplemented_articles": 40,
+        "items_before_in_changed_groups": 152,
+        "items_after_in_changed_groups": 233,
+        "new_extractions": 108,
+        "listed_paragraphs": 72,
+        "checked_articles": 40,
+        "checked_requests": 57,
+        "retry_requests": 15,
+        "item_slots": 338,
+        "covered_before": 237,
+        "covered_after": 338,
+        "plans": [
+          {
+            "article": "ldhtf:14",
+            "paragraph": 2,
+            "bucket": "situations",
+            "item_count": 3,
+            "before": [
+              1,
+              3
+            ],
+            "requested": [
+              2
+            ],
+            "after": [
+              1,
+              2,
+              3
+            ]
+          },
+          {
+            "article": "ldhtf:17",
+            "paragraph": 1,
+            "bucket": "consequences",
+            "item_count": 9,
+            "before": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9
+            ],
+            "requested": [],
+            "after": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9
+            ]
+          },
+          {
+            "article": "ldhtf:26",
+            "paragraph": 1,
+            "bucket": "situations",
+            "item_count": 3,
+            "before": [
+              1,
+              2,
+              3
+            ],
+            "requested": [],
+            "after": [
+              1,
+              2,
+              3
+            ]
+          },
+          {
+            "article": "ldhtf:38",
+            "paragraph": 1,
+            "bucket": "situations",
+            "item_count": 6,
+            "before": [
+              1,
+              2,
+              3,
+              4
+            ],
+            "requested": [
+              5,
+              6
+            ],
+            "after": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ]
+          },
+          {
+            "article": "ldhtf:39",
+            "paragraph": 1,
+            "bucket": "situations",
+            "item_count": 6,
+            "before": [
+              1,
+              2,
+              3,
+              6
+            ],
+            "requested": [
+              4,
+              5
+            ],
+            "after": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ]
+          },
+          {
+            "article": "ldhtf:40",
+            "paragraph": 1,
+            "bucket": "situations",
+            "item_count": 3,
+            "before": [
+              1,
+              2,
+              3
+            ],
+            "requested": [],
+            "after": [
+              1,
+              2,
+              3
+            ]
+          },
+          {
+            "article": "ldhtf:41",
+            "paragraph": 1,
+            "bucket": "situations",
+            "item_count": 4,
+            "before": [
+              1,
+              2,
+              4
+            ],
+            "requested": [
+              3
+            ],
+            "after": [
+              1,
+              2,
+              3,
+              4
+            ]
+          },
+          {
+            "article": "ldhtf:41",
+            "paragraph": 2,
+            "bucket": "situations",
+            "item_count": 3,
+            "before": [],
+            "requested": [
+              1,
+              2,
+              3
+            ],
+            "after": [
+              1,
+              2,
+              3
+            ]
+          },
+          {
+            "article": "ldhtf:42",
+            "paragraph": 1,
+            "bucket": "situations",
+            "item_count": 6,
+            "before": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "requested": [
+              6
+            ],
+            "after": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ]
+          },
+          {
+            "article": "ldhtf:44",
+            "paragraph": 1,
+            "bucket": "situations",
+            "item_count": 6,
+            "before": [
+              1,
+              2,
+              3,
+              4
+            ],
+            "requested": [
+              5,
+              6
+            ],
+            "after": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ]
+          },
+          {
+            "article": "ldhtf:46",
+            "paragraph": 1,
+            "bucket": "situations",
+            "item_count": 7,
+            "before": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            "requested": [],
+            "after": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ]
+          },
+          {
+            "article": "ldhtf:57",
+            "paragraph": 1,
+            "bucket": "situations",
+            "item_count": 4,
+            "before": [],
+            "requested": [
+              1,
+              2,
+              3,
+              4
+            ],
+            "after": [
+              1,
+              2,
+              3,
+              4
+            ]
+          },
+          {
+            "article": "ldhtf:62",
+            "paragraph": 1,
+            "bucket": "consequences",
+            "item_count": 5,
+            "before": [
+              1,
+              2,
+              3
+            ],
+            "requested": [
+              4,
+              5
+            ],
+            "after": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ]
+          },
+          {
+            "article": "ldhtf:74",
+            "paragraph": 1,
+            "bucket": "situations",
+            "item_count": 7,
+            "before": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ],
+            "requested": [
+              7
+            ],
+            "after": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ]
+          },
+          {
+            "article": "ldhtf:85",
+            "paragraph": 1,
+            "bucket": "situations",
+            "item_count": 4,
+            "before": [
+              1,
+              2,
+              3,
+              4
+            ],
+            "requested": [],
+            "after": [
+              1,
+              2,
+              3,
+              4
+            ]
+          },
+          {
+            "article": "ldhtf:88",
+            "paragraph": 1,
+            "bucket": "situations",
+            "item_count": 4,
+            "before": [
+              1,
+              2,
+              3
+            ],
+            "requested": [
+              4
+            ],
+            "after": [
+              1,
+              2,
+              3,
+              4
+            ]
+          },
+          {
+            "article": "ldf:19",
+            "paragraph": 1,
+            "bucket": "consequences",
+            "item_count": 7,
+            "before": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ],
+            "requested": [
+              7
+            ],
+            "after": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ]
+          },
+          {
+            "article": "ldf:25",
+            "paragraph": 1,
+            "bucket": "situations",
+            "item_count": 4,
+            "before": [
+              1,
+              2,
+              3,
+              4
+            ],
+            "requested": [],
+            "after": [
+              1,
+              2,
+              3,
+              4
+            ]
+          },
+          {
+            "article": "ldf:26",
+            "paragraph": 1,
+            "bucket": "situations",
+            "item_count": 3,
+            "before": [
+              1,
+              2,
+              3
+            ],
+            "requested": [],
+            "after": [
+              1,
+              2,
+              3
+            ]
+          },
+          {
+            "article": "ldf:29",
+            "paragraph": 1,
+            "bucket": "situations",
+            "item_count": 4,
+            "before": [
+              2,
+              3,
+              4
+            ],
+            "requested": [
+              1
+            ],
+            "after": [
+              1,
+              2,
+              3,
+              4
+            ]
+          },
+          {
+            "article": "ldf:32",
+            "paragraph": 1,
+            "bucket": "situations",
+            "item_count": 3,
+            "before": [
+              1
+            ],
+            "requested": [
+              2,
+              3
+            ],
+            "after": [
+              1,
+              2,
+              3
+            ]
+          },
+          {
+            "article": "ldf:40",
+            "paragraph": 1,
+            "bucket": "situations",
+            "item_count": 5,
+            "before": [],
+            "requested": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "after": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ]
+          },
+          {
+            "article": "ldf:42",
+            "paragraph": 1,
+            "bucket": "situations",
+            "item_count": 3,
+            "before": [
+              1,
+              2,
+              3
+            ],
+            "requested": [],
+            "after": [
+              1,
+              2,
+              3
+            ]
+          },
+          {
+            "article": "ldf:44",
+            "paragraph": 1,
+            "bucket": "consequences",
+            "item_count": 3,
+            "before": [],
+            "requested": [
+              1,
+              2,
+              3
+            ],
+            "after": [
+              1,
+              2,
+              3
+            ]
+          },
+          {
+            "article": "ldf:49",
+            "paragraph": 1,
+            "bucket": "situations",
+            "item_count": 5,
+            "before": [],
+            "requested": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "after": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ]
+          },
+          {
+            "article": "ldf:73",
+            "paragraph": 1,
+            "bucket": "situations",
+            "item_count": 5,
+            "before": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "requested": [],
+            "after": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ]
+          },
+          {
+            "article": "ldf:91",
+            "paragraph": 1,
+            "bucket": "situations",
+            "item_count": 4,
+            "before": [
+              1,
+              2,
+              3,
+              4
+            ],
+            "requested": [],
+            "after": [
+              1,
+              2,
+              3,
+              4
+            ]
+          },
+          {
+            "article": "ldhtf_ssl:18",
+            "paragraph": 1,
+            "bucket": "situations",
+            "item_count": 13,
+            "before": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              9,
+              10,
+              11,
+              12,
+              13
+            ],
+            "requested": [
+              8
+            ],
+            "after": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13
+            ]
+          },
+          {
+            "article": "ldhtf_ssl:19",
+            "paragraph": 1,
+            "bucket": "situations",
+            "item_count": 14,
+            "before": [
+              1,
+              2,
+              3,
+              4,
+              7,
+              9,
+              11,
+              12
+            ],
+            "requested": [
+              5,
+              6,
+              8,
+              10,
+              13,
+              14
+            ],
+            "after": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14
+            ]
+          },
+          {
+            "article": "ldhtf_ssl:26",
+            "paragraph": 2,
+            "bucket": "situations",
+            "item_count": 5,
+            "before": [
+              1,
+              2
+            ],
+            "requested": [
+              3,
+              4,
+              5
+            ],
+            "after": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ]
+          },
+          {
+            "article": "ldzytjzcf:2",
+            "paragraph": 1,
+            "bucket": "situations",
+            "item_count": 6,
+            "before": [
+              1,
+              2
+            ],
+            "requested": [
+              3,
+              4,
+              5,
+              6
+            ],
+            "after": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ]
+          },
+          {
+            "article": "ldzytjzcf:10",
+            "paragraph": 1,
+            "bucket": "consequences",
+            "item_count": 3,
+            "before": [],
+            "requested": [
+              1,
+              2,
+              3
+            ],
+            "after": [
+              1,
+              2,
+              3
+            ]
+          },
+          {
+            "article": "ldzytjzcf:19",
+            "paragraph": 2,
+            "bucket": "consequences",
+            "item_count": 4,
+            "before": [],
+            "requested": [
+              1,
+              2,
+              3,
+              4
+            ],
+            "after": [
+              1,
+              2,
+              3,
+              4
+            ]
+          },
+          {
+            "article": "ldzytjzcf:20",
+            "paragraph": 2,
+            "bucket": "situations",
+            "item_count": 4,
+            "before": [
+              1,
+              2,
+              4
+            ],
+            "requested": [
+              3
+            ],
+            "after": [
+              1,
+              2,
+              3,
+              4
+            ]
+          },
+          {
+            "article": "ldzytjzcf:28",
+            "paragraph": 2,
+            "bucket": "consequences",
+            "item_count": 3,
+            "before": [],
+            "requested": [
+              1,
+              2,
+              3
+            ],
+            "after": [
+              1,
+              2,
+              3
+            ]
+          },
+          {
+            "article": "ldzytjzcf:33",
+            "paragraph": 1,
+            "bucket": "situations",
+            "item_count": 4,
+            "before": [
+              1,
+              2,
+              3,
+              4
+            ],
+            "requested": [],
+            "after": [
+              1,
+              2,
+              3,
+              4
+            ]
+          },
+          {
+            "article": "ldzytjzcf:49",
+            "paragraph": 1,
+            "bucket": "situations",
+            "item_count": 6,
+            "before": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "requested": [
+              6
+            ],
+            "after": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ]
+          },
+          {
+            "article": "jieshi1:1",
+            "paragraph": 1,
+            "bucket": "situations",
+            "item_count": 9,
+            "before": [
+              1,
+              2,
+              3,
+              4,
+              6,
+              7
+            ],
+            "requested": [
+              5,
+              8,
+              9
+            ],
+            "after": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9
+            ]
+          },
+          {
+            "article": "jieshi1:2",
+            "paragraph": 1,
+            "bucket": "situations",
+            "item_count": 6,
+            "before": [
+              1,
+              3,
+              4,
+              5
+            ],
+            "requested": [
+              2,
+              6
+            ],
+            "after": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ]
+          },
+          {
+            "article": "jieshi1:12",
+            "paragraph": 1,
+            "bucket": "situations",
+            "item_count": 6,
+            "before": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "requested": [
+              6
+            ],
+            "after": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ]
+          },
+          {
+            "article": "jieshi1:24",
+            "paragraph": 1,
+            "bucket": "situations",
+            "item_count": 7,
+            "before": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            "requested": [],
+            "after": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ]
+          },
+          {
+            "article": "jieshi1:45",
+            "paragraph": 1,
+            "bucket": "situations",
+            "item_count": 5,
+            "before": [
+              1,
+              3,
+              4,
+              5
+            ],
+            "requested": [
+              2
+            ],
+            "after": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ]
+          },
+          {
+            "article": "jieshi1:46",
+            "paragraph": 2,
+            "bucket": "situations",
+            "item_count": 5,
+            "before": [
+              1,
+              2
+            ],
+            "requested": [
+              3,
+              4,
+              5
+            ],
+            "after": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ]
+          },
+          {
+            "article": "jieshi2:4",
+            "paragraph": 1,
+            "bucket": "situations",
+            "item_count": 3,
+            "before": [
+              1,
+              2,
+              3
+            ],
+            "requested": [],
+            "after": [
+              1,
+              2,
+              3
+            ]
+          },
+          {
+            "article": "jieshi2:7",
+            "paragraph": 1,
+            "bucket": "situations",
+            "item_count": 3,
+            "before": [
+              1,
+              2,
+              3
+            ],
+            "requested": [],
+            "after": [
+              1,
+              2,
+              3
+            ]
+          },
+          {
+            "article": "jieshi2:8",
+            "paragraph": 1,
+            "bucket": "situations",
+            "item_count": 3,
+            "before": [
+              1,
+              2,
+              3
+            ],
+            "requested": [],
+            "after": [
+              1,
+              2,
+              3
+            ]
+          },
+          {
+            "article": "jieshi2:10",
+            "paragraph": 1,
+            "bucket": "situations",
+            "item_count": 4,
+            "before": [
+              1,
+              2,
+              3,
+              4
+            ],
+            "requested": [],
+            "after": [
+              1,
+              2,
+              3,
+              4
+            ]
+          },
+          {
+            "article": "jieshi2:16",
+            "paragraph": 1,
+            "bucket": "situations",
+            "item_count": 6,
+            "before": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ],
+            "requested": [],
+            "after": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ]
+          },
+          {
+            "article": "shbxf:30",
+            "paragraph": 1,
+            "bucket": "situations",
+            "item_count": 4,
+            "before": [
+              1,
+              2,
+              3,
+              4
+            ],
+            "requested": [],
+            "after": [
+              1,
+              2,
+              3,
+              4
+            ]
+          },
+          {
+            "article": "shbxf:37",
+            "paragraph": 1,
+            "bucket": "situations",
+            "item_count": 4,
+            "before": [
+              1,
+              2,
+              3,
+              4
+            ],
+            "requested": [],
+            "after": [
+              1,
+              2,
+              3,
+              4
+            ]
+          },
+          {
+            "article": "shbxf:38",
+            "paragraph": 1,
+            "bucket": "consequences",
+            "item_count": 9,
+            "before": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              7,
+              9
+            ],
+            "requested": [
+              6,
+              8
+            ],
+            "after": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9
+            ]
+          },
+          {
+            "article": "shbxf:39",
+            "paragraph": 1,
+            "bucket": "consequences",
+            "item_count": 3,
+            "before": [
+              1,
+              2,
+              3
+            ],
+            "requested": [],
+            "after": [
+              1,
+              2,
+              3
+            ]
+          },
+          {
+            "article": "shbxf:43",
+            "paragraph": 1,
+            "bucket": "situations",
+            "item_count": 3,
+            "before": [
+              1,
+              2,
+              3
+            ],
+            "requested": [],
+            "after": [
+              1,
+              2,
+              3
+            ]
+          },
+          {
+            "article": "shbxf:45",
+            "paragraph": 1,
+            "bucket": "situations",
+            "item_count": 3,
+            "before": [
+              1,
+              2,
+              3
+            ],
+            "requested": [],
+            "after": [
+              1,
+              2,
+              3
+            ]
+          },
+          {
+            "article": "shbxf:51",
+            "paragraph": 1,
+            "bucket": "situations",
+            "item_count": 5,
+            "before": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "requested": [],
+            "after": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ]
+          },
+          {
+            "article": "shbxf:55",
+            "paragraph": 1,
+            "bucket": "situations",
+            "item_count": 3,
+            "before": [],
+            "requested": [
+              1,
+              2,
+              3
+            ],
+            "after": [
+              1,
+              2,
+              3
+            ]
+          },
+          {
+            "article": "shbxf:56",
+            "paragraph": 1,
+            "bucket": "situations",
+            "item_count": 3,
+            "before": [
+              1,
+              2,
+              3
+            ],
+            "requested": [],
+            "after": [
+              1,
+              2,
+              3
+            ]
+          },
+          {
+            "article": "shbxf:79",
+            "paragraph": 2,
+            "bucket": "consequences",
+            "item_count": 3,
+            "before": [],
+            "requested": [
+              1,
+              2,
+              3
+            ],
+            "after": [
+              1,
+              2,
+              3
+            ]
+          },
+          {
+            "article": "shbxf:89",
+            "paragraph": 1,
+            "bucket": "situations",
+            "item_count": 5,
+            "before": [
+              1,
+              2,
+              3,
+              5
+            ],
+            "requested": [
+              4
+            ],
+            "after": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ]
+          },
+          {
+            "article": "gsbxtl:14",
+            "paragraph": 1,
+            "bucket": "situations",
+            "item_count": 7,
+            "before": [
+              4
+            ],
+            "requested": [
+              1,
+              2,
+              3,
+              5,
+              6,
+              7
+            ],
+            "after": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ]
+          },
+          {
+            "article": "gsbxtl:15",
+            "paragraph": 1,
+            "bucket": "situations",
+            "item_count": 3,
+            "before": [
+              1
+            ],
+            "requested": [
+              1,
+              2,
+              3
+            ],
+            "after": [
+              1,
+              2,
+              3
+            ]
+          },
+          {
+            "article": "gsbxtl:16",
+            "paragraph": 1,
+            "bucket": "situations",
+            "item_count": 3,
+            "before": [
+              1,
+              2,
+              3
+            ],
+            "requested": [],
+            "after": [
+              1,
+              2,
+              3
+            ]
+          },
+          {
+            "article": "gsbxtl:18",
+            "paragraph": 1,
+            "bucket": "consequences",
+            "item_count": 3,
+            "before": [],
+            "requested": [
+              1,
+              2,
+              3
+            ],
+            "after": [
+              1,
+              2,
+              3
+            ]
+          },
+          {
+            "article": "gsbxtl:24",
+            "paragraph": 2,
+            "bucket": "consequences",
+            "item_count": 3,
+            "before": [
+              1,
+              2,
+              3
+            ],
+            "requested": [],
+            "after": [
+              1,
+              2,
+              3
+            ]
+          },
+          {
+            "article": "gsbxtl:35",
+            "paragraph": 1,
+            "bucket": "consequences",
+            "item_count": 3,
+            "before": [
+              1,
+              2,
+              3
+            ],
+            "requested": [],
+            "after": [
+              1,
+              2,
+              3
+            ]
+          },
+          {
+            "article": "gsbxtl:39",
+            "paragraph": 1,
+            "bucket": "consequences",
+            "item_count": 3,
+            "before": [],
+            "requested": [
+              1,
+              2,
+              3
+            ],
+            "after": [
+              1,
+              2,
+              3
+            ]
+          },
+          {
+            "article": "gsbxtl:42",
+            "paragraph": 1,
+            "bucket": "situations",
+            "item_count": 3,
+            "before": [
+              1,
+              2,
+              3
+            ],
+            "requested": [],
+            "after": [
+              1,
+              2,
+              3
+            ]
+          },
+          {
+            "article": "gsbxtl:46",
+            "paragraph": 1,
+            "bucket": "consequences",
+            "item_count": 6,
+            "before": [
+              1,
+              2,
+              5,
+              6
+            ],
+            "requested": [
+              3,
+              4
+            ],
+            "after": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ]
+          },
+          {
+            "article": "gsbxtl:55",
+            "paragraph": 1,
+            "bucket": "situations",
+            "item_count": 5,
+            "before": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "requested": [],
+            "after": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ]
+          },
+          {
+            "article": "gsbxtl:57",
+            "paragraph": 1,
+            "bucket": "situations",
+            "item_count": 3,
+            "before": [],
+            "requested": [
+              1,
+              2,
+              3
+            ],
+            "after": [
+              1,
+              2,
+              3
+            ]
+          },
+          {
+            "article": "gsbxtl:58",
+            "paragraph": 1,
+            "bucket": "situations",
+            "item_count": 3,
+            "before": [
+              1,
+              2,
+              3
+            ],
+            "requested": [],
+            "after": [
+              1,
+              2,
+              3
+            ]
+          },
+          {
+            "article": "gsbxtl:61",
+            "paragraph": 1,
+            "bucket": "situations",
+            "item_count": 3,
+            "before": [
+              1,
+              2,
+              3
+            ],
+            "requested": [],
+            "after": [
+              1,
+              2,
+              3
+            ]
+          }
+        ]
+      },
+      "2": {
+        "instances": 23,
+        "supplemented_articles": 21,
+        "items_before_in_changed_groups": 0,
+        "items_after_in_changed_groups": 35,
+        "new_extractions": 35,
+        "checked_articles": 90,
+        "checked_categories": {
+          "consequences": 82,
+          "situations": 22
+        }
+      },
+      "3": {
+        "instances": 15,
+        "removed": 15
+      },
+      "4": {
+        "instances": 3,
+        "redirected": 3,
+        "removed": 0,
+        "redirected_to_existing_link": 2,
+        "retained_independent_generic_hit": 0
+      },
+      "5": {
+        "instances": 23,
+        "removed": 26
+      },
+      "6": {
+        "instances": 29,
+        "checked": 30,
+        "revoked": 27,
+        "min_confidence": 0.8,
+        "decisions": {
+          "1c1bf914d7a7cecb40048d365a1ff72803e5f47167053975142bf9317c2efecd": {
+            "src": "ldhtf_ssl:11",
+            "dst": "ldhtf:3",
+            "keep": false,
+            "result": {
+              "relation": "NONE",
+              "confidence": 0.95,
+              "reason": "B 第三条是总则中的基本原则条款，仅规定订立劳动合同应遵循合法、公平、平等自愿、协商一致、诚实信用原则，并未对同一具体事项作出可执行规定。A 第十一条虽在协商确定合同内容时援引这些原则，但核心是规定劳动者依劳动合同法第十四条第二款提出订立无固定期限劳动合同时用人单位应订立，以及协商不一致时依第十八条执行；这些具体权利义务与程序并非 B 所规定，B 只是原则性宣示，不构成对同一具体事项的规定，故不成立 ELABORATES。"
+            },
+            "reason": "无固定期限劳动合同的签订依据是第十四条，第三条仅给出合同订立原则。"
+          },
+          "947390db632dafc8494f45a03a40fc79c56941f256d3cea815e618f3c63eee13": {
+            "src": "ldhtf:4",
+            "dst": "ldf:4",
+            "keep": false,
+            "result": {
+              "relation": "NONE",
+              "confidence": 0.95,
+              "reason": "B 仅为总则性原则条文，笼统要求用人单位建立和完善规章制度，未对同一具体事项作出可指出的规定；A 第2-4款关于民主程序、协商修改、公示告知等具体程序与标准，B 均未涉及，无法构成 A 对 B 的执行细节细化，故不保留 ELABORATES。"
+            },
+            "reason": "B 仅为总则性原则条文，笼统要求用人单位建立和完善规章制度，未对同一具体事项作出可指出的规定；A 第2-4款关于民主程序、协商修改、公示告知等具体程序与标准，B 均未涉及，无法构成 A 对 B 的执行细节细化，故不保留 ELABORATES。"
+          },
+          "a5d52dd5ae713be2732a9a6822c68f2145876b61341bb032dbd9c1a7e438ff6d": {
+            "src": "ldhtf:63",
+            "dst": "ldf:46",
+            "keep": false,
+            "result": {
+              "relation": "NONE",
+              "confidence": 0.95,
+              "reason": "B 第四十六条属于工资分配的总则性原则条文（按劳分配、同工同酬原则及宏观调控），并非对同一具体事项作出可执行规定；A 第六十三条虽涉及同工同酬，但 B 未规定被派遣劳动者与用工单位同类岗位的具体报酬分配办法、参照标准等执行细节，A 不是对 B 已有具体权利义务的细化，仅属同主题的原则性呼应，故不成立 ELABORATES。"
+            },
+            "reason": "B 第四十六条属于工资分配的总则性原则条文（按劳分配、同工同酬原则及宏观调控），并非对同一具体事项作出可执行规定；A 第六十三条虽涉及同工同酬，但 B 未规定被派遣劳动者与用工单位同类岗位的具体报酬分配办法、参照标准等执行细节，A 不是对 B 已有具体权利义务的细化，仅属同主题的原则性呼应，故不成立 ELABORATES。"
+          },
+          "d21c7670b561e03c6c552e97221b57c22c6ee89bca99fdaa057744443b3adfbd": {
+            "src": "ldhtf:64",
+            "dst": "ldf:7",
+            "keep": false,
+            "result": {
+              "relation": "NONE",
+              "confidence": 0.95,
+              "reason": "B是《劳动法》总则中关于劳动者参加和组织工会权利及工会职责的原则性规定，未针对劳务派遣这一具体事项作出规定；A虽涉及被派遣劳动者参加工会的具体主体选择，但B并未就同一具体事项设定可指出的执行细节，二者仅为同主题（工会权利）的一般与特别关系，不构成A对B的细化。"
+            },
+            "reason": "B是《劳动法》总则中关于劳动者参加和组织工会权利及工会职责的原则性规定，未针对劳务派遣这一具体事项作出规定；A虽涉及被派遣劳动者参加工会的具体主体选择，但B并未就同一具体事项设定可指出的执行细节，二者仅为同主题（工会权利）的一般与特别关系，不构成A对B的细化。"
+          },
+          "f7189347412a8aa138fab7c8118ffac60e0c3bf53fce0cd1120bb307548c0855": {
+            "src": "ldhtf:4",
+            "dst": "ldf:3",
+            "keep": false,
+            "result": {
+              "relation": "NONE",
+              "confidence": 0.97,
+              "reason": "B 是总则性条文，仅概括列举劳动者的权利与义务，未对同一具体事项作出规定；A 规定用人单位建立规章制度及民主程序、公示义务，属于另一具体事项。B 未为 A 的具体程序或义务提供可指出的执行细节，二者仅同属劳动权利主题，不构成细化关系。"
+            },
+            "reason": "《劳动法》第三条列举基本权利义务，规章制度具体对应第四条。"
+          },
+          "ef87cc77ba8e5183b378638578a80b687d0771f6d90efe0b621579bbc56f88c1": {
+            "src": "jieshi1:50",
+            "dst": "ldf:4",
+            "keep": false,
+            "result": {
+              "type": "json_object",
+              "relation": "NONE",
+              "confidence": 0.95,
+              "reason": "B《劳动法》第四条是总则章的原则性条文，仅概括要求用人单位依法建立和完善规章制度，未对同一具体事项作出可操作规定；A则具体规定了规章制度作为裁判依据的条件（民主程序、合法性、公示）及与合同约定冲突时的优先适用规则。B未明确规定A所细化的具体权利、义务、程序或标准，二者仅为同主题关联，不构成ELABORATES。"
+            },
+            "reason": "B《劳动法》第四条是总则章的原则性条文，仅概括要求用人单位依法建立和完善规章制度，未对同一具体事项作出可操作规定；A则具体规定了规章制度作为裁判依据的条件（民主程序、合法性、公示）及与合同约定冲突时的优先适用规则。B未明确规定A所细化的具体权利、义务、程序或标准，二者仅为同主题关联，不构成ELABORATES。"
+          },
+          "46a8fd5173282e0297a38f893cbc75f55c58bd77d4525d878d8e89165ce04440": {
+            "src": "gsbxtl:53",
+            "dst": "ldf:7",
+            "keep": false,
+            "result": {
+              "relation": "NONE",
+              "confidence": 0.95,
+              "reason": "B是总则性条款，仅原则性规定劳动者参加组织工会的权利及工会代表维护劳动者权益，未对工伤保险这一具体事项作出规定；A虽涉及工会监督工伤保险工作，但B未提供同一具体事项的执行细节，二者仅为同主题关联，不构成细化关系。"
+            },
+            "reason": "B是总则性条款，仅原则性规定劳动者参加组织工会的权利及工会代表维护劳动者权益，未对工伤保险这一具体事项作出规定；A虽涉及工会监督工伤保险工作，但B未提供同一具体事项的执行细节，二者仅为同主题关联，不构成细化关系。"
+          },
+          "fb7fcd549f466a2eead9f8a49407b027a567174ddf1db2e3eda547e3a5602db7": {
+            "src": "ldhtf:11",
+            "dst": "ldf:46",
+            "keep": false,
+            "result": {
+              "type": "json_object",
+              "relation": "NONE",
+              "confidence": 0.9,
+              "reason": "B第46条第1款仅规定工资分配原则和同工同酬的一般原则，属于总则性/原则性规定，未对A所涉'未订立书面合同且劳动报酬约定不明时如何确定报酬'这一具体事项作出规定。A中的'同工同酬'是作为兜底计算标准引用，并非对B原则的细化执行细节；两者仅同主题（同工同酬），不构成A细化B的ELABORATES关系。"
+            },
+            "reason": "B第46条第1款仅规定工资分配原则和同工同酬的一般原则，属于总则性/原则性规定，未对A所涉'未订立书面合同且劳动报酬约定不明时如何确定报酬'这一具体事项作出规定。A中的'同工同酬'是作为兜底计算标准引用，并非对B原则的细化执行细节；两者仅同主题（同工同酬），不构成A细化B的ELABORATES关系。"
+          },
+          "eaa59050a1753097820fc262b55b8f6d9aad4454d6bf2ba4df2dbed3e988817d": {
+            "src": "ldhtf_ssl:3",
+            "dst": "ldhtf:2",
+            "keep": false,
+            "result": {
+              "relation": "NONE",
+              "confidence": 0.95,
+              "reason": "B 第二条界定用人单位的适用范围（哪些组织适用本法），属于总则性适用范围条款，并未对某一具体事项规定具体权利义务；A 第三条只是将合伙组织、基金会纳入用人单位范围，是对适用主体范围的补充列举，而非对 B 已有具体权利、义务、程序或标准的执行细节细化。二者仅同主题（用人单位范围），不构成 ELABORATES。"
+            },
+            "reason": "B 第二条界定用人单位的适用范围（哪些组织适用本法），属于总则性适用范围条款，并未对某一具体事项规定具体权利义务；A 第三条只是将合伙组织、基金会纳入用人单位范围，是对适用主体范围的补充列举，而非对 B 已有具体权利、义务、程序或标准的执行细节细化。二者仅同主题（用人单位范围），不构成 ELABORATES。"
+          },
+          "262b05b7f7d53c00477110ee9f0c25c0fb7baf0d0bc6c47912543d1d33a02a38": {
+            "src": "ldhtf_ssl:4",
+            "dst": "ldhtf:2",
+            "keep": false,
+            "result": {
+              "relation": "NONE",
+              "confidence": 0.9,
+              "reason": "B是总则中关于本法适用范围的原则性条文，仅规定哪些用人单位与劳动者订立劳动合同适用本法，并未对分支机构订立劳动合同这一具体事项作出规定；A规定的是分支机构作为用人单位或受委托订立劳动合同的具体规则，属于对用人单位主体资格的具体展开，而非对B已有具体权利义务、程序或标准的执行细节细化。二者仅为总则适用范围与分则具体规则的关联，不构成ELABORATES。"
+            },
+            "reason": "B是总则中关于本法适用范围的原则性条文，仅规定哪些用人单位与劳动者订立劳动合同适用本法，并未对分支机构订立劳动合同这一具体事项作出规定；A规定的是分支机构作为用人单位或受委托订立劳动合同的具体规则，属于对用人单位主体资格的具体展开，而非对B已有具体权利义务、程序或标准的执行细节细化。二者仅为总则适用范围与分则具体规则的关联，不构成ELABORATES。"
+          },
+          "824320e42c7919fcaefc794ceaee0289435cbe965c9e57e99d173169a5a27276": {
+            "src": "ldhtf_ssl:8",
+            "dst": "ldhtf:2",
+            "keep": false,
+            "result": {
+              "relation": "NONE",
+              "confidence": 0.97,
+              "reason": "B是总则中的适用范围条款，仅规定本法适用于哪些用人单位与劳动者的劳动合同关系，并未对职工名册这一具体事项作出规定；A规定职工名册应包含的具体内容，属于对《劳动合同法》第七条职工名册义务的细化，而非对B的细化。B不涉及同一具体事项，故不成立ELABORATES。"
+            },
+            "reason": "B是总则中的适用范围条款，仅规定本法适用于哪些用人单位与劳动者的劳动合同关系，并未对职工名册这一具体事项作出规定；A规定职工名册应包含的具体内容，属于对《劳动合同法》第七条职工名册义务的细化，而非对B的细化。B不涉及同一具体事项，故不成立ELABORATES。"
+          },
+          "1b01dcd30d17c240acd4135400c2621f4c09a8557cd2e945444c5783eaee4046": {
+            "src": "ldhtf_ssl:37",
+            "dst": "ldzytjzcf:2",
+            "keep": false,
+            "result": {
+              "relation": "NONE",
+              "confidence": 0.9,
+              "reason": "A 是准用性条款，将劳动合同争议指引至《劳动争议调解仲裁法》处理；B 是该法总则中界定适用范围的条文，列举劳动争议类型。A 并未对 B 所列具体事项提供可指出的执行细节（权利、义务、程序或标准），仅作法律适用指引，属于同主题关联而非细化，故不构成 ELABORATES。"
+            },
+            "reason": "A 是准用性条款，将劳动合同争议指引至《劳动争议调解仲裁法》处理；B 是该法总则中界定适用范围的条文，列举劳动争议类型。A 并未对 B 所列具体事项提供可指出的执行细节（权利、义务、程序或标准），仅作法律适用指引，属于同主题关联而非细化，故不构成 ELABORATES。"
+          },
+          "007ae1629c61b1bbba04ed353da4ff989129595e406b78adca711c949565175d": {
+            "src": "jieshi1:1",
+            "dst": "ldzytjzcf:2",
+            "keep": false,
+            "result": {
+              "type": "json_object",
+              "relation": "NONE",
+              "confidence": 0.93,
+              "reason": "A是司法解释对法院受理劳动争议案件范围的具体列举，B是调解仲裁法对劳动争议受案范围的概括规定，二者虽同属劳动争议范围主题，但A并非对B中某项具体权利、义务、程序或标准的执行细节细化；A的列举属于受案范围的展开，而非对B已有具体规定的可指出的细化，且B为总则性适用范围条款，故不构成ELABORATES。"
+            },
+            "reason": "A是司法解释对法院受理劳动争议案件范围的具体列举，B是调解仲裁法对劳动争议受案范围的概括规定，二者虽同属劳动争议范围主题，但A并非对B中某项具体权利、义务、程序或标准的执行细节细化；A的列举属于受案范围的展开，而非对B已有具体规定的可指出的细化，且B为总则性适用范围条款，故不构成ELABORATES。"
+          },
+          "7b9f33a6614b0b9d4ddbdd195db2f300cd98df1398a19eed00d06c4c7faca241": {
+            "src": "jieshi1:2",
+            "dst": "ldzytjzcf:2",
+            "keep": false,
+            "result": {
+              "type": "json_object",
+              "relation": "NONE",
+              "confidence": 0.97,
+              "reason": "A是司法解释对不属于劳动争议情形的排除性列举，B是法律对属于劳动争议并适用本法情形的正面列举。两者方向相反（排除 vs 纳入），且A并非对B中某项具体权利、义务、程序或标准的执行细节细化，而是对受案范围的否定性界定，不构成ELABORATES关系。"
+            },
+            "reason": "A是司法解释对不属于劳动争议情形的排除性列举，B是法律对属于劳动争议并适用本法情形的正面列举。两者方向相反（排除 vs 纳入），且A并非对B中某项具体权利、义务、程序或标准的执行细节细化，而是对受案范围的否定性界定，不构成ELABORATES关系。"
+          },
+          "b4354be8de7bbdddcaf9715ae341919755871b698a15fce7cf029207e12c76ce": {
+            "src": "jieshi1:42",
+            "dst": "ldzytjzcf:6",
+            "keep": true,
+            "result": {
+              "type": "json_object",
+              "relation": "ELABORATES",
+              "confidence": 0.9,
+              "reason": "A条针对加班费这一具体事项，将B条总则性的举证责任规则细化为可操作的执行细节：明确劳动者对加班事实存在承担举证责任，并具体规定用人单位掌握加班事实证据而不提供时承担不利后果，属于对同一具体事项的细化规定，且B条虽在总则章但已明确规定举证责任及用人单位提供证据义务这一具体事项，故保留ELABORATES。"
+            },
+            "reason": "A条针对加班费这一具体事项，将B条总则性的举证责任规则细化为可操作的执行细节：明确劳动者对加班事实存在承担举证责任，并具体规定用人单位掌握加班事实证据而不提供时承担不利后果，属于对同一具体事项的细化规定，且B条虽在总则章但已明确规定举证责任及用人单位提供证据义务这一具体事项，故保留ELABORATES。"
+          },
+          "9adc13c78640147a675ac19afd4c8dbcea0e805a06f5c67174b26fa2eb684171": {
+            "src": "jieshi1:44",
+            "dst": "ldzytjzcf:6",
+            "keep": true,
+            "result": {
+              "type": "json_object",
+              "relation": "ELABORATES",
+              "confidence": 0.82,
+              "reason": "A对B第1款中用人单位提供其掌握管理证据的义务作出了具体化：明确在开除、除名、辞退、解除劳动合同、减少劳动报酬、计算工作年限等特定争议中，举证责任由用人单位承担，属于对同一举证责任事项的执行细节细化，且B虽在总则章但已规定同一具体事项，故保留。"
+            },
+            "reason": "A对B第1款中用人单位提供其掌握管理证据的义务作出了具体化：明确在开除、除名、辞退、解除劳动合同、减少劳动报酬、计算工作年限等特定争议中，举证责任由用人单位承担，属于对同一举证责任事项的执行细节细化，且B虽在总则章但已规定同一具体事项，故保留。"
+          },
+          "277887e3cf919bd510e345d82c984d16fba099699cc0c07553232ebd962ef247": {
+            "src": "ldhtf:85",
+            "dst": "ldzytjzcf:9",
+            "keep": false,
+            "result": {
+              "type": "json_object",
+              "relation": "NONE",
+              "confidence": 0.9,
+              "reason": "A规定用人单位违法时劳动行政部门的责令支付、加付赔偿金等具体责任与标准；B仅规定劳动者可向劳动行政部门投诉、部门应依法处理，属于投诉渠道和一般处理原则，未对A的具体责任、程序或标准提供执行细节，二者仅为同主题关联，不构成细化关系。"
+            },
+            "reason": "A规定用人单位违法时劳动行政部门的责令支付、加付赔偿金等具体责任与标准；B仅规定劳动者可向劳动行政部门投诉、部门应依法处理，属于投诉渠道和一般处理原则，未对A的具体责任、程序或标准提供执行细节，二者仅为同主题关联，不构成细化关系。"
+          },
+          "85e6d3348bfe396f797cce8d3b00e13037bea77ab5cdf7390765a67d6e0a325d": {
+            "src": "jieshi1:5",
+            "dst": "ldzytjzcf:5",
+            "keep": false,
+            "result": {
+              "type": "json_object",
+              "relation": "NONE",
+              "confidence": 0.95,
+              "reason": "B是总则性条文，仅规定劳动争议处理的协商、调解、仲裁、诉讼一般程序顺序，未对仲裁机构无管辖权时法院如何处理这一具体事项作出规定；A规定的是仲裁不予受理后法院按有无管辖权分别处理的执行细节，并非对B已有具体权利义务或程序的细化，二者仅属关联主题，不构成ELABORATES。"
+            },
+            "reason": "B是总则性条文，仅规定劳动争议处理的协商、调解、仲裁、诉讼一般程序顺序，未对仲裁机构无管辖权时法院如何处理这一具体事项作出规定；A规定的是仲裁不予受理后法院按有无管辖权分别处理的执行细节，并非对B已有具体权利义务或程序的细化，二者仅属关联主题，不构成ELABORATES。"
+          },
+          "652be670cdf04c2d4535016a5a1e3170b1190af0dd97ce20e7be7bfef3389435": {
+            "src": "jieshi1:6",
+            "dst": "ldzytjzcf:5",
+            "keep": false,
+            "result": {
+              "type": "json_object",
+              "relation": "NONE",
+              "confidence": 0.95,
+              "reason": "B是总则性程序原则条文，仅概括规定协商、调解、仲裁、诉讼的递进救济途径，未对仲裁机构不予受理后法院如何处理这一具体事项作出规定；A规定的是法院对不予受理裁决不服起诉后的分类受理规则，属于具体程序细节，并非对B已有具体权利义务或程序的执行细化，二者仅主题相关，不构成ELABORATES。"
+            },
+            "reason": "B是总则性程序原则条文，仅概括规定协商、调解、仲裁、诉讼的递进救济途径，未对仲裁机构不予受理后法院如何处理这一具体事项作出规定；A规定的是法院对不予受理裁决不服起诉后的分类受理规则，属于具体程序细节，并非对B已有具体权利义务或程序的执行细化，二者仅主题相关，不构成ELABORATES。"
+          },
+          "c41e5b7a6001a82907fbe54693b7072f1c9f9e348f1459d93b8d345a8807c9e7": {
+            "src": "jieshi1:14",
+            "dst": "ldzytjzcf:5",
+            "keep": false,
+            "result": {
+              "type": "json_object",
+              "relation": "NONE",
+              "confidence": 0.93,
+              "reason": "B是总则性程序原则条文，概括规定协商、调解、仲裁、诉讼的递进救济途径，未对诉讼请求增加、合并审理或独立争议分流等具体事项作出规定。A规定的是法院受理后增加诉讼请求的处理规则（不可分则合并审理、独立争议告知另行仲裁），属于具体程序细节，但B并未就同一具体事项设定可被A细化的权利、义务、程序或标准，二者仅存在劳动争议处理主题上的关联，不构成ELABORATES。"
+            },
+            "reason": "B是总则性程序原则条文，概括规定协商、调解、仲裁、诉讼的递进救济途径，未对诉讼请求增加、合并审理或独立争议分流等具体事项作出规定。A规定的是法院受理后增加诉讼请求的处理规则（不可分则合并审理、独立争议告知另行仲裁），属于具体程序细节，但B并未就同一具体事项设定可被A细化的权利、义务、程序或标准，二者仅存在劳动争议处理主题上的关联，不构成ELABORATES。"
+          },
+          "bd216334492df2795e43abd284b62393f069626670f28239869b27cb28cce5d2": {
+            "src": "jieshi1:31",
+            "dst": "ldzytjzcf:5",
+            "keep": false,
+            "result": {
+              "type": "json_object",
+              "relation": "NONE",
+              "confidence": 0.95,
+              "reason": "B是总则性条文，仅规定劳动争议处理的协商、调解、仲裁、诉讼一般程序路径，未对'遗漏必须共同参加仲裁的当事人'这一具体事项作出规定；A的追加当事人及一并处理规则并非B已有具体权利、义务、程序或标准的执行细节，二者仅属诉讼与仲裁程序衔接的关联，不构成细化关系。"
+            },
+            "reason": "B是总则性条文，仅规定劳动争议处理的协商、调解、仲裁、诉讼一般程序路径，未对'遗漏必须共同参加仲裁的当事人'这一具体事项作出规定；A的追加当事人及一并处理规则并非B已有具体权利、义务、程序或标准的执行细节，二者仅属诉讼与仲裁程序衔接的关联，不构成细化关系。"
+          },
+          "f1ffe99f8f210f243d61c0b6281de4bb00a0a1fa3d65782980082ff4e3cd203c": {
+            "src": "jieshi1:46",
+            "dst": "ldhtf:46",
+            "keep": false,
+            "result": {
+              "type": "json_object",
+              "relation": "NONE",
+              "confidence": 0.93,
+              "reason": "A 规定的是工作年限合并计算及“非因本人原因被安排”的认定情形，属于经济补偿/赔偿金计算中工作年限如何确定的细化规则；B 规定的是用人单位应当支付经济补偿的法定情形（entitlement 是否应当给付）。A 并未对 B 所列任一具体情形的权利、义务、程序或标准提供执行细节，而是解决给付成立后工作年限如何计算的问题，属于把计算规则当作 entitlement 的细化，按规则应拒绝。两条虽同涉经济补偿主题，但非同一具体事项的细化关系。"
+            },
+            "reason": "工作年限计算对应第四十七条，第四十六条规定是否应付经济补偿。"
+          },
+          "659c0e655bf0357b9b3df95002b99d6fd1e28354aace4bb845cdc6aac04319e0": {
+            "src": "gsbxtl:2",
+            "dst": "shbxf:2",
+            "keep": false,
+            "result": {
+              "relation": "NONE",
+              "confidence": 0.95,
+              "reason": "B是社会保险制度的总则性原则条文，概括规定国家建立五类保险制度及公民获得物质帮助的权利，并非对工伤保险同一具体事项作出规定；A虽涉及工伤保险参保与待遇权利，但B未提供可指出的具体执行细节，二者仅为同主题（工伤保险）关联，不构成细化关系。"
+            },
+            "reason": "B是社会保险制度的总则性原则条文，概括规定国家建立五类保险制度及公民获得物质帮助的权利，并非对工伤保险同一具体事项作出规定；A虽涉及工伤保险参保与待遇权利，但B未提供可指出的具体执行细节，二者仅为同主题（工伤保险）关联，不构成细化关系。"
+          },
+          "27ff40c42a775dfdba779642bd912e3bd0eae7a1f56fea604e301a205fb28c55": {
+            "src": "gsbxtl:2",
+            "dst": "shbxf:4",
+            "keep": false,
+            "result": {
+              "type": "json_object",
+              "relation": "NONE",
+              "confidence": 0.95,
+              "reason": "B为总则性、概括性规定，仅泛泛列举用人单位和个人缴纳社保费及享受待遇的权利，未对工伤保险这一具体事项作出可指出的执行细节；A虽涉及工伤保险参保缴费与待遇权利，但B并未细化A的具体权利义务或程序标准，二者仅为同主题关联，不构成ELABORATES。"
+            },
+            "reason": "B为总则性、概括性规定，仅泛泛列举用人单位和个人缴纳社保费及享受待遇的权利，未对工伤保险这一具体事项作出可指出的执行细节；A虽涉及工伤保险参保缴费与待遇权利，但B并未细化A的具体权利义务或程序标准，二者仅为同主题关联，不构成ELABORATES。"
+          },
+          "c9eab9b57e1042ce914e3597723de8b25ff840acc252f2c9e55aa5e5028056e5": {
+            "src": "gsbxtl:51",
+            "dst": "shbxf:6",
+            "keep": false,
+            "result": {
+              "type": "json_object",
+              "relation": "NONE",
+              "confidence": 0.95,
+              "reason": "B为总则性监管原则条款，仅概括规定严格监管、建立制度及鼓励社会监督，未对同一具体事项作出明确规定；A虽涉及工伤保险基金监督，但属于具体部门监督检查职责，B未提供可指出的执行细节对应，不构成细化关系。"
+            },
+            "reason": "B为总则性监管原则条款，仅概括规定严格监管、建立制度及鼓励社会监督，未对同一具体事项作出明确规定；A虽涉及工伤保险基金监督，但属于具体部门监督检查职责，B未提供可指出的执行细节对应，不构成细化关系。"
+          },
+          "03616e3a0e93db12b756eea4ae1009522998b19c6f98734820bc4501541eac0d": {
+            "src": "gsbxtl:5",
+            "dst": "shbxf:7",
+            "keep": false,
+            "result": {
+              "type": "json_object",
+              "relation": "NONE",
+              "confidence": 0.9,
+              "reason": "B规定的是社会保险管理的一般职责分工，属于总则性、原则性条文，并未对工伤保险这一具体事项作出规定；A虽涉及工伤保险工作职责，但B未明确规定同一具体事项，且A未为B已有的具体权利义务、程序或标准提供执行细节，故不构成ELABORATES。"
+            },
+            "reason": "B规定的是社会保险管理的一般职责分工，属于总则性、原则性条文，并未对工伤保险这一具体事项作出规定；A虽涉及工伤保险工作职责，但B未明确规定同一具体事项，且A未为B已有的具体权利义务、程序或标准提供执行细节，故不构成ELABORATES。"
+          },
+          "f70137daabd15e03e02e3521ef1cc93c1e793af4a65fe8eab69a8aa56a4153b1": {
+            "src": "gsbxtl:46",
+            "dst": "shbxf:8",
+            "keep": false,
+            "result": {
+              "type": "json_object",
+              "relation": "NONE",
+              "confidence": 0.9,
+              "reason": "B为总则性条文，仅概括社保经办机构的一般职责，未对工伤保险这一具体事项作出规定；A虽细化经办机构职责，但B并非同一具体事项的明确规定，且A的工伤保险具体职责不能视为对B概括性职责的可指出的执行细节，故不构成ELABORATES。"
+            },
+            "reason": "B为总则性条文，仅概括社保经办机构的一般职责，未对工伤保险这一具体事项作出规定；A虽细化经办机构职责，但B并非同一具体事项的明确规定，且A的工伤保险具体职责不能视为对B概括性职责的可指出的执行细节，故不构成ELABORATES。"
+          },
+          "e4b22cd07c7f5f7cbde2a332b2a55858e59dc59dc15febe5cbd41e90578b6264": {
+            "src": "gsbxtl:53",
+            "dst": "shbxf:9",
+            "keep": false,
+            "result": {
+              "relation": "NONE",
+              "confidence": 0.9,
+              "reason": "B 是总则性、概括性的工会监督权规定，未对同一具体事项作出规定；A 虽涉及工会监督工伤保险，但 B 并未给出可指出的具体执行细节（如程序、标准、权利义务），二者仅为同主题的概括与具体领域关系，不构成 A 细化 B。"
+            },
+            "reason": "B 是总则性、概括性的工会监督权规定，未对同一具体事项作出规定；A 虽涉及工会监督工伤保险，但 B 并未给出可指出的具体执行细节（如程序、标准、权利义务），二者仅为同主题的概括与具体领域关系，不构成 A 细化 B。"
+          },
+          "0e0c9063accb7fc51ac9ee62e7174d177342e93debbdbb81feb2f9ca4ef1b4ba": {
+            "src": "gsbxtl:2",
+            "dst": "shbxf:35",
+            "keep": false,
+            "result": {
+              "relation": "NONE",
+              "confidence": 0.9,
+              "reason": "A 是总则性条文，规定用人单位应当参加工伤保险并缴费、职工享有待遇权利；B 规定缴费的具体计算依据（工资总额与费率）。B 并非对 A 中某项具体权利义务的执行细节细化，而是独立的缴费计算规则；A 也未为 B 提供可指出的执行细节，二者仅同属工伤保险缴费主题，不构成 ELABORATES。"
+            },
+            "reason": "A 是总则性条文，规定用人单位应当参加工伤保险并缴费、职工享有待遇权利；B 规定缴费的具体计算依据（工资总额与费率）。B 并非对 A 中某项具体权利义务的执行细节细化，而是独立的缴费计算规则；A 也未为 B 提供可指出的执行细节，二者仅同属工伤保险缴费主题，不构成 ELABORATES。"
+          },
+          "79fe9ceaf6654a5ea911d9c7efec164fff3db19e4a6a4ace747505046a29d1b0": {
+            "src": "gsbxtl:54",
+            "dst": "ldzytjzcf:2",
+            "keep": true,
+            "result": {
+              "relation": "ELABORATES",
+              "confidence": 0.85,
+              "reason": "A规定工伤待遇争议按劳动争议规定处理，属于对争议处理程序的指引；B在总则中明确将'因社会保险、福利'及'工伤医疗费'等争议纳入劳动争议受案范围，为A所指的'工伤待遇争议'提供了具体的适用范围和程序依据，A为B已有的具体程序/标准提供了可指出的执行细节（即工伤待遇争议属于B所列劳动争议类型），且B对同一具体事项（工伤待遇争议的受理范围）作出规定，非仅原则性条文。"
+            },
+            "reason": "A规定工伤待遇争议按劳动争议规定处理，属于对争议处理程序的指引；B在总则中明确将'因社会保险、福利'及'工伤医疗费'等争议纳入劳动争议受案范围，为A所指的'工伤待遇争议'提供了具体的适用范围和程序依据，A为B已有的具体程序/标准提供了可指出的执行细节（即工伤待遇争议属于B所列劳动争议类型），且B对同一具体事项（工伤待遇争议的受理范围）作出规定，非仅原则性条文。"
+          }
+        }
+      },
+      "7": {
+        "instances": 8,
+        "reversed": 8
+      },
+      "8": {
+        "instances": 5,
+        "removed": 5
+      }
+    },
+    "discarded": [
+      {
+        "article": "ldhtf:14",
+        "bucket": "situations",
+        "reason": "invalid_name",
+        "term": {
+          "name": "用人单位初次实行劳动合同制度时劳动者连续工作满十年且距退休不足十年",
+          "paragraph": 2,
+          "item": 2,
+          "evidence": "用人单位初次实行劳动合同制度或者国有企业改制重新订立劳动合同时，劳动者在该用人单位连续工作满十年且距法定退休年龄不足十年的；",
+          "actors": [
+            "用人单位",
+            "劳动者"
+          ]
+        }
+      },
+      {
+        "article": "ldhtf:14",
+        "bucket": "situations",
+        "reason": "invalid_name",
+        "term": {
+          "name": "国有企业改制重新订立劳动合同时劳动者连续工作满十年且距退休不足十年",
+          "paragraph": 2,
+          "item": 2,
+          "evidence": "用人单位初次实行劳动合同制度或者国有企业改制重新订立劳动合同时，劳动者在该用人单位连续工作满十年且距法定退休年龄不足十年的；",
+          "actors": [
+            "用人单位",
+            "劳动者"
+          ]
+        }
+      },
+      {
+        "article": "ldhtf:38",
+        "reason": "existing_edge_replaced_at_article_limit",
+        "edge": {
+          "id": "e0a3a3465b0b39f509c19dfb491320910bf56f5aaffaea0a6d72ad5336af24f3",
+          "type": "APPLIES_WHEN",
+          "src": "ldhtf:38",
+          "dst": "Situation:用人单位以暴力威胁或非法限制人身自由强迫劳动",
+          "source_article": "ldhtf:38",
+          "evidence": "用人单位以暴力、威胁或者非法限制人身自由的手段强迫劳动者劳动的",
+          "paragraph": 2,
+          "item": null,
+          "actors": [
+            "用人单位"
+          ]
+        }
+      },
+      {
+        "article": "ldhtf:38",
+        "reason": "existing_edge_replaced_at_article_limit",
+        "edge": {
+          "id": "f5459a4fefa5817347f351ba9993d83be7474afcddc070ecff377962433bfc33",
+          "type": "APPLIES_WHEN",
+          "src": "ldhtf:38",
+          "dst": "Situation:用人单位违章指挥强令冒险作业危及人身安全",
+          "source_article": "ldhtf:38",
+          "evidence": "用人单位违章指挥、强令冒险作业危及劳动者人身安全的",
+          "paragraph": 2,
+          "item": null,
+          "actors": [
+            "用人单位"
+          ]
+        }
+      },
+      {
+        "article": "ldhtf:39",
+        "bucket": "situations",
+        "reason": "invalid_name",
+        "term": {
+          "name": "劳动者同时与其他单位建立劳动关系严重影响本单位任务",
+          "paragraph": 1,
+          "item": 4,
+          "evidence": "劳动者同时与其他用人单位建立劳动关系，对完成本单位的工作任务造成严重影响，或者经用人单位提出，拒不改正的；",
+          "actors": [
+            "劳动者",
+            "用人单位"
+          ]
+        }
+      },
+      {
+        "article": "ldhtf:41",
+        "reason": "existing_edge_replaced_at_article_limit",
+        "edge": {
+          "id": "4454b5e9bca995f89015837ef90d2bf136398574c92db699a3fa855cd7bdc35b",
+          "type": "APPLIES_WHEN",
+          "src": "ldhtf:41",
+          "dst": "Situation:用人单位裁减人员二十人以上",
+          "source_article": "ldhtf:41",
+          "evidence": "需要裁减人员二十人以上",
+          "paragraph": 1,
+          "item": null,
+          "actors": [
+            "用人单位"
+          ]
+        }
+      },
+      {
+        "article": "ldhtf:41",
+        "reason": "existing_edge_replaced_at_article_limit",
+        "edge": {
+          "id": "2b874c1ba321bfa6417ec78f31999987d5a8fe0390829551efabbf2de672d973",
+          "type": "APPLIES_WHEN",
+          "src": "ldhtf:41",
+          "dst": "Situation:用人单位裁减不足二十人但占职工总数百分之十以上",
+          "source_article": "ldhtf:41",
+          "evidence": "裁减不足二十人但占企业职工总数百分之十以上的",
+          "paragraph": 1,
+          "item": null,
+          "actors": [
+            "用人单位"
+          ]
+        }
+      },
+      {
+        "article": "ldhtf:42",
+        "reason": "existing_edge_replaced_at_article_limit",
+        "edge": {
+          "id": "d25f7576673aab22efed79fdb3d39c3e71757375d6c0b385387ae70e74294b50",
+          "type": "APPLIES_WHEN",
+          "src": "ldhtf:42",
+          "dst": "Situation:疑似职业病病人在诊断或医学观察期间",
+          "source_article": "ldhtf:42",
+          "evidence": "疑似职业病病人在诊断或者医学观察期间的",
+          "paragraph": 1,
+          "item": 1,
+          "actors": [
+            "劳动者"
+          ]
+        }
+      },
+      {
+        "article": "ldhtf:44",
+        "reason": "existing_edge_replaced_at_article_limit",
+        "edge": {
+          "id": "fb712fd684b1206244e7ffb630435fa68594e5a128f13aa36e3edd36e999f12c",
+          "type": "APPLIES_WHEN",
+          "src": "ldhtf:44",
+          "dst": "Situation:劳动者被人民法院宣告死亡或宣告失踪",
+          "source_article": "ldhtf:44",
+          "evidence": "被人民法院宣告死亡或者宣告失踪的",
+          "paragraph": 1,
+          "item": 3,
+          "actors": [
+            "人民法院",
+            "劳动者"
+          ]
+        }
+      },
+      {
+        "article": "ldhtf:44",
+        "reason": "supplement_article_limit",
+        "edge": {
+          "type": "APPLIES_WHEN",
+          "src": "ldhtf:44",
+          "dst": "Situation:用人单位被责令关闭",
+          "source_article": "ldhtf:44",
+          "evidence": "用人单位被吊销营业执照、责令关闭、撤销或者用人单位决定提前解散的",
+          "paragraph": 1,
+          "item": 5,
+          "actors": [
+            "用人单位"
+          ]
+        }
+      },
+      {
+        "article": "ldhtf:44",
+        "reason": "supplement_article_limit",
+        "edge": {
+          "type": "APPLIES_WHEN",
+          "src": "ldhtf:44",
+          "dst": "Situation:用人单位被撤销",
+          "source_article": "ldhtf:44",
+          "evidence": "用人单位被吊销营业执照、责令关闭、撤销或者用人单位决定提前解散的",
+          "paragraph": 1,
+          "item": 5,
+          "actors": [
+            "用人单位"
+          ]
+        }
+      },
+      {
+        "article": "ldhtf:44",
+        "reason": "supplement_article_limit",
+        "edge": {
+          "type": "APPLIES_WHEN",
+          "src": "ldhtf:44",
+          "dst": "Situation:用人单位决定提前解散",
+          "source_article": "ldhtf:44",
+          "evidence": "用人单位被吊销营业执照、责令关闭、撤销或者用人单位决定提前解散的",
+          "paragraph": 1,
+          "item": 5,
+          "actors": [
+            "用人单位"
+          ]
+        }
+      },
+      {
+        "article": "ldhtf:44",
+        "reason": "supplement_article_limit",
+        "edge": {
+          "type": "APPLIES_WHEN",
+          "src": "ldhtf:44",
+          "dst": "Situation:行政法规规定的其他劳动合同终止情形",
+          "source_article": "ldhtf:44",
+          "evidence": "法律、行政法规规定的其他情形",
+          "paragraph": 1,
+          "item": 6,
+          "actors": [
+            "其他"
+          ]
+        }
+      },
+      {
+        "article": "ldf:29",
+        "bucket": "situations",
+        "reason": "invalid_name",
+        "term": {
+          "name": "劳动者患职业病或因工负伤并被确认丧失或部分丧失劳动能力",
+          "paragraph": 1,
+          "item": 1,
+          "evidence": "患职业病或者因工负伤并被确认丧失或者部分丧失劳动能力的；",
+          "actors": [
+            "劳动者"
+          ]
+        }
+      },
+      {
+        "article": "ldf:44",
+        "bucket": "consequences",
+        "reason": "negative_consequence_name",
+        "term": {
+          "name": "用人单位休息日安排劳动者工作且不能补休",
+          "paragraph": 1,
+          "item": 2,
+          "evidence": "（二）休息日安排劳动者工作又不能安排补休的，支付不低于工资的百分之二百的工资报酬；",
+          "bearers": [
+            "用人单位"
+          ],
+          "polarity": "positive"
+        }
+      },
+      {
+        "article": "ldhtf_ssl:19",
+        "reason": "supplement_article_limit",
+        "edge": {
+          "type": "APPLIES_WHEN",
+          "src": "ldhtf_ssl:19",
+          "dst": "Situation:劳动者兼职经提出拒不改正",
+          "source_article": "ldhtf_ssl:19",
+          "evidence": "劳动者同时与其他用人单位建立劳动关系，对完成本单位的工作任务造成严重影响，或者经用人单位提出，拒不改正的；",
+          "paragraph": 1,
+          "item": 5,
+          "actors": [
+            "劳动者",
+            "用人单位"
+          ]
+        }
+      },
+      {
+        "article": "ldhtf_ssl:19",
+        "reason": "supplement_article_limit",
+        "edge": {
+          "type": "APPLIES_WHEN",
+          "src": "ldhtf_ssl:19",
+          "dst": "Situation:劳动者非因工负伤医疗期满不能从事原工作",
+          "source_article": "ldhtf_ssl:19",
+          "evidence": "劳动者患病或者非因工负伤，在规定的医疗期满后不能从事原工作，也不能从事由用人单位另行安排的工作的；",
+          "paragraph": 1,
+          "item": 8,
+          "actors": [
+            "劳动者",
+            "用人单位"
+          ]
+        }
+      },
+      {
+        "article": "ldhtf_ssl:19",
+        "reason": "supplement_article_limit",
+        "edge": {
+          "type": "APPLIES_WHEN",
+          "src": "ldhtf_ssl:19",
+          "dst": "Situation:企业重大技术革新经变更合同仍需裁减人员",
+          "source_article": "ldhtf_ssl:19",
+          "evidence": "企业转产、重大技术革新或者经营方式调整，经变更劳动合同后，仍需裁减人员的；",
+          "paragraph": 1,
+          "item": 13,
+          "actors": [
+            "用人单位"
+          ]
+        }
+      },
+      {
+        "article": "ldhtf_ssl:19",
+        "reason": "supplement_article_limit",
+        "edge": {
+          "type": "APPLIES_WHEN",
+          "src": "ldhtf_ssl:19",
+          "dst": "Situation:企业经营方式调整经变更合同仍需裁减人员",
+          "source_article": "ldhtf_ssl:19",
+          "evidence": "企业转产、重大技术革新或者经营方式调整，经变更劳动合同后，仍需裁减人员的；",
+          "paragraph": 1,
+          "item": 13,
+          "actors": [
+            "用人单位"
+          ]
+        }
+      },
+      {
+        "article": "ldhtf_ssl:26",
+        "bucket": "situations",
+        "reason": "invalid_name",
+        "term": {
+          "name": "劳动者同时与其他单位建立劳动关系严重影响本单位任务",
+          "paragraph": 2,
+          "item": 3,
+          "evidence": "劳动者同时与其他用人单位建立劳动关系，对完成本单位的工作任务造成严重影响，或者经用人单位提出，拒不改正的；",
+          "actors": [
+            "劳动者",
+            "用人单位"
+          ]
+        }
+      },
+      {
+        "article": "ldhtf_ssl:26",
+        "bucket": "situations",
+        "reason": "invalid_name",
+        "term": {
+          "name": "劳动者经用人单位提出拒不改正同时与其他单位建立劳动关系",
+          "paragraph": 2,
+          "item": 3,
+          "evidence": "劳动者同时与其他用人单位建立劳动关系，对完成本单位的工作任务造成严重影响，或者经用人单位提出，拒不改正的；",
+          "actors": [
+            "劳动者",
+            "用人单位"
+          ]
+        }
+      },
+      {
+        "article": "ldhtf_ssl:26",
+        "bucket": "situations",
+        "reason": "invalid_name",
+        "term": {
+          "name": "劳动者以欺诈胁迫手段或乘人之危致单位违背真意订立变更合同",
+          "paragraph": 2,
+          "item": 4,
+          "evidence": "劳动者以欺诈、胁迫的手段或者乘人之危，使用人单位在违背真实意思的情况下订立或者变更劳动合同的；",
+          "actors": [
+            "劳动者",
+            "用人单位"
+          ]
+        }
+      },
+      {
+        "article": "ldzytjzcf:2",
+        "reason": "existing_edge_replaced_at_article_limit",
+        "edge": {
+          "id": "9764eed2e1dfc1054874165abe5d6c63cc2d6903cae70ed9089149d9c54cfffd",
+          "type": "APPLIES_WHEN",
+          "src": "ldzytjzcf:2",
+          "dst": "Situation:劳动者与用人单位发生劳动争议",
+          "source_article": "ldzytjzcf:2",
+          "evidence": "中华人民共和国境内的用人单位与劳动者发生的下列劳动争议",
+          "paragraph": 1,
+          "item": null,
+          "actors": [
+            "劳动者",
+            "用人单位"
+          ]
+        }
+      },
+      {
+        "article": "ldzytjzcf:2",
+        "reason": "existing_edge_replaced_at_article_limit",
+        "edge": {
+          "id": "b4ed1129a7dd1b449c06d4db4ebe9c2924e10915d3d15d260fb5f0534c5e8443",
+          "type": "APPLIES_WHEN",
+          "src": "ldzytjzcf:2",
+          "dst": "Situation:劳动者与用人单位履行劳动合同发生纠纷",
+          "source_article": "ldzytjzcf:2",
+          "evidence": "因订立、履行、变更、解除和终止劳动合同发生的争议",
+          "paragraph": 1,
+          "item": 2,
+          "actors": [
+            "劳动者",
+            "用人单位"
+          ]
+        }
+      },
+      {
+        "article": "ldzytjzcf:2",
+        "reason": "existing_edge_replaced_at_article_limit",
+        "edge": {
+          "id": "d086f98c60a40dc3f609de094a211a1ae96361d6871a3924f412f88fd58b47f9",
+          "type": "APPLIES_WHEN",
+          "src": "ldzytjzcf:2",
+          "dst": "Situation:劳动者与用人单位因变更劳动合同发生争议",
+          "source_article": "ldzytjzcf:2",
+          "evidence": "因订立、履行、变更、解除和终止劳动合同发生的争议",
+          "paragraph": 1,
+          "item": 2,
+          "actors": [
+            "劳动者",
+            "用人单位"
+          ]
+        }
+      },
+      {
+        "article": "ldzytjzcf:2",
+        "reason": "existing_edge_replaced_at_article_limit",
+        "edge": {
+          "id": "94520f1b4cea36dbc690966b05054266e5d04604ca8d9d62b791f6d2e8256852",
+          "type": "APPLIES_WHEN",
+          "src": "ldzytjzcf:2",
+          "dst": "Situation:劳动者与用人单位因解除或终止劳动合同发生争议",
+          "source_article": "ldzytjzcf:2",
+          "evidence": "因订立、履行、变更、解除和终止劳动合同发生的争议",
+          "paragraph": 1,
+          "item": 2,
+          "actors": [
+            "劳动者",
+            "用人单位"
+          ]
+        }
+      },
+      {
+        "article": "ldzytjzcf:2",
+        "reason": "supplement_article_limit",
+        "edge": {
+          "type": "APPLIES_WHEN",
+          "src": "ldzytjzcf:2",
+          "dst": "Situation:用人单位与劳动者因辞退发生争议",
+          "source_article": "ldzytjzcf:2",
+          "evidence": "（三）因除名、辞退和辞职、离职发生的争议；",
+          "paragraph": 1,
+          "item": 3,
+          "actors": [
+            "劳动者",
+            "用人单位"
+          ]
+        }
+      },
+      {
+        "article": "ldzytjzcf:2",
+        "reason": "supplement_article_limit",
+        "edge": {
+          "type": "APPLIES_WHEN",
+          "src": "ldzytjzcf:2",
+          "dst": "Situation:用人单位与劳动者因辞职发生争议",
+          "source_article": "ldzytjzcf:2",
+          "evidence": "（三）因除名、辞退和辞职、离职发生的争议；",
+          "paragraph": 1,
+          "item": 3,
+          "actors": [
+            "劳动者",
+            "用人单位"
+          ]
+        }
+      },
+      {
+        "article": "ldzytjzcf:2",
+        "reason": "supplement_article_limit",
+        "edge": {
+          "type": "APPLIES_WHEN",
+          "src": "ldzytjzcf:2",
+          "dst": "Situation:用人单位与劳动者因离职发生争议",
+          "source_article": "ldzytjzcf:2",
+          "evidence": "（三）因除名、辞退和辞职、离职发生的争议；",
+          "paragraph": 1,
+          "item": 3,
+          "actors": [
+            "劳动者",
+            "用人单位"
+          ]
+        }
+      },
+      {
+        "article": "ldzytjzcf:2",
+        "reason": "supplement_article_limit",
+        "edge": {
+          "type": "APPLIES_WHEN",
+          "src": "ldzytjzcf:2",
+          "dst": "Situation:用人单位与劳动者因休息休假发生争议",
+          "source_article": "ldzytjzcf:2",
+          "evidence": "（四）因工作时间、休息休假、社会保险、福利、培训以及劳动保护发生的争议；",
+          "paragraph": 1,
+          "item": 4,
+          "actors": [
+            "劳动者",
+            "用人单位"
+          ]
+        }
+      },
+      {
+        "article": "ldzytjzcf:2",
+        "reason": "supplement_article_limit",
+        "edge": {
+          "type": "APPLIES_WHEN",
+          "src": "ldzytjzcf:2",
+          "dst": "Situation:用人单位与劳动者因社会保险发生争议",
+          "source_article": "ldzytjzcf:2",
+          "evidence": "（四）因工作时间、休息休假、社会保险、福利、培训以及劳动保护发生的争议；",
+          "paragraph": 1,
+          "item": 4,
+          "actors": [
+            "劳动者",
+            "用人单位"
+          ]
+        }
+      },
+      {
+        "article": "ldzytjzcf:2",
+        "reason": "supplement_article_limit",
+        "edge": {
+          "type": "APPLIES_WHEN",
+          "src": "ldzytjzcf:2",
+          "dst": "Situation:用人单位与劳动者因福利发生争议",
+          "source_article": "ldzytjzcf:2",
+          "evidence": "（四）因工作时间、休息休假、社会保险、福利、培训以及劳动保护发生的争议；",
+          "paragraph": 1,
+          "item": 4,
+          "actors": [
+            "劳动者",
+            "用人单位"
+          ]
+        }
+      },
+      {
+        "article": "ldzytjzcf:2",
+        "reason": "supplement_article_limit",
+        "edge": {
+          "type": "APPLIES_WHEN",
+          "src": "ldzytjzcf:2",
+          "dst": "Situation:用人单位与劳动者因培训发生争议",
+          "source_article": "ldzytjzcf:2",
+          "evidence": "（四）因工作时间、休息休假、社会保险、福利、培训以及劳动保护发生的争议；",
+          "paragraph": 1,
+          "item": 4,
+          "actors": [
+            "劳动者",
+            "用人单位"
+          ]
+        }
+      },
+      {
+        "article": "ldzytjzcf:2",
+        "reason": "supplement_article_limit",
+        "edge": {
+          "type": "APPLIES_WHEN",
+          "src": "ldzytjzcf:2",
+          "dst": "Situation:用人单位与劳动者因劳动保护发生争议",
+          "source_article": "ldzytjzcf:2",
+          "evidence": "（四）因工作时间、休息休假、社会保险、福利、培训以及劳动保护发生的争议；",
+          "paragraph": 1,
+          "item": 4,
+          "actors": [
+            "劳动者",
+            "用人单位"
+          ]
+        }
+      },
+      {
+        "article": "ldzytjzcf:2",
+        "reason": "supplement_article_limit",
+        "edge": {
+          "type": "APPLIES_WHEN",
+          "src": "ldzytjzcf:2",
+          "dst": "Situation:用人单位与劳动者因工伤医疗费发生争议",
+          "source_article": "ldzytjzcf:2",
+          "evidence": "（五）因劳动报酬、工伤医疗费、经济补偿或者赔偿金等发生的争议；",
+          "paragraph": 1,
+          "item": 5,
+          "actors": [
+            "劳动者",
+            "用人单位"
+          ]
+        }
+      },
+      {
+        "article": "ldzytjzcf:2",
+        "reason": "supplement_article_limit",
+        "edge": {
+          "type": "APPLIES_WHEN",
+          "src": "ldzytjzcf:2",
+          "dst": "Situation:用人单位与劳动者因经济补偿发生争议",
+          "source_article": "ldzytjzcf:2",
+          "evidence": "（五）因劳动报酬、工伤医疗费、经济补偿或者赔偿金等发生的争议；",
+          "paragraph": 1,
+          "item": 5,
+          "actors": [
+            "劳动者",
+            "用人单位"
+          ]
+        }
+      },
+      {
+        "article": "ldzytjzcf:2",
+        "reason": "supplement_article_limit",
+        "edge": {
+          "type": "APPLIES_WHEN",
+          "src": "ldzytjzcf:2",
+          "dst": "Situation:用人单位与劳动者因赔偿金发生争议",
+          "source_article": "ldzytjzcf:2",
+          "evidence": "（五）因劳动报酬、工伤医疗费、经济补偿或者赔偿金等发生的争议；",
+          "paragraph": 1,
+          "item": 5,
+          "actors": [
+            "劳动者",
+            "用人单位"
+          ]
+        }
+      },
+      {
+        "article": "ldzytjzcf:49",
+        "reason": "existing_edge_replaced_at_article_limit",
+        "edge": {
+          "id": "9eb30675cb3a22307ef907c4b6ddf60314693aeab293ac2faca9bcc5f9203f1d",
+          "type": "APPLIES_WHEN",
+          "src": "ldzytjzcf:49",
+          "dst": "Situation:用人单位申请撤销终局裁决",
+          "source_article": "ldzytjzcf:49",
+          "evidence": "用人单位有证据证明本法第四十七条规定的仲裁裁决有下列情形之一，可以自收到仲裁裁决书之日起三十日内向劳动争议仲裁委员会所在地的中级人民法院申请撤销裁决",
+          "paragraph": 1,
+          "item": null,
+          "actors": [
+            "用人单位"
+          ]
+        }
+      },
+      {
+        "article": "ldzytjzcf:49",
+        "reason": "supplement_article_limit",
+        "edge": {
+          "type": "APPLIES_WHEN",
+          "src": "ldzytjzcf:49",
+          "dst": "Situation:仲裁员徇私舞弊",
+          "source_article": "ldzytjzcf:49",
+          "evidence": "仲裁员在仲裁该案时有索贿受贿、徇私舞弊、枉法裁决行为的。",
+          "paragraph": 1,
+          "item": 6,
+          "actors": [
+            "仲裁机构"
+          ]
+        }
+      },
+      {
+        "article": "ldzytjzcf:49",
+        "reason": "supplement_article_limit",
+        "edge": {
+          "type": "APPLIES_WHEN",
+          "src": "ldzytjzcf:49",
+          "dst": "Situation:仲裁员枉法裁决",
+          "source_article": "ldzytjzcf:49",
+          "evidence": "仲裁员在仲裁该案时有索贿受贿、徇私舞弊、枉法裁决行为的。",
+          "paragraph": 1,
+          "item": 6,
+          "actors": [
+            "仲裁机构"
+          ]
+        }
+      },
+      {
+        "article": "jieshi1:1",
+        "reason": "existing_edge_replaced_at_article_limit",
+        "edge": {
+          "id": "62453216fe05ca31edc1617dcc25306f47edf319963057caf70138e0c8fb6da3",
+          "type": "APPLIES_WHEN",
+          "src": "jieshi1:1",
+          "dst": "Situation:劳动者与用人单位因应否支付经济补偿金发生纠纷",
+          "source_article": "jieshi1:1",
+          "evidence": "应否支付解除或者终止劳动关系经济补偿金发生的纠纷",
+          "paragraph": 1,
+          "item": 3,
+          "actors": [
+            "劳动者",
+            "用人单位"
+          ]
+        }
+      },
+      {
+        "article": "jieshi1:2",
+        "reason": "existing_edge_replaced_at_article_limit",
+        "edge": {
+          "id": "47820aff0266b7ece75e390c87740691442b1cf1a77f829286f26fcd8542c733",
+          "type": "APPLIES_WHEN",
+          "src": "jieshi1:2",
+          "dst": "Situation:劳动者对职业病诊断鉴定结论提出异议",
+          "source_article": "jieshi1:2",
+          "evidence": "对职业病诊断鉴定委员会的职业病诊断鉴定结论的异议纠纷",
+          "paragraph": 1,
+          "item": 3,
+          "actors": [
+            "劳动者"
+          ]
+        }
+      },
+      {
+        "article": "jieshi1:12",
+        "reason": "existing_edge_replaced_at_article_limit",
+        "edge": {
+          "id": "0bb1547825ef83236e96b68603be5661646f63e373b33905fd4f1ed07c264382",
+          "type": "APPLIES_WHEN",
+          "src": "jieshi1:12",
+          "dst": "Situation:仲裁机构逾期未作出受理决定或仲裁裁决",
+          "source_article": "jieshi1:12",
+          "evidence": "劳动争议仲裁机构逾期未作出受理决定或仲裁裁决",
+          "paragraph": 1,
+          "item": null,
+          "actors": [
+            "仲裁机构"
+          ]
+        }
+      },
+      {
+        "article": "jieshi1:46",
+        "reason": "existing_edge_replaced_at_article_limit",
+        "edge": {
+          "id": "98e38c6eb2e1c43bee415d719ca8b84047e6f00a3ce0009e8cb2afb55b0a7d60",
+          "type": "APPLIES_WHEN",
+          "src": "jieshi1:46",
+          "dst": "Situation:原用人单位未支付经济补偿",
+          "source_article": "jieshi1:46",
+          "evidence": "原用人单位未支付经济补偿",
+          "paragraph": 1,
+          "item": null,
+          "actors": [
+            "用人单位"
+          ]
+        }
+      },
+      {
+        "article": "jieshi1:46",
+        "reason": "existing_edge_replaced_at_article_limit",
+        "edge": {
+          "id": "db42080938af1e8506d8cb7d1dd1ac2271a5cea4df3e5b717d41f0220b29f904",
+          "type": "APPLIES_WHEN",
+          "src": "jieshi1:46",
+          "dst": "Situation:劳动者依第三十八条解除劳动合同",
+          "source_article": "jieshi1:46",
+          "evidence": "劳动者依据劳动合同法第三十八条规定与新用人单位解除劳动合同",
+          "paragraph": 1,
+          "item": null,
+          "actors": [
+            "劳动者"
+          ]
+        }
+      },
+      {
+        "article": "jieshi1:46",
+        "reason": "existing_edge_replaced_at_article_limit",
+        "edge": {
+          "id": "9e8a166dc33c27f69689a3f639e53fc98af142e7e7b8c2bccd8f4e6a88d38f1b",
+          "type": "APPLIES_WHEN",
+          "src": "jieshi1:46",
+          "dst": "Situation:新用人单位提出解除或终止劳动合同",
+          "source_article": "jieshi1:46",
+          "evidence": "新用人单位向劳动者提出解除、终止劳动合同",
+          "paragraph": 1,
+          "item": null,
+          "actors": [
+            "用人单位"
+          ]
+        }
+      },
+      {
+        "article": "shbxf:38",
+        "reason": "supplement_article_limit",
+        "edge": {
+          "type": "PROVIDES",
+          "src": "shbxf:38",
+          "dst": "Consequence:因工死亡遗属领取供养亲属抚恤金",
+          "source_article": "shbxf:38",
+          "evidence": "（八）因工死亡的，其遗属领取的丧葬补助金、供养亲属抚恤金和因工死亡补助金；",
+          "paragraph": 1,
+          "item": 8,
+          "bearers": [
+            "工伤保险基金"
+          ],
+          "polarity": "positive"
+        }
+      },
+      {
+        "article": "shbxf:38",
+        "reason": "supplement_article_limit",
+        "edge": {
+          "type": "PROVIDES",
+          "src": "shbxf:38",
+          "dst": "Consequence:因工死亡遗属领取因工死亡补助金",
+          "source_article": "shbxf:38",
+          "evidence": "（八）因工死亡的，其遗属领取的丧葬补助金、供养亲属抚恤金和因工死亡补助金；",
+          "paragraph": 1,
+          "item": 8,
+          "bearers": [
+            "工伤保险基金"
+          ],
+          "polarity": "positive"
+        }
+      },
+      {
+        "article": "shbxf:79",
+        "reason": "existing_edge_replaced_at_article_limit",
+        "edge": {
+          "id": "3b60d8819970c7c738cfda961a7b2e0169676e5927a8ab78162501ea3194e54e",
+          "type": "PROVIDES",
+          "src": "shbxf:79",
+          "dst": "Consequence:社会保险行政部门作出处理决定",
+          "source_article": "shbxf:79",
+          "evidence": "依法作出处理决定",
+          "paragraph": 1,
+          "item": null,
+          "bearers": [
+            "劳动行政部门"
+          ],
+          "polarity": "positive"
+        }
+      },
+      {
+        "article": "shbxf:89",
+        "bucket": "situations",
+        "reason": "invalid_name",
+        "term": {
+          "name": "社会保险经办机构及其工作人员丢失社会保险数据、个人权益记录",
+          "paragraph": 1,
+          "item": 4,
+          "evidence": "（四）丢失或者篡改缴费记录、享受社会保险待遇记录等社会保险数据、个人权益记录的；",
+          "actors": [
+            "社会保险经办机构"
+          ]
+        }
+      },
+      {
+        "article": "shbxf:89",
+        "bucket": "situations",
+        "reason": "invalid_name",
+        "term": {
+          "name": "社会保险经办机构及其工作人员篡改社会保险数据、个人权益记录",
+          "paragraph": 1,
+          "item": 4,
+          "evidence": "（四）丢失或者篡改缴费记录、享受社会保险待遇记录等社会保险数据、个人权益记录的；",
+          "actors": [
+            "社会保险经办机构"
+          ]
+        }
+      },
+      {
+        "article": "gsbxtl:14",
+        "bucket": "situations",
+        "reason": "invalid_name",
+        "term": {
+          "name": "职工工作时间前后在工作场所内从事预备性或收尾性工作受到事故伤害",
+          "paragraph": 1,
+          "item": 2,
+          "evidence": "工作时间前后在工作场所内，从事与工作有关的预备性或者收尾性工作受到事故伤害的",
+          "actors": [
+            "劳动者"
+          ]
+        }
+      },
+      {
+        "article": "gsbxtl:14",
+        "bucket": "situations",
+        "reason": "invalid_name",
+        "term": {
+          "name": "职工在工作时间和工作场所内因履行工作职责受到暴力等意外伤害",
+          "paragraph": 1,
+          "item": 3,
+          "evidence": "在工作时间和工作场所内，因履行工作职责受到暴力等意外伤害的",
+          "actors": [
+            "劳动者"
+          ]
+        }
+      },
+      {
+        "article": "gsbxtl:14",
+        "bucket": "situations",
+        "reason": "invalid_name",
+        "term": {
+          "name": "职工因工外出期间由于工作原因受到伤害或发生事故下落不明",
+          "paragraph": 1,
+          "item": 5,
+          "evidence": "因工外出期间，由于工作原因受到伤害或者发生事故下落不明的",
+          "actors": [
+            "劳动者"
+          ]
+        }
+      },
+      {
+        "article": "gsbxtl:14",
+        "bucket": "situations",
+        "reason": "invalid_name",
+        "term": {
+          "name": "职工在上下班途中受到非本人主要责任的交通事故或城市轨道交通、客运轮渡、火车事故伤害",
+          "paragraph": 1,
+          "item": 6,
+          "evidence": "在上下班途中，受到非本人主要责任的交通事故或者城市轨道交通、客运轮渡、火车事故伤害的",
+          "actors": [
+            "劳动者"
+          ]
+        }
+      },
+      {
+        "article": "gsbxtl:14",
+        "bucket": "situations",
+        "reason": "invalid_name",
+        "term": {
+          "name": "职工存在法律、行政法规规定应当认定为工伤的其他情形",
+          "paragraph": 1,
+          "item": 7,
+          "evidence": "法律、行政法规规定应当认定为工伤的其他情形",
+          "actors": [
+            "劳动者"
+          ]
+        }
+      },
+      {
+        "article": "gsbxtl:15",
+        "reason": "outside_requested_location",
+        "term": {
+          "name": "职工旧伤复发视同工伤",
+          "paragraph": 2,
+          "item": 3,
+          "evidence": "职工有前款第(三)项情形的，按照本条例的有关规定享受除一次性伤残补助金以外的工伤保险待遇。",
+          "bearers": [
+            "工伤保险基金"
+          ],
+          "polarity": "positive"
+        }
+      },
+      {
+        "article": "ldhtf:62",
+        "reason": "existing_edge_replaced_at_article_limit",
+        "edge": {
+          "id": "e39c69c50a788fd8001a271bb4e777f4ee6b78c6118764ab34be5d028450e3c7",
+          "type": "PROVIDES",
+          "src": "ldhtf:62",
+          "dst": "Consequence:用工单位提供劳动条件和劳动保护",
+          "source_article": "ldhtf:62",
+          "evidence": "提供相应的劳动条件和劳动保护",
+          "paragraph": 1,
+          "item": 1,
+          "bearers": [
+            "用工单位"
+          ],
+          "polarity": "positive"
+        }
+      },
+      {
+        "article": "ldhtf:62",
+        "reason": "existing_edge_replaced_at_article_limit",
+        "edge": {
+          "id": "504ef2673e4cd2d1151832ff62c295833c403aa207b24f4e89bc7fefa9ff2693",
+          "type": "PROVIDES",
+          "src": "ldhtf:62",
+          "dst": "Consequence:用工单位提供岗位相关福利待遇",
+          "source_article": "ldhtf:62",
+          "evidence": "提供与工作岗位相关的福利待遇",
+          "paragraph": 1,
+          "item": 3,
+          "bearers": [
+            "用工单位"
+          ],
+          "polarity": "positive"
+        }
+      },
+      {
+        "article": "ldf:19",
+        "reason": "existing_edge_replaced_at_article_limit",
+        "edge": {
+          "id": "d3577f635bb1cd9ec05ee7f8999f01a7e68a406aff7a2f0828e76dcc1e6a6c57",
+          "type": "PROVIDES",
+          "src": "ldf:19",
+          "dst": "Consequence:用人单位与劳动者订立书面劳动合同",
+          "source_article": "ldf:19",
+          "evidence": "劳动合同应当以书面形式订立",
+          "paragraph": 1,
+          "item": null,
+          "bearers": [
+            "劳动者",
+            "用人单位"
+          ],
+          "polarity": "positive"
+        }
+      },
+      {
+        "article": "ldzytjzcf:10",
+        "reason": "existing_edge_replaced_at_article_limit",
+        "edge": {
+          "id": "17c1209bead71bd8e3ea61f4e2d1626db0e11df8032c78355cf7c1dff5445547",
+          "type": "PROVIDES",
+          "src": "ldzytjzcf:10",
+          "dst": "Consequence:企业代表担任调解委员会成员",
+          "source_article": "ldzytjzcf:10",
+          "evidence": "企业代表由企业负责人指定",
+          "paragraph": 2,
+          "item": null,
+          "bearers": [
+            "用人单位"
+          ],
+          "polarity": "positive"
+        }
+      },
+      {
+        "article": "ldzytjzcf:10",
+        "reason": "existing_edge_replaced_at_article_limit",
+        "edge": {
+          "id": "4c5c1f14c1eccda4ac89da4ca99f03bfc3cd63459ba89c4f966c1116904d2a04",
+          "type": "PROVIDES",
+          "src": "ldzytjzcf:10",
+          "dst": "Consequence:工会成员担任调解委员会主任",
+          "source_article": "ldzytjzcf:10",
+          "evidence": "企业劳动争议调解委员会主任由工会成员或者双方推举的人员担任",
+          "paragraph": 2,
+          "item": null,
+          "bearers": [
+            "劳动者"
+          ],
+          "polarity": "positive"
+        }
+      },
+      {
+        "article": "ldzytjzcf:19",
+        "reason": "existing_edge_replaced_at_article_limit",
+        "edge": {
+          "id": "ea615ea4ecd3c9dfca4da9e6bc03bb1700abd53376badceb3a0baaedc70a4d73",
+          "type": "PROVIDES",
+          "src": "ldzytjzcf:19",
+          "dst": "Consequence:劳动争议仲裁委员会组成人员为单数",
+          "source_article": "ldzytjzcf:19",
+          "evidence": "劳动争议仲裁委员会组成人员应当是单数",
+          "paragraph": 1,
+          "item": null,
+          "bearers": [
+            "仲裁机构"
+          ],
+          "polarity": "positive"
+        }
+      },
+      {
+        "article": "ldzytjzcf:28",
+        "reason": "existing_edge_replaced_at_article_limit",
+        "edge": {
+          "id": "74d6d36a1a65756ab82ba081d377c68076fb1f2fd0cc78469f124456de78b678",
+          "type": "PROVIDES",
+          "src": "ldzytjzcf:28",
+          "dst": "Consequence:申请人按被申请人人数提交副本",
+          "source_article": "ldzytjzcf:28",
+          "evidence": "并按照被申请人人数提交副本",
+          "paragraph": 1,
+          "item": null,
+          "bearers": [
+            "劳动者",
+            "用人单位"
+          ],
+          "polarity": "positive"
+        }
+      },
+      {
+        "article": "ldzytjzcf:28",
+        "reason": "existing_edge_replaced_at_article_limit",
+        "edge": {
+          "id": "ae1a01ed8597dbc775c51296cdf34dda9e6ccc2f5e397f1a285d7b92097be0a9",
+          "type": "PROVIDES",
+          "src": "ldzytjzcf:28",
+          "dst": "Consequence:仲裁申请书载明法定事项",
+          "source_article": "ldzytjzcf:28",
+          "evidence": "仲裁申请书应当载明下列事项",
+          "paragraph": 2,
+          "item": null,
+          "bearers": [
+            "劳动者",
+            "用人单位"
+          ],
+          "polarity": "positive"
+        }
+      },
+      {
+        "article": "ldzytjzcf:28",
+        "reason": "existing_edge_replaced_at_article_limit",
+        "edge": {
+          "id": "74e16e5838dca10a1112c74a2dbaaa1299e6967fc0b289273a051075d0695674",
+          "type": "PROVIDES",
+          "src": "ldzytjzcf:28",
+          "dst": "Consequence:仲裁委员会记入笔录并告知对方当事人",
+          "source_article": "ldzytjzcf:28",
+          "evidence": "由劳动争议仲裁委员会记入笔录，并告知对方当事人",
+          "paragraph": 3,
+          "item": null,
+          "bearers": [
+            "仲裁机构"
+          ],
+          "polarity": "positive"
+        }
+      },
+      {
+        "article": "ldzytjzcf:49",
+        "reason": "existing_edge_replaced_at_article_limit",
+        "edge": {
+          "type": "APPLIES_WHEN",
+          "src": "ldzytjzcf:49",
+          "dst": "Situation:仲裁员索贿受贿",
+          "source_article": "ldzytjzcf:49",
+          "evidence": "仲裁员在仲裁该案时有索贿受贿、徇私舞弊、枉法裁决行为的。",
+          "paragraph": 1,
+          "item": 6,
+          "actors": [
+            "仲裁机构"
+          ]
+        }
+      },
+      {
+        "article": "ldhtf_ssl:22",
+        "bucket": "situations",
+        "reason": "invalid_name",
+        "term": {
+          "name": "用人单位以完成一定工作任务为期限的劳动合同因任务完成而终止",
+          "paragraph": 1,
+          "item": null,
+          "evidence": "以完成一定工作任务为期限的劳动合同因任务完成而终止的",
+          "actors": [
+            "用人单位"
+          ],
+          "consequences": [
+            {
+              "name": "用人单位向劳动者支付经济补偿",
+              "bearers": [
+                "用人单位"
+              ],
+              "polarity": "positive"
+            }
+          ]
+        }
+      },
+      {
+        "article": "gsbxtl:39",
+        "bucket": "consequences",
+        "reason": "article_limit",
+        "term": {
+          "name": "近亲属享受丧葬补助金和抚恤金",
+          "paragraph": 3,
+          "item": null,
+          "evidence": "一级至四级伤残职工在停工留薪期满后死亡的，其近亲属可以享受本条第一款第(一)项、第(二)项规定的待遇。",
+          "bearers": [
+            "其他"
+          ],
+          "polarity": "positive"
+        }
+      }
+    ],
+    "base_nodes": {
+      "Law": 8,
+      "Article": 537,
+      "Concept": 584,
+      "Situation": 1055,
+      "Consequence": 670,
+      "Procedure": 18
+    },
+    "base_edges": {
+      "CONTAINS": 537,
+      "CITES": 97,
+      "REPEALS": 1,
+      "SUPERSEDES": 12,
+      "ELABORATES": 253,
+      "SANCTIONS": 185,
+      "ABOUT": 1140,
+      "APPLIES_WHEN": 1235,
+      "PROVIDES": 804,
+      "GOVERNS": 217,
+      "NEXT_STEP": 29
+    },
+    "connectivity": {
+      "questions": 20,
+      "pairs": 83,
+      "cites": 34,
+      "graph": 74
+    },
+    "api": {
+      "attempts": 0,
+      "generation_attempts": 177,
+      "cache_hits": 177,
+      "responses": 177,
+      "call_dates_utc": [
+        "2026-11-26"
+      ],
+      "response_models": [
+        "deepseek-flash"
+      ],
+      "usage": {
+        "prompt_cache_hit_tokens": 14464,
+        "prompt_cache_miss_tokens": 55044,
+        "completion_tokens": 13737
+      },
+      "new_usage": {},
+      "estimated_peak_usd": 0.033084,
+      "estimated_new_peak_usd": 0.0,
+      "pricing": {
+        "url": "https://api-docs.deepseek.com/quick_start/pricing/",
+        "peak_usd_per_million": {
+          "prompt_cache_hit_tokens": 0.006,
+          "prompt_cache_miss_tokens": 0.3,
+          "completion_tokens": 1.2
+        }
+      }
+    },
+    "api_by_stage": {
+      "v11_list": {
+        "attempts": 0,
+        "generation_attempts": 42,
+        "cache_hits": 42,
+        "responses": 42,
+        "call_dates_utc": [
+          "2026-11-26"
+        ],
+        "response_models": [
+          "deepseek-flash"
+        ],
+        "usage": {
+          "prompt_cache_hit_tokens": 1280,
+          "prompt_cache_miss_tokens": 17400,
+          "completion_tokens": 5758
+        },
+        "new_usage": {},
+        "estimated_peak_usd": 0.012137,
+        "estimated_new_peak_usd": 0.0,
+        "pricing": {
+          "url": "https://api-docs.deepseek.com/quick_start/pricing/",
+          "peak_usd_per_million": {
+            "prompt_cache_hit_tokens": 0.006,
+            "prompt_cache_miss_tokens": 0.3,
+            "completion_tokens": 1.2
+          }
+        }
+      },
+      "v11_list_retry": {
+        "attempts": 0,
+        "generation_attempts": 15,
+        "cache_hits": 15,
+        "responses": 15,
+        "call_dates_utc": [
+          "2026-11-26"
+        ],
+        "response_models": [
+          "deepseek-flash"
+        ],
+        "usage": {
+          "prompt_cache_hit_tokens": 128,
+          "prompt_cache_miss_tokens": 6568,
+          "completion_tokens": 1607
+        },
+        "new_usage": {},
+        "estimated_peak_usd": 0.0039,
+        "estimated_new_peak_usd": 0.0,
+        "pricing": {
+          "url": "https://api-docs.deepseek.com/quick_start/pricing/",
+          "peak_usd_per_million": {
+            "prompt_cache_hit_tokens": 0.006,
+            "prompt_cache_miss_tokens": 0.3,
+            "completion_tokens": 1.2
+          }
+        }
+      },
+      "v11_missing": {
+        "attempts": 0,
+        "generation_attempts": 90,
+        "cache_hits": 90,
+        "responses": 90,
+        "call_dates_utc": [
+          "2026-11-26"
+        ],
+        "response_models": [
+          "deepseek-flash"
+        ],
+        "usage": {
+          "prompt_cache_hit_tokens": 12800,
+          "prompt_cache_miss_tokens": 20402,
+          "completion_tokens": 3301
+        },
+        "new_usage": {},
+        "estimated_peak_usd": 0.010159,
+        "estimated_new_peak_usd": 0.0,
+        "pricing": {
+          "url": "https://api-docs.deepseek.com/quick_start/pricing/",
+          "peak_usd_per_million": {
+            "prompt_cache_hit_tokens": 0.006,
+            "prompt_cache_miss_tokens": 0.3,
+            "completion_tokens": 1.2
+          }
+        }
+      },
+      "v11_elaborates": {
+        "attempts": 0,
+        "generation_attempts": 30,
+        "cache_hits": 30,
+        "responses": 30,
+        "call_dates_utc": [
+          "2026-11-26"
+        ],
+        "response_models": [
+          "deepseek-flash"
+        ],
+        "usage": {
+          "prompt_cache_hit_tokens": 256,
+          "prompt_cache_miss_tokens": 10674,
+          "completion_tokens": 3071
+        },
+        "new_usage": {},
+        "estimated_peak_usd": 0.006889,
+        "estimated_new_peak_usd": 0.0,
+        "pricing": {
+          "url": "https://api-docs.deepseek.com/quick_start/pricing/",
+          "peak_usd_per_million": {
+            "prompt_cache_hit_tokens": 0.006,
+            "prompt_cache_miss_tokens": 0.3,
+            "completion_tokens": 1.2
+          }
+        }
+      }
+    }
+  }
 }

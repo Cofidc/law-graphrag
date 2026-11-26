@@ -1,0 +1,52 @@
+{
+  "model": "deepseek-flash",
+  "called_at": "2026-11-26T07:24:39+00:00",
+  "prompt_hash": "8d9290df9274363b51dcf5f54537843ead1350db487749086bff17871d9a3d99",
+  "request": {
+    "model": "deepseek-flash",
+    "temperature": 0,
+    "thinking": {
+      "type": "disabled"
+    },
+    "response_format": {
+      "type": "json_object"
+    },
+    "max_tokens": 4096,
+    "messages": [
+      {
+        "role": "user",
+        "content": "任务：只补抽下列法条指定款项中的 法律后果。只用所给法条原文，禁止引用其他条文或补写原文未明确规定的内容。\n逐项检查 第1款第1项、第1款第2项、第1款第3项。每个指定款项单独列出，确无此类内容就不返回该项。已有部分覆盖时，只返回提示中标明的遗漏含义：各指定项的独立含义。\n\n只返回 JSON 对象，键为 \"consequences\"，值为数组。每条填写 name、paragraph（整数）、item（整数，无项为 null）、evidence（该款该项的逐字连续原文）、bearers、polarity（positive 或 negative）。每项通常一条，同一独立含义只返回一次。\n情形名为主体加具体行为或状态，最多 24 字。后果名为承担方加具体动作和对象，最多 20 字，统一肯定式，否定或禁止放在 polarity=negative。不要把罚款等不利后果标为 negative。名称用简体，不以“的”“等”结尾，数字仅在构成要件或分档需要时保留。主体属性为非空数组，取值只能从 用人单位、劳动者、用工单位、劳务派遣单位、发包或被挂靠单位、工伤保险基金、失业保险基金、其他社会保险基金、劳动行政部门、社会保险经办机构、社会保险费征收机构、仲裁机构、人民法院、其他 选择。\n\n法条原文\n【第1款】\n有下列情形之一的，用人单位应当按照下列标准支付高于劳动者正常工作时间工资的工资报酬：\n（一）安排劳动者延长工作时间的，支付不低于工资的百分之一百五十的工资报酬；\n（二）休息日安排劳动者工作又不能安排补休的，支付不低于工资的百分之二百的工资报酬；\n（三）法定休假日安排劳动者工作的，支付不低于工资的百分之三百的工资报酬。\n"
+      }
+    ]
+  },
+  "response": {
+    "id": "710cfc32-2741-4b1c-8d4f-8964d4458ae6",
+    "object": "chat.completion",
+    "created": 1795677877,
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"consequences\":[{\"name\":\"用人单位安排劳动者延长工作时间\",\"paragraph\":1,\"item\":1,\"evidence\":\"（一）安排劳动者延长工作时间的，支付不低于工资的百分之一百五十的工资报酬；\",\"bearers\":[\"用人单位\"],\"polarity\":\"positive\"},{\"name\":\"用人单位休息日安排劳动者工作且不能补休\",\"paragraph\":1,\"item\":2,\"evidence\":\"（二）休息日安排劳动者工作又不能安排补休的，支付不低于工资的百分之二百的工资报酬；\",\"bearers\":[\"用人单位\"],\"polarity\":\"positive\"},{\"name\":\"用人单位法定休假日安排劳动者工作\",\"paragraph\":1,\"item\":3,\"evidence\":\"（三）法定休假日安排劳动者工作的，支付不低于工资的百分之三百的工资报酬。\",\"bearers\":[\"用人单位\"],\"polarity\":\"positive\"}]}"
+        },
+        "logprobs": null,
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 410,
+      "completion_tokens": 174,
+      "total_tokens": 584,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 410
+    },
+    "system_fingerprint": "bc19ba97cbe016479903222bb1578db6"
+  },
+  "attempts": 1,
+  "request_errors": []
+}

@@ -1,0 +1,52 @@
+{
+  "model": "deepseek-flash",
+  "called_at": "2026-11-26T07:24:39+00:00",
+  "prompt_hash": "3822ab79499396e2d2dbe823159344e542e4bf792c446adf1bd796c996bd129b",
+  "request": {
+    "model": "deepseek-flash",
+    "temperature": 0,
+    "thinking": {
+      "type": "disabled"
+    },
+    "response_format": {
+      "type": "json_object"
+    },
+    "max_tokens": 4096,
+    "messages": [
+      {
+        "role": "user",
+        "content": "任务：只补抽下列法条指定款项中的 适用情形。只用所给法条原文，禁止引用其他条文或补写原文未明确规定的内容。\n逐项检查 第1款第1项、第1款第2项、第1款第3项、第1款第4项、第1款第5项。每个指定款项单独列出，确无此类内容就不返回该项。已有部分覆盖时，只返回提示中标明的遗漏含义：各指定项的独立含义。\n\n只返回 JSON 对象，键为 \"situations\"，值为数组。每条填写 name、paragraph（整数）、item（整数，无项为 null）、evidence（该款该项的逐字连续原文）、actors。每项通常一条，同一独立含义只返回一次。\n情形名为主体加具体行为或状态，最多 24 字。后果名为承担方加具体动作和对象，最多 20 字，统一肯定式，否定或禁止放在 polarity=negative。不要把罚款等不利后果标为 negative。名称用简体，不以“的”“等”结尾，数字仅在构成要件或分档需要时保留。主体属性为非空数组，取值只能从 用人单位、劳动者、用工单位、劳务派遣单位、发包或被挂靠单位、工伤保险基金、失业保险基金、其他社会保险基金、劳动行政部门、社会保险经办机构、社会保险费征收机构、仲裁机构、人民法院、其他 选择。\n\n法条原文\n【第1款】\n用人单位在下列节日期间应当依法安排劳动者休假：\n（一）元旦；\n（二）春节；\n（三）国际劳动节；\n（四）国庆节；\n（五）法律、法规规定的其他休假节日。\n"
+      }
+    ]
+  },
+  "response": {
+    "id": "a10acf11-2661-44fc-b314-cc5bf841c10c",
+    "object": "chat.completion",
+    "created": 1795677877,
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"situations\":[{\"name\":\"用人单位元旦期间安排劳动者休假\",\"paragraph\":1,\"item\":1,\"evidence\":\"（一）元旦；\",\"actors\":[\"用人单位\"]},{\"name\":\"用人单位春节期间安排劳动者休假\",\"paragraph\":1,\"item\":2,\"evidence\":\"（二）春节；\",\"actors\":[\"用人单位\"]},{\"name\":\"用人单位国际劳动节期间安排劳动者休假\",\"paragraph\":1,\"item\":3,\"evidence\":\"（三）国际劳动节；\",\"actors\":[\"用人单位\"]},{\"name\":\"用人单位国庆节期间安排劳动者休假\",\"paragraph\":1,\"item\":4,\"evidence\":\"（四）国庆节；\",\"actors\":[\"用人单位\"]},{\"name\":\"用人单位法律法规规定其他休假节日安排休假\",\"paragraph\":1,\"item\":5,\"evidence\":\"（五）法律、法规规定的其他休假节日。\",\"actors\":[\"用人单位\"]}]}"
+        },
+        "logprobs": null,
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 379,
+      "completion_tokens": 175,
+      "total_tokens": 554,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 379
+    },
+    "system_fingerprint": "bc19ba97cbe016479903222bb1578db6"
+  },
+  "attempts": 1,
+  "request_errors": []
+}

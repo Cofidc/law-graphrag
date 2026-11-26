@@ -1,0 +1,52 @@
+{
+  "model": "deepseek-flash",
+  "called_at": "2026-11-26T07:29:18+00:00",
+  "prompt_hash": "05d0b0e2326a8617d7eb010a0a50e6d7cd4cce9ca566539615763e38661cc9b5",
+  "request": {
+    "model": "deepseek-flash",
+    "temperature": 0,
+    "thinking": {
+      "type": "disabled"
+    },
+    "response_format": {
+      "type": "json_object"
+    },
+    "max_tokens": 4096,
+    "messages": [
+      {
+        "role": "user",
+        "content": "对所列款项逐项复核并补抽 法律后果。只使用下文中的直接依据，禁止借用其他规定。\n指定位置 第1款第4项、第1款第5项。每项尽量概括完整，可用精简并列短语。\n\n只返回 JSON 对象，键为 \"consequences\"，值为数组。每个指定位置最多一条，选能概括该项主要含义的短语，无法表达具体法律含义的纯兜底项可留空。用明确主体，避免遗漏并列选项，也避免把该项拆成多个节点。name 用简体，20 字以内，不以“的”或“等”结尾。后果名用肯定式，原文禁止时用 polarity=negative。paragraph 只填写本条款号，item 只填写该款自身独立列出的项号。该款仅引用其他款的项号时，item 必须为 null。例如第2款正文提到前款第(三)项，位置为 paragraph=2、item=null。evidence 必须为相应位置的连续原文。每条填写 name、paragraph、item、evidence、bearers、polarity（positive 或 negative）。主体属性为非空数组，仅取 用人单位、劳动者、用工单位、劳务派遣单位、发包或被挂靠单位、工伤保险基金、失业保险基金、其他社会保险基金、劳动行政部门、社会保险经办机构、社会保险费征收机构、仲裁机构、人民法院、其他。\n\n法条原文\n【第1款】\n用工单位应当履行下列义务：\n（一）执行国家劳动标准，提供相应的劳动条件和劳动保护；\n（二）告知被派遣劳动者的工作要求和劳动报酬；\n（三）支付加班费、绩效奖金，提供与工作岗位相关的福利待遇；\n（四）对在岗被派遣劳动者进行工作岗位所必需的培训；\n（五）连续用工的，实行正常的工资调整机制。\n【第2款】\n用工单位不得将被派遣劳动者再派遣到其他用人单位。\n"
+      }
+    ]
+  },
+  "response": {
+    "id": "f259f547-bf94-413e-869d-80d40aa2a33f",
+    "object": "chat.completion",
+    "created": 1795678156,
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"consequences\":[{\"name\":\"对在岗被派遣劳动者进行岗位必需培训\",\"paragraph\":1,\"item\":4,\"evidence\":\"（四）对在岗被派遣劳动者进行工作岗位所必需的培训；\",\"bearers\":[\"用工单位\"],\"polarity\":\"positive\"},{\"name\":\"连续用工实行正常工资调整机制\",\"paragraph\":1,\"item\":5,\"evidence\":\"（五）连续用工的，实行正常的工资调整机制。\",\"bearers\":[\"用工单位\"],\"polarity\":\"positive\"}]}"
+        },
+        "logprobs": null,
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 428,
+      "completion_tokens": 107,
+      "total_tokens": 535,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 428
+    },
+    "system_fingerprint": "bc19ba97cbe016479903222bb1578db6"
+  },
+  "attempts": 1,
+  "request_errors": []
+}

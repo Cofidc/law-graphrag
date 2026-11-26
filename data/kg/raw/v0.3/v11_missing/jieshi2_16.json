@@ -1,0 +1,52 @@
+{
+  "model": "deepseek-flash",
+  "called_at": "2026-11-26T07:25:51+00:00",
+  "prompt_hash": "933e48294e2ad5df0f18b7470f428e6dce92ae59e4a3ebc5a2160ec6452be909",
+  "request": {
+    "model": "deepseek-flash",
+    "temperature": 0,
+    "thinking": {
+      "type": "disabled"
+    },
+    "response_format": {
+      "type": "json_object"
+    },
+    "max_tokens": 4096,
+    "messages": [
+      {
+        "role": "user",
+        "content": "任务：检查法条中下列尚未抽到的类别 法律后果。只补明确且具体的条件或法律后果。若法条只表达宗旨、范围、原则，或没有明确触发条件、权利、义务或责任，返回相应空数组。不要把义务主体自身、条号、重述结果或同义循环当作条件。完整表达原文明示的关键触发事实或具体法律后果。只用给定法条。\n\n只返回 JSON 对象，键限 consequences，值为数组。每条填写 name、paragraph（整数）、item（整数，无项为 null）、evidence（逐字连续原文，同款同项）。situations 另填 actors，consequences 另填 bearers、polarity（positive 或 negative）。主体属性为非空数组，只能从 用人单位、劳动者、用工单位、劳务派遣单位、发包或被挂靠单位、工伤保险基金、失业保险基金、其他社会保险基金、劳动行政部门、社会保险经办机构、社会保险费征收机构、仲裁机构、人民法院、其他 选择。\n情形名为主体加具体行为或状态，最多 24 字。后果名为承担方加具体动作和对象，最多 20 字，统一肯定式，否定或禁止放在 polarity=negative。不要把罚款等不利后果标为 negative。名称用简体，不以“的”“等”结尾，数字仅在构成要件或分档需要时保留。\n\n法条原文\n【第1款】\n用人单位违法解除或者终止劳动合同后，有下列情形之一的，人民法院可以认定为劳动合同法第四十八条规定的“劳动合同已经不能继续履行”：\n（一）劳动合同在仲裁或者诉讼过程中期满且不存在应当依法续订、续延劳动合同情形的；\n（二）劳动者开始依法享受基本养老保险待遇的；\n（三）用人单位被宣告破产的；\n（四）用人单位解散的，但因合并或者分立需要解散的除外；\n（五）劳动者已经与其他用人单位建立劳动关系，对完成用人单位的工作任务造成严重影响，或者经用人单位提出，不与其他用人单位解除劳动合同的；\n（六）存在劳动合同客观不能履行的其他情形的。\n"
+      }
+    ]
+  },
+  "response": {
+    "id": "54e8b6c9-1faf-4647-999d-1a77e64d3328",
+    "object": "chat.completion",
+    "created": 1795677950,
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"consequences\":[]}"
+        },
+        "logprobs": null,
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 453,
+      "completion_tokens": 6,
+      "total_tokens": 459,
+      "prompt_tokens_details": {
+        "cached_tokens": 256
+      },
+      "prompt_cache_hit_tokens": 256,
+      "prompt_cache_miss_tokens": 197
+    },
+    "system_fingerprint": "bc19ba97cbe016479903222bb1578db6"
+  },
+  "attempts": 1,
+  "request_errors": []
+}

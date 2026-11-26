@@ -1,0 +1,7 @@
+对所列款项逐项复核并补抽 $category。只使用下文中的直接依据，禁止借用其他规定。
+指定位置 $locations。$focus。
+
+只返回 JSON 对象，键为 "$bucket"，值为数组。每个指定位置最多一条，选能概括该项主要含义的短语，无法表达具体法律含义的纯兜底项可留空。用明确主体，避免遗漏并列选项，也避免把该项拆成多个节点。name 用简体，20 字以内，不以“的”或“等”结尾。后果名用肯定式，原文禁止时用 polarity=negative。paragraph 只填写本条款号，item 只填写该款自身独立列出的项号。该款仅引用其他款的项号时，item 必须为 null。例如第2款正文提到前款第(三)项，位置为 paragraph=2、item=null。evidence 必须为相应位置的连续原文。每条填写 name、paragraph、item、evidence、$attributes。主体属性为非空数组，仅取 $parties。
+
+法条原文
+$text

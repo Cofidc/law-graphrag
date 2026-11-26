@@ -1,0 +1,52 @@
+{
+  "model": "deepseek-flash",
+  "called_at": "2026-11-26T07:24:44+00:00",
+  "prompt_hash": "a54f02b7753772b0421a9b7925bc211a21f8106a25de1d2f299a115335602399",
+  "request": {
+    "model": "deepseek-flash",
+    "temperature": 0,
+    "thinking": {
+      "type": "disabled"
+    },
+    "response_format": {
+      "type": "json_object"
+    },
+    "max_tokens": 4096,
+    "messages": [
+      {
+        "role": "user",
+        "content": "任务：只补抽下列法条指定款项中的 适用情形。只用所给法条原文，禁止引用其他条文或补写原文未明确规定的内容。\n逐项检查 第1款第6项。每个指定款项单独列出，确无此类内容就不返回该项。已有部分覆盖时，只返回提示中标明的遗漏含义：各指定项的独立含义。\n\n只返回 JSON 对象，键为 \"situations\"，值为数组。每条填写 name、paragraph（整数）、item（整数，无项为 null）、evidence（该款该项的逐字连续原文）、actors。每项通常一条，同一独立含义只返回一次。\n情形名为主体加具体行为或状态，最多 24 字。后果名为承担方加具体动作和对象，最多 20 字，统一肯定式，否定或禁止放在 polarity=negative。不要把罚款等不利后果标为 negative。名称用简体，不以“的”“等”结尾，数字仅在构成要件或分档需要时保留。主体属性为非空数组，取值只能从 用人单位、劳动者、用工单位、劳务派遣单位、发包或被挂靠单位、工伤保险基金、失业保险基金、其他社会保险基金、劳动行政部门、社会保险经办机构、社会保险费征收机构、仲裁机构、人民法院、其他 选择。\n\n法条原文\n【第1款】\n劳动争议仲裁机构逾期未作出受理决定或仲裁裁决，当事人直接提起诉讼的，人民法院应予受理，但申请仲裁的案件存在下列事由的除外：\n（一）移送管辖的；\n（二）正在送达或者送达延误的；\n（三）等待另案诉讼结果、评残结论的；\n（四）正在等待劳动争议仲裁机构开庭的；\n（五）启动鉴定程序或者委托其他部门调查取证的；\n（六）其他正当事由。\n【第2款】\n当事人以劳动争议仲裁机构逾期未作出仲裁裁决为由提起诉讼的，应当提交该仲裁机构出具的受理通知书或者其他已接受仲裁申请的凭证、证明。\n"
+      }
+    ]
+  },
+  "response": {
+    "id": "27b5c0de-a595-41ff-96f0-7a375dbc83fa",
+    "object": "chat.completion",
+    "created": 1795677883,
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"situations\":[{\"name\":\"存在其他正当事由\",\"paragraph\":1,\"item\":6,\"evidence\":\"（六）其他正当事由。\",\"actors\":[\"其他\"]}]}"
+        },
+        "logprobs": null,
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 438,
+      "completion_tokens": 40,
+      "total_tokens": 478,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 310
+    },
+    "system_fingerprint": "bc19ba97cbe016479903222bb1578db6"
+  },
+  "attempts": 1,
+  "request_errors": []
+}

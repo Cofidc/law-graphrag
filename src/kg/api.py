@@ -91,7 +91,9 @@ class CachedCalls:
             "temperature": 0,
             "thinking": {"type": "disabled"},
             "response_format": {"type": "json_object"},
-            "max_tokens": 4096 if stage in ("extract", "sanctions_candidates") else 1024,
+            "max_tokens": 4096 if stage in (
+                "extract", "sanctions_candidates", "v11_list", "v11_list_retry", "v11_missing"
+            ) else 1024,
             "messages": [{"role": "user", "content": content}],
         }
         path = self.cache_path(stage, key)

@@ -1,0 +1,52 @@
+{
+  "model": "deepseek-flash",
+  "called_at": "2026-11-26T07:24:53+00:00",
+  "prompt_hash": "4c9b13df06de4270f35b411cf6eae35149896726c207a865df33355d9dbc93a5",
+  "request": {
+    "model": "deepseek-flash",
+    "temperature": 0,
+    "thinking": {
+      "type": "disabled"
+    },
+    "response_format": {
+      "type": "json_object"
+    },
+    "max_tokens": 1024,
+    "messages": [
+      {
+        "role": "user",
+        "content": "复核固定方向 A → B 是否应保留 ELABORATES（A 细化 B）。B 必须是对同一具体事项作出规定的条文，不能是总则性原则条文。即使 B 在总则章，只要 B 已明确规定同一具体事项，仍可保留。A 必须为 B 已有的具体权利、义务、程序或标准提供可以指出的执行细节。仅同主题、列举劳动权利、适用范围、基本原则，或把计算规则当成 entitlement（是否应当给付）的细化，一律拒绝。两条规定仅相邻、关联或反方向才成立，也拒绝。无显式引用才保留。\n返回 JSON 对象，relation 只能是 ELABORATES 或 NONE，confidence 为 0 到 1 的数字，reason 用中文说明关键对应点或拒绝原因。\n\nA 《劳动争议解释（一）》第五条 \n【第1款】\n劳动争议仲裁机构以无管辖权为由对劳动争议案件不予受理，当事人提起诉讼的，人民法院按照以下情形分别处理：\n（一）经审查认为该劳动争议仲裁机构对案件确无管辖权的，应当告知当事人向有管辖权的劳动争议仲裁机构申请仲裁；\n（二）经审查认为该劳动争议仲裁机构有管辖权的，应当告知当事人申请仲裁，并将审查意见书面通知该劳动争议仲裁机构；劳动争议仲裁机构仍不受理，当事人就该劳动争议事项提起诉讼的，人民法院应予受理。\n\nB 《劳动争议调解仲裁法》第五条 第一章 总则\n【第1款】\n发生劳动争议，当事人不愿协商、协商不成或者达成和解协议后不履行的，可以向调解组织申请调解；不愿调解、调解不成或者达成调解协议后不履行的，可以向劳动争议仲裁委员会申请仲裁；对仲裁裁决不服的，除本法另有规定的外，可以向人民法院提起诉讼。\n"
+      }
+    ]
+  },
+  "response": {
+    "id": "2d869330-60cb-4c4d-84f0-4387198d6dfc",
+    "object": "chat.completion",
+    "created": 1795677891,
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"type\":\"json_object\",\"relation\":\"NONE\",\"confidence\":0.95,\"reason\":\"B是总则性条文，仅规定劳动争议处理的协商、调解、仲裁、诉讼一般程序顺序，未对仲裁机构无管辖权时法院如何处理这一具体事项作出规定；A规定的是仲裁不予受理后法院按有无管辖权分别处理的执行细节，并非对B已有具体权利义务或程序的细化，二者仅属关联主题，不构成ELABORATES。\"}"
+        },
+        "logprobs": null,
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 397,
+      "completion_tokens": 96,
+      "total_tokens": 493,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 397
+    },
+    "system_fingerprint": "bc19ba97cbe016479903222bb1578db6"
+  },
+  "attempts": 1,
+  "request_errors": []
+}

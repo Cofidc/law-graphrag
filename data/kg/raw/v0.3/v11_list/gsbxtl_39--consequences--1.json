@@ -1,0 +1,52 @@
+{
+  "model": "deepseek-flash",
+  "called_at": "2026-11-26T07:24:47+00:00",
+  "prompt_hash": "533960a3c0a0534fbec2dc92f9b4e2285907a9a11357f8f0d3595e385e51839f",
+  "request": {
+    "model": "deepseek-flash",
+    "temperature": 0,
+    "thinking": {
+      "type": "disabled"
+    },
+    "response_format": {
+      "type": "json_object"
+    },
+    "max_tokens": 4096,
+    "messages": [
+      {
+        "role": "user",
+        "content": "任务：只补抽下列法条指定款项中的 法律后果。只用所给法条原文，禁止引用其他条文或补写原文未明确规定的内容。\n逐项检查 第1款第1项、第1款第2项、第1款第3项。每个指定款项单独列出，确无此类内容就不返回该项。已有部分覆盖时，只返回提示中标明的遗漏含义：各指定项的独立含义。\n\n只返回 JSON 对象，键为 \"consequences\"，值为数组。每条填写 name、paragraph（整数）、item（整数，无项为 null）、evidence（该款该项的逐字连续原文）、bearers、polarity（positive 或 negative）。每项通常一条，同一独立含义只返回一次。\n情形名为主体加具体行为或状态，最多 24 字。后果名为承担方加具体动作和对象，最多 20 字，统一肯定式，否定或禁止放在 polarity=negative。不要把罚款等不利后果标为 negative。名称用简体，不以“的”“等”结尾，数字仅在构成要件或分档需要时保留。主体属性为非空数组，取值只能从 用人单位、劳动者、用工单位、劳务派遣单位、发包或被挂靠单位、工伤保险基金、失业保险基金、其他社会保险基金、劳动行政部门、社会保险经办机构、社会保险费征收机构、仲裁机构、人民法院、其他 选择。\n\n法条原文\n【第1款】\n职工因工死亡，其近亲属按照下列规定从工伤保险基金领取丧葬补助金、供养亲属抚恤金和一次性工亡补助金：\n(一)丧葬补助金为6个月的统筹地区上年度职工月平均工资；\n(二)供养亲属抚恤金按照职工本人工资的一定比例发给由因工死亡职工生前提供主要生活来源、无劳动能力的亲属。标准为：配偶每月40%，其他亲属每人每月30%，孤寡老人或者孤儿每人每月在上述标准的基础上增加10%。核定的各供养亲属的抚恤金之和不应高于因工死亡职工生前的工资。供养亲属的具体范围由国务院社会保险行政部门规定；\n(三)一次性工亡补助金标准为上一年度全国城镇居民人均可支配收入的20倍。\n【第2款】\n伤残职工在停工留薪期内因工伤导致死亡的，其近亲属享受本条第一款规定的待遇。\n【第3款】\n一级至四级伤残职工在停工留薪期满后死亡的，其近亲属可以享受本条第一款第(一)项、第(二)项规定的待遇。\n"
+      }
+    ]
+  },
+  "response": {
+    "id": "c455cd2d-b9b1-453d-b619-55ffcda74f7e",
+    "object": "chat.completion",
+    "created": 1795677885,
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"consequences\":[{\"name\":\"近亲属领取丧葬补助金\",\"paragraph\":1,\"item\":1,\"evidence\":\"丧葬补助金为6个月的统筹地区上年度职工月平均工资\",\"bearers\":[\"工伤保险基金\"],\"polarity\":\"positive\"},{\"name\":\"近亲属领取供养亲属抚恤金\",\"paragraph\":1,\"item\":2,\"evidence\":\"供养亲属抚恤金按照职工本人工资的一定比例发给由因工死亡职工生前提供主要生活来源、无劳动能力的亲属。标准为：配偶每月40%，其他亲属每人每月30%，孤寡老人或者孤儿每人每月在上述标准的基础上增加10%。核定的各供养亲属的抚恤金之和不应高于因工死亡职工生前的工资。\",\"bearers\":[\"工伤保险基金\"],\"polarity\":\"positive\"},{\"name\":\"近亲属领取一次性工亡补助金\",\"paragraph\":1,\"item\":3,\"evidence\":\"一次性工亡补助金标准为上一年度全国城镇居民人均可支配收入的20倍。\",\"bearers\":[\"工伤保险基金\"],\"polarity\":\"positive\"}]}"
+        },
+        "logprobs": null,
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 552,
+      "completion_tokens": 220,
+      "total_tokens": 772,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 424
+    },
+    "system_fingerprint": "bc19ba97cbe016479903222bb1578db6"
+  },
+  "attempts": 1,
+  "request_errors": []
+}
