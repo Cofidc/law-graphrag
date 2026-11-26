@@ -221,3 +221,66 @@ def test_short_number_generation_retry_and_numbered_context(data):
     assert "上一次写了：[5]" in retry_prompt and "本次只能使用 [1]～[3]" in retry_prompt
     assert record["regenerated"] and not record["failed"]
     assert record["raw_citations"] == ["ldhtf:39", "?[5]"] and record["final_citations"] == ["ldhtf:39", "ldhtf:87"]
+
+
+def test_answer_kind_rule_a_first_sentence(data):
+    from src.generation.answer import answer_kind, refusal_text
+    corpus = Corpus(data)
+    numbering = ["ldhtf:39", "ldf:25", "ldhtf:87"]
+    assert answer_kind("现有法条依据不足以回答这个问题。现有证据仅规定……[4]，但未规定……") == "refusal"
+    assert answer_kind("  现有法条依据不足以回答这个问题。\n证据[1]～[3]均未规定。") == "refusal"
+    assert answer_kind(refusal_text(numbering, corpus, "这个问题（生成的回答未通过引用核对）")) == "refusal"
+    assert answer_kind("现有法条依据不足以回答“法院是否支持”这一核心问题，但可以明确：不予支持[1]。") == "partial"
+    assert answer_kind("可以解除[1]。赔偿数额方面现有法条依据不足以回答。") == "partial"
+    assert answer_kind("现有法条依据不足以回答这个问题，因为证据没有规定。") == "partial"
+    assert answer_kind("可以解除[1]。") == "answer"
+
+
+def test_answer_kind_no_citation_rule_kept_for_comparison(data):
+    from src.generation.answer import answer_kind_no_citation as answer_kind, refusal_text
+    corpus = Corpus(data)
+    numbering = ["ldhtf:39", "ldf:25", "ldhtf:87"]
+    assert answer_kind("现有法条依据不足以回答这个问题。证据未规定不定时工作制。", corpus, numbering) == "refusal"
+    # 固定句式后附的“供参考”条文列表不算结论引用
+    assert answer_kind(refusal_text(numbering, corpus), corpus, numbering) == "refusal"
+    assert answer_kind("现有法条依据不足以回答这个问题。以下条文仅供参考：[1][2]。", corpus, numbering) == "refusal"
+    # 有有效引用 → 部分依据不足的回答
+    assert answer_kind("现有法条依据不足以回答“赔多少”这一问题，但可以解除[1]。", corpus, numbering) == "partial"
+    assert answer_kind("可以解除[1]。赔偿数额方面现有法条依据不足以回答。", corpus, numbering) == "partial"
+    assert answer_kind("现有法条依据不足以回答。依据《劳动法》第二十五条可以解除。", corpus, numbering) == "partial"
+    # 越界或证据外的引用不算有效引用
+    assert answer_kind("现有法条依据不足以回答这个问题[9]。", corpus, numbering) == "refusal"
+    assert answer_kind("可以解除[1]。", corpus, numbering) == "answer"
+    assert not is_refusal("可以。现有法条依据不足以回答部分问题。")
+
+
+def test_cached_calls_same_key_concurrent_calls_request_once(tmp_path):
+    import threading
+    import time
+    from concurrent.futures import ThreadPoolExecutor
+    from src.kg.api import CachedCalls
+
+    class SlowClient:
+        def __init__(self):
+            self.calls = 0
+            self.lock = threading.Lock()
+
+        def complete(self, payload):
+            with self.lock:
+                self.calls += 1
+                number = self.calls
+            time.sleep(0.2)  # 让其他线程在请求进行中到达
+            return {"model": "fake", "usage": {}, "choices": [
+                {"finish_reason": "stop", "message": {"content": json.dumps({"n": number})}}]}
+
+    client = SlowClient()
+    calls = CachedCalls(client, tmp_path)
+    with ThreadPoolExecutor(max_workers=6) as pool:
+        results = list(pool.map(lambda _: calls.call("grade", "same-key", "同一提示词"), range(6)))
+    assert client.calls == 1
+    assert [r["value"] for r in results] == [{"n": 1}] * 6
+    assert sum(not r["hit"] for r in results) == 1 and sum(r["hit"] for r in results) == 5
+    # 不同键之间不互相阻塞
+    with ThreadPoolExecutor(max_workers=3) as pool:
+        list(pool.map(lambda i: calls.call("grade", f"key-{i}", f"提示词{i}"), range(3)))
+    assert client.calls == 4

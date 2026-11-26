@@ -1,5 +1,6 @@
 import hashlib
 import json
+import threading
 import time
 from collections import Counter
 from datetime import datetime, timezone
@@ -77,6 +78,8 @@ class CachedCalls:
         self.model = model
         self.allow_network = allow_network
         self.billing_blocked = False
+        self._lock = threading.Lock()
+        self._key_locks = {}
 
     def has_cache(self, stage, key):
         return self.cache_path(stage, key).exists()
@@ -85,6 +88,14 @@ class CachedCalls:
         return self.raw_dir / stage / (key.replace(":", "_") + ".json")
 
     def call(self, stage, key, content):
+        # 同一缓存键的并发调用串行执行：只发一次请求，其余等待后读缓存，
+        # 避免多个线程同时写同一缓存文件（Windows 上文件替换会报 PermissionError）。
+        with self._lock:
+            key_lock = self._key_locks.setdefault((stage, key), threading.Lock())
+        with key_lock:
+            return self._call_unlocked(stage, key, content)
+
+    def _call_unlocked(self, stage, key, content):
         prompt_hash = hashlib.sha256(content.encode("utf-8")).hexdigest()
         request = {
             "model": self.model,

@@ -6,7 +6,7 @@
 from pathlib import Path
 from string import Template
 
-from .citations import SentenceBuffer, check_sentence, cited_ids
+from .citations import SentenceBuffer, check_sentence, cited_ids, extract_citations, split_sentences
 
 PROMPTS = Path(__file__).with_name("prompts")
 ANSWER = Template((PROMPTS / "answer.txt").read_text(encoding="utf-8"))
@@ -46,7 +46,41 @@ def render_prompt(question, intents, evidence_ids, corpus, relation_lines=None, 
 
 
 def is_refusal(text):
+    """4A/4B 的旧判定：回答以固定拒答句式开头。仅保留作新旧规则对比。"""
     return text.strip().startswith(REFUSAL_PREFIX)
+
+
+REFUSAL_SENTENCE = REFUSAL_PREFIX + "这个问题"
+
+
+def answer_kind(text):
+    """4C 冻结的判定规则 (a)：返回 "refusal"、"partial" 或 "answer"。
+
+    第一句恰好是“现有法条依据不足以回答这个问题。”，或是引用核对失败后的兜底说明
+    （“现有法条依据不足以回答这个问题（……）。”），才算拒答；第一句不是固定句式、
+    但回答中含“现有法条依据不足以回答”的，记为部分依据不足的回答。
+    """
+    first = next((s.strip() for s in split_sentences(text) if s.strip()), "")
+    if first == REFUSAL_SENTENCE + "。" or first.startswith(REFUSAL_SENTENCE + "（"):
+        return "refusal"
+    return "partial" if REFUSAL_PREFIX in text else "answer"
+
+
+def answer_kind_no_citation(text, corpus, numbering=None, allowed=None):
+    """4C 第一版规则（已弃用，只作对比）：出现固定句式且整段没有有效结论引用才算拒答。
+
+    含“供参考”的句子（拒答后附的参考条文列表）不算结论引用。
+    """
+    if REFUSAL_PREFIX not in text:
+        return "answer"
+    allowed = set(numbering or ()) if allowed is None else set(allowed)
+    for sentence in split_sentences(text):
+        if "供参考" in sentence:
+            continue
+        for citation in extract_citations(sentence, corpus, numbering):
+            if citation.article_id in allowed and corpus.citable(citation.article_id):
+                return "partial"
+    return "refusal"
 
 
 def refusal_text(evidence_ids, corpus, reason="这个问题", top=3):
@@ -116,6 +150,10 @@ def generate_answer(question, intents, evidence_ids, corpus, client, *, relation
             end = offset + check2["end"]
             first_time = end if first_time is None else first_time
     record.update({"final_text": final_text, "final_citations": cited_ids(final_text, corpus, numbering),
-                   "refused": is_refusal(final_text), "first_sentence_seconds": first_time,
+                   "answer_kind": answer_kind(final_text),
+                   "refused": answer_kind(final_text) == "refusal",
+                   "refused_old_rule": is_refusal(final_text),
+                   "refused_no_citation_rule": answer_kind_no_citation(final_text, corpus, numbering, allowed) == "refusal",
+                   "first_sentence_seconds": first_time,
                    "generation_seconds": end})
     return record

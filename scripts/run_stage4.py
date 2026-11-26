@@ -260,7 +260,38 @@ def main():
                     "api": {"generation": api_usage(client.records), "grader": call_summary(grader_calls(records)),
                             "intent_classifier": call_summary(classifier.calls), "intent_latency_probe": intent_api}})
     (out / "summary.json").write_text(json.dumps(summary, ensure_ascii=False, indent=2), encoding="utf-8")
+    if args.split == "test":
+        write_human_review(questions, records, out.parent / "human_review.md", corpus)
     print(json.dumps({k: v for k, v in summary.items() if k != "per_question"}, ensure_ascii=False, indent=2))
+
+
+def write_human_review(questions, records, path, corpus=None, seed=42, count=20):
+    """测试集人工复核材料：固定种子抽可答题，列问题、要点、D/F 回答和评分模型逐要点判定。"""
+    import random
+    answerable = sorted(q["qid"] for q in questions if q.get("gold_articles"))
+    chosen = sorted(random.Random(seed).sample(answerable, count))
+    by_q = {q["qid"]: q for q in questions}
+    by_key = {(r["qid"], r["group"], r["context"]): r for r in records}
+    lines = ["# 阶段 4C 测试集人工复核材料", "",
+             f"随机抽取 {count} 道可答题（`random.Random({seed}).sample`，从按题号排序的 {len(answerable)} 道可答题中抽），"
+             "回答为系统默认配置 D 证据 + F 上下文（核对后的最终回答）。",
+             "请在每个要点后的“人工判定”栏填写 覆盖 / 未覆盖，必要时写理由。", ""]
+    for qid in chosen:
+        q, r = by_q[qid], by_key.get((qid, "D", "F"))
+        lines += [f"## {qid}（{q['type']}）", "", f"**问题**：{q['question']}", ""]
+        if r is None:
+            lines += ["（该题没有 D/F 回答记录）", ""]
+            continue
+        lines += ["**证据（[n] → 法条）**：" + "；".join(f"[{i}] {a}" + (f" {corpus.cite(a)}" if corpus else "") for i, a in enumerate(r["evidence"], 1)), "",
+                  "**D/F 回答**：", "", *[f"> {line}" if line else ">" for line in r["answer"]["final_text"].splitlines()], "",
+                  "| # | 答案要点 | 评分模型 | 评分依据句 | 人工判定 |", "|---|---|---|---|---|"]
+        grades = r.get("grade") or [None] * len(q["answer_points"])
+        for i, (point, grade) in enumerate(zip(q["answer_points"], grades), 1):
+            verdict = "—" if grade is None else ("覆盖" if grade["covered"] else "未覆盖")
+            evidence = "" if grade is None else grade["evidence"].replace("|", "\\|").replace("\n", " ")
+            lines.append(f"| {i} | {point.replace('|', '/')} | {verdict} | {evidence} |  |")
+        lines.append("")
+    path.write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 
 def check_evidence(questions, saved, classifier, out):
@@ -335,6 +366,13 @@ def summarize(questions, retrieval, records, corpus, relgraph, intent_latency):
             "regenerated": sum(r["answer"]["regenerated"] for r in rs),
             "failed": sum(r["answer"]["failed"] for r in rs),
             "generation_refusals": sum(r["answer"]["refused"] for r in rs),
+            "generation_refusals_old_rule": sum(r["answer"]["refused_old_rule"] for r in rs),
+            "generation_refusals_no_citation_rule": sum(r["answer"]["refused_no_citation_rule"] for r in rs),
+            "partial_answers": sum(r["answer"]["answer_kind"] == "partial" for r in rs),
+            "coverage_by_ref_edge": {
+                name: mean(sum(p["covered"] for p in r["grade"]) / len(r["grade"]) for r in sub)
+                for name, value in (("有引用边", True), ("无引用边", False), ("引用不适用", None))
+                if (sub := [r for r in graded if by_q[r["qid"]].get("has_ref_edge") is value])},
             "superseded_citations": sum(superseded_citations(r, relgraph) for r in rs),
         }
     cos = [retrieval[q]["top1_cosine"] for q in answerable]
@@ -342,10 +380,15 @@ def summarize(questions, retrieval, records, corpus, relgraph, intent_latency):
     taus = {"frozen": TAU, "run_p5": float(np.quantile(cos, 0.05)), "run_p10": float(np.quantile(cos, 0.10))}
     refusal = {}
     for ctx in sorted({c for _, c in configs if _ == "D"}):
-        gen = {r["qid"]: r["answer"]["refused"] for r in records if r["group"] == "D" and r["context"] == ctx}
-        strategies = {"R1": None, "R2": None, "R3": TAU}
-        for name, tau in strategies.items():
-            strategy = name.split("@")[0]
+        kinds = {r["qid"]: r["answer"]["answer_kind"] for r in records if r["group"] == "D" and r["context"] == ctx}
+        d_records = [r for r in records if r["group"] == "D" and r["context"] == ctx]
+        refused = {"new": {q: k == "refusal" for q, k in kinds.items()},
+                   "old": {r["qid"]: r["answer"]["refused_old_rule"] for r in d_records},
+                   "nocite": {r["qid"]: r["answer"]["refused_no_citation_rule"] for r in d_records}}
+        strategies = {f"{s}{suffix}": (s, tau, rule) for s, tau in (("R1", None), ("R2", None), ("R3", TAU))
+                      for suffix, rule in (("", "new"), ("@开头匹配", "old"), ("@无引用", "nocite"))}
+        for name, (strategy, tau, rule) in strategies.items():
+            gen = refused[rule]
             decide = lambda q: final_refused(strategy, retrieval[q]["intent"]["out_of_scope"],
                                              retrieval[q]["top1_cosine"], gen.get(q, False), tau)
             pre = lambda q: pre_refuse(strategy, retrieval[q]["intent"]["out_of_scope"], retrieval[q]["top1_cosine"], tau)
@@ -355,7 +398,9 @@ def summarize(questions, retrieval, records, corpus, relgraph, intent_latency):
                 "tau": tau, "refusal_accuracy": acc, "false_refusal": false, "score": acc - false,
                 "refused_insufficient": [q for q in insufficient if decide(q)],
                 "refused_answerable": [q for q in answerable if decide(q)],
-                "pre_refused": [q for q in answerable + insufficient if pre(q)]}
+                "pre_refused": [q for q in answerable + insufficient if pre(q)],
+                "partial_answerable": [q for q in answerable if kinds.get(q) == "partial"],
+                "partial_insufficient": [q for q in insufficient if kinds.get(q) == "partial"]}
     latency = None
     if intent_latency:
         latency = {}
