@@ -1,7 +1,7 @@
-"""阶段 4A：生成、引用核对、拒答门控与要点评分（设计 docs/生成与拒答设计.md v0.1）。
+"""阶段 4：生成、引用核对、拒答门控与要点评分（设计 docs/生成与拒答设计.md v0.2）。
 
 默认只跑调参集（split=tune 的 30 题 + data/testset/refusal_tune.jsonl 的 15 题）。
---split test 必须显式加 --confirm-test。
+--split test 必须显式加 --confirm-test；测试集证据只读 3D 已保存的前 10（D 组按 v0.3 重排），不重跑检索。
 """
 import argparse
 import json
@@ -28,9 +28,14 @@ from src.retrieval.corpus import read_jsonl
 from src.retrieval.graph import DATA
 
 INTENT_TIMEOUT = 5.0
-GROUPS = {"A": "hybrid", "B": "hybrid_graph_rrf@v0.3", "C": "hybrid_kg_rrf@v0.3",
-          "D": "hybrid_dynamic_no_intent@v0.3"}
-SAVED = DATA / "eval" / "tune_v03" / "eval_tune_order_compare.txt"
+TAU = 0.6377743184566498  # 4A 在调参集上选定并冻结（可答题第 1 名余弦的 5% 分位）
+# 已保存的各组前 10（设计 v0.2 第 7 节）：A、B、C 用各自默认顺序，D 取 D − 意图（v0.2 顺序）再按 v0.3 重排。
+SAVED = {"tune": (DATA / "eval" / "tune_v03" / "eval_tune_order_compare.txt",
+                  {"A": "hybrid", "B": "hybrid_graph_rrf@v0.2", "C": "hybrid_kg_rrf@v0.2",
+                   "D": "hybrid_dynamic_no_intent@v0.2"}),
+         "test": (DATA / "eval" / "test_v1" / "eval_test.txt",
+                  {"A": "hybrid", "B": "hybrid_graph_rrf", "C": "hybrid_kg_rrf", "D": "hybrid_dynamic_no_intent"})}
+TEST_INTENT_LATENCY = DATA / "eval" / "test_v1" / "intent_latency.jsonl"
 CACHE = DATA / "cache" / "stage4"
 FLASH_RATES = {"prompt_cache_hit_tokens": 0.006, "prompt_cache_miss_tokens": 0.30, "completion_tokens": 1.20}
 
@@ -38,20 +43,60 @@ FLASH_RATES = {"prompt_cache_hit_tokens": 0.006, "prompt_cache_miss_tokens": 0.3
 def load_questions(split, confirm_test):
     if split != "tune" and not confirm_test:
         raise SystemExit("--split test 或 all 必须显式加 --confirm-test。")
-    rows = [row for row in read_jsonl(DATA / "testset" / "testset_v1.jsonl") if split == "all" or row["split"] == split]
-    if split in ("tune", "all"):
+    if split == "all":
+        raise SystemExit("阶段 4 只支持 tune 或 test，不支持 all。")
+    rows = [row for row in read_jsonl(DATA / "testset" / "testset_v1.jsonl") if row["split"] == split]
+    if split == "tune":
         rows += [row for row in read_jsonl(DATA / "testset" / "refusal_tune.jsonl") if row["split"] == "tune"]
     return rows
 
 
-def load_saved_evidence():
+def order_v03(d_rows, hybrid_ids):
+    """按 v0.3 重排 D 的已保存前 10（与 3F 事后计算同一方法）。
+
+    在混合前 10 内的按混合名次排前面；不在混合前 10 的（名次未保存）保持原相对顺序排在后面；
+    带 superseded_by 的旧条文按流程第 ⑥ 步仍放在最后。
+    """
+    position = {article_id: rank for rank, article_id in enumerate(hybrid_ids)}
+    demoted = [row["id"] for row in d_rows if "superseded_by" in row]
+    rest = [row["id"] for row in d_rows if "superseded_by" not in row]
+    head = sorted((a for a in rest if a in position), key=position.__getitem__)
+    return head + [a for a in rest if a not in position] + demoted
+
+
+def load_saved_evidence(split):
+    path, modes = SAVED[split]
     saved = {}
-    with open(SAVED, encoding="utf-8") as stream:
+    with open(path, encoding="utf-8") as stream:
         for line in stream:
-            if line.startswith('{"qid"'):
-                row = json.loads(line)
-                saved[row["qid"]] = {group: [item["id"] for item in row[mode]["top"]] for group, mode in GROUPS.items()}
+            if not line.startswith('{"qid"'):
+                continue
+            row = json.loads(line)
+            if split == "test" and row.get("type") is None:
+                continue
+            hybrid = [item["id"] for item in row[modes["A"]]["top"]]
+            groups = {group: [item["id"] for item in row[mode]["top"]] for group, mode in modes.items() if group != "D"}
+            groups["D"] = order_v03(row[modes["D"]]["top"], hybrid)
+            saved[row["qid"]] = {"groups": groups, "d_seconds": row[modes["D"]]["seconds"]}
     return saved
+
+
+def saved_retrieval(questions, saved, classifier, out_path):
+    """读已保存证据：前 10 不重跑检索；R3 的余弦用同一 bge-m3 对问题编码后与第 1 条证据向量相乘。"""
+    from src.retrieval.search import SearchEngine
+    engine = SearchEngine()
+    index = {article_id: i for i, article_id in enumerate(engine.ids)}
+    rows = []
+    for q in questions:
+        top = saved[q["qid"]]["groups"]["D"]
+        vector = engine.encoder.encode([q["question"]])[0]
+        prediction = classifier.classify(q["question"])
+        rows.append({"qid": q["qid"], "top10": top, "top1_cosine": float(engine.vectors[index[top[0]]] @ vector),
+                     "retrieval_seconds": saved[q["qid"]]["d_seconds"], "observed_intent_seconds": None,
+                     "intent": {"intents": sorted(prediction.intents), "out_of_scope": prediction.out_of_scope,
+                                "source": prediction.source}, "evidence_source": "saved"})
+    write_jsonl(out_path, rows)
+    return {row["qid"]: row for row in rows}
 
 
 def retrieve_all(questions, classifier, out_path):
@@ -143,19 +188,27 @@ def main():
     parser.add_argument("--no-grade", action="store_true")
     parser.add_argument("--measure-intent-latency", action="store_true")
     parser.add_argument("--offline", action="store_true", help="只用缓存，不发新请求")
+    parser.add_argument("--check-evidence", action="store_true",
+                        help="只在 tune 上比较“读已保存证据”与在线检索两条路径，不生成")
     args = parser.parse_args()
     questions = load_questions(args.split, args.confirm_test)
-    if args.split != "tune":
-        raise SystemExit("本阶段只允许 tune；测试集需总指挥另行批准。")
     key = os.getenv("DEEPSEEK_API_KEY")
-    out = DATA / "eval" / "tune_stage4" / args.tag
+    out = DATA / "eval" / ("tune_stage4" if args.split == "tune" else "test_stage4") / args.tag
     out.mkdir(parents=True, exist_ok=True)
 
     from src.retrieval.intent import IntentClassifier
-    classifier = IntentClassifier(cache_only=args.offline)
-    retrieval = retrieve_all(questions, classifier, out / "retrieval.jsonl")
-    saved = load_saved_evidence()
-    mismatch = [q for q in saved if q in retrieval and saved[q]["D"] != retrieval[q]["top10"]]
+    classifier = IntentClassifier(cache_only=args.offline or args.split == "test")
+    saved = load_saved_evidence(args.split)
+    if args.check_evidence:
+        if args.split != "tune":
+            raise SystemExit("--check-evidence 只用于 tune。")
+        check_evidence(questions, saved, classifier, out)
+        return
+    if args.split == "tune":
+        retrieval = retrieve_all(questions, classifier, out / "retrieval.jsonl")
+    else:
+        retrieval = saved_retrieval(questions, saved, classifier, out / "retrieval.jsonl")
+    mismatch = [q for q in saved if q in retrieval and saved[q]["groups"]["D"] != retrieval[q]["top10"]]
     corpus = Corpus()
     relgraph = RelationGraph(corpus)
     client = StreamClient(key, CACHE / "generation", allow_network=not args.offline)
@@ -168,12 +221,13 @@ def main():
         for group, ctx in configs:
             if not answerable and group != "D":
                 continue
-            evidence = retrieval[q["qid"]]["top10"] if group == "D" or q["qid"] not in saved else saved[q["qid"]][group]
+            evidence = (retrieval[q["qid"]]["top10"] if group == "D" or q["qid"] not in saved
+                        else saved[q["qid"]]["groups"][group])
             jobs.append((q, group, ctx, evidence))
 
     def run(job):
         q, group, ctx, evidence = job
-        lines = relgraph.summary_lines(evidence) if ctx == "G" else None
+        lines = relgraph.summary_lines(evidence, numbered=True) if ctx == "G" else None
         intents = retrieval[q["qid"]]["intent"]["intents"]
         answer = generate_answer(q["question"], intents, evidence, corpus, client, relation_lines=lines)
         record = {"qid": q["qid"], "type": q["type"], "group": group, "context": ctx, "evidence": evidence,
@@ -197,7 +251,9 @@ def main():
     write_jsonl(out / "answers.jsonl", records)
 
     latency, intent_api = None, None
-    if args.measure_intent_latency:
+    if args.split == "test" and TEST_INTENT_LATENCY.exists():
+        latency = {row["qid"]: row["seconds"] for row in read_jsonl(TEST_INTENT_LATENCY)}  # 3D 实测，不重测
+    elif args.measure_intent_latency:
         latency, intent_api = measure_intent_latency(questions, key)
     summary = summarize(questions, retrieval, records, corpus, relgraph, latency)
     summary.update({"errors": errors, "retrieval_mismatch_vs_saved": mismatch,
@@ -205,6 +261,30 @@ def main():
                             "intent_classifier": call_summary(classifier.calls), "intent_latency_probe": intent_api}})
     (out / "summary.json").write_text(json.dumps(summary, ensure_ascii=False, indent=2), encoding="utf-8")
     print(json.dumps({k: v for k, v in summary.items() if k != "per_question"}, ensure_ascii=False, indent=2))
+
+
+def check_evidence(questions, saved, classifier, out):
+    """调参集一致性校验：读已保存证据路径（D 按 v0.3 事后重排、余弦另算）vs 在线检索路径。"""
+    answerable_tune = [q for q in questions if q["qid"] in saved]
+    live = retrieve_all(answerable_tune, classifier, out / "retrieval_live.jsonl")
+    offline = saved_retrieval(answerable_tune, saved, classifier, out / "retrieval_saved.jsonl")
+    rows = []
+    for q in answerable_tune:
+        a, b = live[q["qid"]], offline[q["qid"]]
+        rows.append({"qid": q["qid"], "same_set": set(a["top10"]) == set(b["top10"]),
+                     "same_order": a["top10"] == b["top10"], "same_top1": a["top10"][0] == b["top10"][0],
+                     "cosine_live": a["top1_cosine"], "cosine_saved": b["top1_cosine"],
+                     "cosine_diff": abs(a["top1_cosine"] - b["top1_cosine"]),
+                     "first_difference": next((i + 1 for i, (x, y) in enumerate(zip(a["top10"], b["top10"])) if x != y), None),
+                     "live": a["top10"], "saved": b["top10"]})
+    report = {"questions": len(rows), "same_set": sum(r["same_set"] for r in rows),
+              "same_order": sum(r["same_order"] for r in rows), "same_top1": sum(r["same_top1"] for r in rows),
+              "max_cosine_diff": max(r["cosine_diff"] for r in rows), "rows": rows}
+    (out / "check_evidence.json").write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
+    print(json.dumps({k: v for k, v in report.items() if k != "rows"}, ensure_ascii=False))
+    for r in rows:
+        if not r["same_order"]:
+            print(r["qid"], "首个不同位置", r["first_difference"], r["live"], r["saved"])
 
 
 def grader_calls(records):
@@ -258,11 +338,12 @@ def summarize(questions, retrieval, records, corpus, relgraph, intent_latency):
             "superseded_citations": sum(superseded_citations(r, relgraph) for r in rs),
         }
     cos = [retrieval[q]["top1_cosine"] for q in answerable]
-    taus = {"p5": float(np.quantile(cos, 0.05)), "p10": float(np.quantile(cos, 0.10))}
+    # 本次运行数据上的分位数只作记录；R3 一律用冻结的 TAU。
+    taus = {"frozen": TAU, "run_p5": float(np.quantile(cos, 0.05)), "run_p10": float(np.quantile(cos, 0.10))}
     refusal = {}
     for ctx in sorted({c for _, c in configs if _ == "D"}):
         gen = {r["qid"]: r["answer"]["refused"] for r in records if r["group"] == "D" and r["context"] == ctx}
-        strategies = {"R1": None, "R2": None, "R3@p5": taus["p5"], "R3@p10": taus["p10"]}
+        strategies = {"R1": None, "R2": None, "R3": TAU}
         for name, tau in strategies.items():
             strategy = name.split("@")[0]
             decide = lambda q: final_refused(strategy, retrieval[q]["intent"]["out_of_scope"],
@@ -290,7 +371,7 @@ def summarize(questions, retrieval, records, corpus, relgraph, intent_latency):
                 intent_only.append(intent_latency[qid])
                 # R3：门控要等意图结果（与检索并行）；门控拒答的题不生成。
                 ready = max(row["retrieval_seconds"], intent_seconds)
-                if pre_refuse("R3", row["intent"]["out_of_scope"], row["top1_cosine"], taus["p5"]):
+                if pre_refuse("R3", row["intent"]["out_of_scope"], row["top1_cosine"], TAU):
                     paths["R3"][0].append(ready)
                     paths["R3"][1].append(ready)
                 else:

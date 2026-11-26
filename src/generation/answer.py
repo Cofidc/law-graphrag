@@ -23,7 +23,8 @@ INTENT_NAMES = {"consequence": "法律后果", "condition": "条件或合法性"
                 "calculation": "计算", "definition": "概念定义"}
 
 
-def render_prompt(question, intents, evidence_ids, corpus, relation_lines=None, allowed_retry=None, invalid=None):
+def render_prompt(question, intents, evidence_ids, corpus, relation_lines=None, allowed_retry=None, invalid=None,
+                  numbered=True):
     ordered = [intent for intent in INTENT_ORDER if intent in set(intents or ())]
     structure = "；".join(STRUCTURE[i] for i in ordered) if ordered else "先给结论，再分点说明理由"
     intent_line = f"问题类型：{'、'.join(INTENT_NAMES[i] for i in ordered)}\n" if ordered else ""
@@ -33,10 +34,15 @@ def render_prompt(question, intents, evidence_ids, corpus, relation_lines=None, 
     retry = ""
     if allowed_retry is not None:
         wrong = f"（上一次写了：{'、'.join(invalid)}）" if invalid else ""
-        retry = (f"\n注意：上一次回答引用了证据以外的法条或条号{wrong}。本次只能引用以下编号："
-                 + "、".join(f"[{i}]" for i in allowed_retry) + "，编号逐字复制，不得出现其他条号。\n")
+        if numbered:
+            retry = (f"\n注意：上一次回答引用了证据以外的法条或条号{wrong}。本次只能使用 [1]～[{len(evidence_ids)}]"
+                     "，不得出现其他序号或条号。\n")
+        else:
+            retry = (f"\n注意：上一次回答引用了证据以外的法条或条号{wrong}。本次只能引用以下编号："
+                     + "、".join(f"[{i}]" for i in allowed_retry) + "，编号逐字复制，不得出现其他条号。\n")
     return ANSWER.substitute(structure=structure, intent_line=intent_line, question=question,
-                             evidence=corpus.evidence_block(evidence_ids), relations=relations, retry=retry)
+                             evidence=corpus.evidence_block(evidence_ids, numbered), max=len(evidence_ids),
+                             relations=relations, retry=retry)
 
 
 def is_refusal(text):
@@ -48,20 +54,20 @@ def refusal_text(evidence_ids, corpus, reason="这个问题", top=3):
     return f"{REFUSAL_PREFIX}{reason}。以下是检索到的最相关条文，仅供参考，不作结论：{refs}。"
 
 
-def run_checked(timeline, allowed, corpus):
+def run_checked(timeline, allowed, corpus, numbering=None):
     """逐句核对一次生成。返回已推送的句子、首句时间、结束时间、是否通过、失败句。"""
     buffer, pushed, first_time = SentenceBuffer(), [], None
     end_time = 0.0
     for chunk, t in timeline:
         end_time = t
         for sentence in buffer.feed(chunk):
-            check = check_sentence(sentence, allowed, corpus)
+            check = check_sentence(sentence, allowed, corpus, numbering)
             if not check.ok:
                 return {"ok": False, "pushed": pushed, "first": first_time, "end": t, "failed": check}
             pushed.append(sentence)
             first_time = t if first_time is None else first_time
     for sentence in buffer.flush():
-        check = check_sentence(sentence, allowed, corpus)
+        check = check_sentence(sentence, allowed, corpus, numbering)
         if not check.ok:
             return {"ok": False, "pushed": pushed, "first": first_time, "end": end_time, "failed": check}
         pushed.append(sentence)
@@ -69,13 +75,18 @@ def run_checked(timeline, allowed, corpus):
     return {"ok": True, "pushed": pushed, "first": first_time, "end": end_time, "failed": None}
 
 
-def generate_answer(question, intents, evidence_ids, corpus, client, *, relation_lines=None, stage="answer"):
-    """完整流程：生成 → 核对 → 必要时重生成一次 → 仍失败则输出依据不足说明。时间均相对生成开始。"""
+def generate_answer(question, intents, evidence_ids, corpus, client, *, relation_lines=None, stage="answer",
+                    numbered=True):
+    """完整流程：生成 → 核对 → 必要时重生成一次 → 仍失败则输出依据不足说明。时间均相对生成开始。
+
+    numbered=True（设计 v0.2）：证据按 [1]～[n] 编号，[n] 映射回第 n 条证据的 id 后核对；引用统计也用映射后的 id。
+    """
     allowed = set(evidence_ids)
-    prompt = render_prompt(question, intents, evidence_ids, corpus, relation_lines)
+    numbering = list(evidence_ids) if numbered else None
+    prompt = render_prompt(question, intents, evidence_ids, corpus, relation_lines, numbered=numbered)
     first = client.generate(stage, [{"role": "user", "content": prompt}])
-    check1 = run_checked(first["chunks"], allowed, corpus)
-    record = {"raw_text": first["text"], "raw_citations": cited_ids(first["text"], corpus),
+    check1 = run_checked(first["chunks"], allowed, corpus, numbering)
+    record = {"raw_text": first["text"], "raw_citations": cited_ids(first["text"], corpus, numbering),
               "regenerated": False, "failed": False, "events": []}
     offset = 0.0
     if check1["ok"]:
@@ -88,9 +99,9 @@ def generate_answer(question, intents, evidence_ids, corpus, client, *, relation
         offset = check1["end"]
         prompt2 = render_prompt(question, intents, evidence_ids, corpus, relation_lines,
                                 allowed_retry=list(evidence_ids),
-                                invalid=[c.raw for c in check1["failed"].invalid])
+                                invalid=[c.raw for c in check1["failed"].invalid], numbered=numbered)
         second = client.generate(stage + "_retry", [{"role": "user", "content": prompt2}])
-        check2 = run_checked(second["chunks"], allowed, corpus)
+        check2 = run_checked(second["chunks"], allowed, corpus, numbering)
         record["retry_text"] = second["text"]
         first_time = check1["first"]
         if check2["ok"]:
@@ -104,7 +115,7 @@ def generate_answer(question, intents, evidence_ids, corpus, client, *, relation
             final_text = refusal_text(evidence_ids, corpus, "这个问题（生成的回答未通过引用核对）")
             end = offset + check2["end"]
             first_time = end if first_time is None else first_time
-    record.update({"final_text": final_text, "final_citations": cited_ids(final_text, corpus),
+    record.update({"final_text": final_text, "final_citations": cited_ids(final_text, corpus, numbering),
                    "refused": is_refusal(final_text), "first_sentence_seconds": first_time,
                    "generation_seconds": end})
     return record

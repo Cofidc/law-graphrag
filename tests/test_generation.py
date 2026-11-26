@@ -116,10 +116,11 @@ def test_checked_generation_passes_without_retry(data):
 def test_invalid_citation_triggers_one_retry_with_allowed_ids(data):
     corpus = Corpus(data)
     client = FakeClient("可以解除[ldhtf:39]。|还应按[ldhtf:47]计算。", "可以解除[ldhtf:39]。")
-    record = generate_answer("问题", [], ["ldhtf:39"], corpus, client)
+    record = generate_answer("问题", [], ["ldhtf:39"], corpus, client, numbered=False)
     assert record["regenerated"] and not record["failed"]
     assert record["first_failure"]["invalid"] == ["ldhtf:47"]
     assert "上一次写了：ldhtf:47" in client.prompts[1][1] and "本次只能引用以下编号：[ldhtf:39]" in client.prompts[1][1] and client.prompts[1][0] == "answer_retry"
+    assert "[ldhtf:39] 《劳动合同法》第39条" in client.prompts[0][1]
     assert record["final_text"] == "可以解除[ldhtf:39]。"
     assert record["raw_citations"] == ["ldhtf:39", "ldhtf:47"] and record["final_citations"] == ["ldhtf:39"]
     # 首句在第一次生成时已推送（0.5 秒）；总时间 = 第一次失败时刻 1.0 + 重生成 0.5
@@ -175,3 +176,48 @@ def test_parse_grade():
         {"covered": True, "evidence": "句"}]
     assert parse_grade({"points": [{"covered": "true"}]}, 1) is None
     assert parse_grade({"points": []}, 1) is None
+
+
+def test_short_numbers_map_to_evidence_ids(data):
+    from src.generation.citations import bracket_numbers
+    corpus = Corpus(data)
+    numbering = ["ldhtf:39", "ldf:25", "ldhtf:87", "jieshi1:32", "ldf:99"]
+    found = extract_citations("可以解除[1]，赔偿见[3][2]、【2,4】和[2-3]；越界[11]；旧写法[ldhtf:47]。", corpus, numbering)
+    assert [(c.raw, c.article_id, c.form) for c in found] == [
+        ("[1]", "ldhtf:39", "number"), ("[3]", "ldhtf:87", "number"), ("[2]", "ldf:25", "number"),
+        ("[2]", "ldf:25", "number"), ("[4]", "jieshi1:32", "number"), ("[2]", "ldf:25", "number"),
+        ("[3]", "ldhtf:87", "number"), ("[11]", None, "number"), ("ldhtf:47", "ldhtf:47", "bracket")]
+    assert bracket_numbers("2～4") == [2, 3, 4] and bracket_numbers("5、1") == [5, 1]
+    # 不是纯序号的方括号不算引用；未给 numbering 时 [n] 也不算
+    assert extract_citations("见[注1]和[第2页]。", corpus, numbering) == []
+    assert extract_citations("见[1]。", corpus) == []
+
+
+def test_short_number_check_rules_and_mixed_forms(data):
+    corpus = Corpus(data)
+    numbering = ["ldhtf:39", "ldf:25", "ldf:99"]
+    allowed = set(numbering)
+    assert check_sentence("可以解除[1][2]。", allowed, corpus, numbering).ok
+    assert not check_sentence("越界序号[4]。", allowed, corpus, numbering).ok
+    assert not check_sentence("序号 0 也越界[0]。", allowed, corpus, numbering).ok
+    assert not check_sentence("整条失效的证据[3]。", allowed, corpus, numbering).ok
+    # 混合写法：[n] 与“《简称》第X条”同时出现，两者都要核对
+    assert check_sentence("依据《劳动法》第二十五条[2]。", allowed, corpus, numbering).ok
+    assert not check_sentence("依据《劳动合同法》第八十七条[1]。", allowed, corpus, numbering).ok
+    assert cited_ids("甲[1]。乙《劳动法》第二十五条[2]。丙[9]。", corpus, numbering) == ["ldhtf:39", "ldf:25", "?[9]"]
+
+
+def test_short_number_generation_retry_and_numbered_context(data):
+    corpus = Corpus(data)
+    graph = RelationGraph(corpus)
+    evidence = ["ldhtf:39", "ldf:25", "ldhtf:87"]
+    lines = graph.summary_lines(evidence, numbered=True)
+    assert lines[0] == "[1]《劳动合同法》第39条 ——（新法取代）→ [2]《劳动法》第25条"
+    client = FakeClient("可以解除[1]。|赔偿见[5]。", "可以解除[1]，赔偿见[3]。")
+    record = generate_answer("问题", ["consequence"], evidence, corpus, client, relation_lines=lines)
+    first_prompt, retry_prompt = client.prompts[0][1], client.prompts[1][1]
+    assert "[1] 《劳动合同法》第39条" in first_prompt and "[1]～[3]" in first_prompt
+    assert "ldhtf:39" not in first_prompt
+    assert "上一次写了：[5]" in retry_prompt and "本次只能使用 [1]～[3]" in retry_prompt
+    assert record["regenerated"] and not record["failed"]
+    assert record["raw_citations"] == ["ldhtf:39", "?[5]"] and record["final_citations"] == ["ldhtf:39", "ldhtf:87"]
