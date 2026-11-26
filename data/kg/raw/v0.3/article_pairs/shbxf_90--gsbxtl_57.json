@@ -1,0 +1,52 @@
+{
+  "model": "deepseek-flash",
+  "called_at": "2026-11-26T06:37:08+00:00",
+  "prompt_hash": "308ab890f40186dceb8736b4a373c986bc21132ec743f8b970d179eb16dd6187",
+  "request": {
+    "model": "deepseek-flash",
+    "temperature": 0,
+    "thinking": {
+      "type": "disabled"
+    },
+    "response_format": {
+      "type": "json_object"
+    },
+    "max_tokens": 1024,
+    "messages": [
+      {
+        "role": "user",
+        "content": "你是劳动法律知识图谱的标注员。只依据所给两条有效原文、法规和日期，从下列三种关系中选一种，无法确立时选 NONE。禁止仅凭主题相似、常识推断、平行重复或引文猜测连边。\n- SUPERSEDES：新法或特别法对同一事项与旧法规定不一致，未明文废止，但在一定范围内替代旧法。方向是优先适用条文→实际被替代条文。scope 必须写具体被替代范围，保留旧条在范围外的适用可能。只有时间更新、一般性差异或规定互补不组成替代。《劳动争议调解仲裁法》第27条的一年仲裁时效替代《劳动法》第82条六十日是例子。\n- ELABORATES：只有不同法规可用。无显式引用且不冲突，一条增添程序、要件、标准等具体内容以细化或执行另一条；方向为细化条文→基础条文。不要求特定法规层级。相似主题、完全平行的表达、或明示引用另一条不构成。引用法规名称而未明确指向该条时，仍可判断相应实体细化。\n- SANCTIONS：一条明确规定违反另一条行为规范（义务、禁止或法定限度）的法律责任、罚则或赔偿；两条可以属同一法规。方向是罚则→行为规范。违法解除赔偿规则可指向具体的试用期解除限制和解除的法定条件；违法约定试用期的后果可指向试用期上限。不要把后果计算公式、事实认定或一般待遇当作行为规范。\n\n【A】《社会保险法》第九十条；法规 中华人民共和国社会保险法；语料版本施行日期 2018-12-29；章节 第十一章 法律责任\n【第1款】\n社会保险费征收机构擅自更改社会保险费缴费基数、费率，导致少收或者多收社会保险费的，由有关行政部门责令其追缴应当缴纳的社会保险费或者退还不应当缴纳的社会保险费；对直接负责的主管人员和其他直接责任人员依法给予处分。\n\n【B】《工伤保险条例》第五十七条；法规 工伤保险条例；语料版本施行日期 2011-01-01；章节 第七章 法律责任\n【第1款】\n社会保险行政部门工作人员有下列情形之一的，依法给予处分；情节严重，构成犯罪的，依法追究刑事责任：\n(一)无正当理由不受理工伤认定申请，或者弄虚作假将不符合工伤条件的人员认定为工伤职工的；\n(二)未妥善保管申请工伤认定的证据材料，致使有关证据灭失的；\n(三)收受当事人财物的。\n\n日期是语料版本的施行日期，不是每款首次生效日期。reason 解释具体连接机制，confidence 为 0 到 1 的数字。不需要款号、项号或逐字证据。scope 仅 SUPERSEDES 要填，其他填空字符串。NONE 的 direction 约定填 A->B。\n只输出 JSON：{\"relation\":\"SUPERSEDES|ELABORATES|SANCTIONS|NONE\",\"direction\":\"A->B|B->A\",\"scope\":\"\",\"reason\":\"...\",\"confidence\":0.0}\n"
+      }
+    ]
+  },
+  "response": {
+    "id": "b8e00741-cc43-40fe-8cd5-c22538f632d1",
+    "object": "chat.completion",
+    "created": 1795675026,
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"relation\":\"NONE\",\"direction\":\"A->B\",\"scope\":\"\",\"reason\":\"A规定社会保险费征收机构擅自更改缴费基数、费率的追缴/退还及处分责任；B规定社会保险行政部门工作人员在工伤认定中的违法情形及处分/刑事责任。两者主体、行为领域和规范内容均不同，不存在替代、细化或罚则指向行为规范的关系。\",\"confidence\":0.95}"
+        },
+        "logprobs": null,
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 669,
+      "completion_tokens": 84,
+      "total_tokens": 753,
+      "prompt_tokens_details": {
+        "cached_tokens": 256
+      },
+      "prompt_cache_hit_tokens": 256,
+      "prompt_cache_miss_tokens": 413
+    },
+    "system_fingerprint": "bc19ba97cbe016479903222bb1578db6"
+  },
+  "attempts": 1,
+  "request_errors": []
+}

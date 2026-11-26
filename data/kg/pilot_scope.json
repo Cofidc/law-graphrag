@@ -1,0 +1,389 @@
+{
+  "original_pilot_ids": [
+    "gsbxtl:4",
+    "gsbxtl:15",
+    "gsbxtl:29",
+    "gsbxtl:32",
+    "gsbxtl:36",
+    "jieshi1:7",
+    "jieshi1:9",
+    "jieshi1:35",
+    "jieshi1:44",
+    "jieshi1:48",
+    "jieshi2:1",
+    "jieshi2:2",
+    "jieshi2:3",
+    "jieshi2:14",
+    "jieshi2:19",
+    "ldf:12",
+    "ldf:28",
+    "ldf:30",
+    "ldf:65",
+    "ldf:78",
+    "ldhtf:4",
+    "ldhtf:26",
+    "ldhtf:72",
+    "ldhtf:84",
+    "ldhtf:92",
+    "ldhtf_ssl:15",
+    "ldhtf_ssl:27",
+    "ldhtf_ssl:29",
+    "ldhtf_ssl:35",
+    "ldhtf_ssl:38",
+    "ldzytjzcf:1",
+    "ldzytjzcf:11",
+    "ldzytjzcf:18",
+    "ldzytjzcf:49",
+    "ldzytjzcf:52",
+    "shbxf:20",
+    "shbxf:36",
+    "shbxf:44",
+    "shbxf:55",
+    "shbxf:90"
+  ],
+  "test_gold_articles": {
+    "gsbxtl:14": [
+      "C14"
+    ],
+    "gsbxtl:16": [
+      "C14"
+    ],
+    "gsbxtl:17": [
+      "C14"
+    ],
+    "gsbxtl:33": [
+      "C15"
+    ],
+    "gsbxtl:37": [
+      "C15"
+    ],
+    "gsbxtl:62": [
+      "C16"
+    ],
+    "jieshi1:13": [
+      "C12"
+    ],
+    "jieshi1:15": [
+      "C13"
+    ],
+    "jieshi1:21": [
+      "C20"
+    ],
+    "jieshi1:42": [
+      "C11"
+    ],
+    "jieshi1:46": [
+      "C08"
+    ],
+    "jieshi2:10": [
+      "C04"
+    ],
+    "jieshi2:17": [
+      "C05"
+    ],
+    "jieshi2:19": [
+      "C17"
+    ],
+    "jieshi2:20": [
+      "C19"
+    ],
+    "jieshi2:8": [
+      "C03"
+    ],
+    "jieshi2:9": [
+      "C07"
+    ],
+    "ldf:41": [
+      "C11"
+    ],
+    "ldf:44": [
+      "C11"
+    ],
+    "ldf:50": [
+      "C13"
+    ],
+    "ldhtf:14": [
+      "C04",
+      "C07"
+    ],
+    "ldhtf:19": [
+      "C02"
+    ],
+    "ldhtf:20": [
+      "C02"
+    ],
+    "ldhtf:21": [
+      "C01"
+    ],
+    "ldhtf:30": [
+      "C12"
+    ],
+    "ldhtf:38": [
+      "C17"
+    ],
+    "ldhtf:39": [
+      "C01"
+    ],
+    "ldhtf:40": [
+      "C09"
+    ],
+    "ldhtf:42": [
+      "C03",
+      "C05"
+    ],
+    "ldhtf:45": [
+      "C03"
+    ],
+    "ldhtf:46": [
+      "C09",
+      "C17"
+    ],
+    "ldhtf:47": [
+      "C01",
+      "C06",
+      "C08"
+    ],
+    "ldhtf:50": [
+      "C18"
+    ],
+    "ldhtf:63": [
+      "C10"
+    ],
+    "ldhtf:65": [
+      "C09"
+    ],
+    "ldhtf:66": [
+      "C10"
+    ],
+    "ldhtf:82": [
+      "C07"
+    ],
+    "ldhtf:83": [
+      "C02"
+    ],
+    "ldhtf:85": [
+      "C13"
+    ],
+    "ldhtf:87": [
+      "C01",
+      "C06"
+    ],
+    "ldhtf:92": [
+      "C10"
+    ],
+    "ldhtf_ssl:10": [
+      "C08"
+    ],
+    "ldhtf_ssl:11": [
+      "C04"
+    ],
+    "ldhtf_ssl:15": [
+      "C02"
+    ],
+    "ldhtf_ssl:25": [
+      "C06"
+    ],
+    "ldhtf_ssl:27": [
+      "C06"
+    ],
+    "ldhtf_ssl:31": [
+      "C09"
+    ],
+    "ldhtf_ssl:35": [
+      "C10"
+    ],
+    "ldhtf_ssl:7": [
+      "C07"
+    ],
+    "ldzytjzcf:16": [
+      "C12"
+    ],
+    "ldzytjzcf:27": [
+      "C19"
+    ],
+    "ldzytjzcf:47": [
+      "C20"
+    ],
+    "ldzytjzcf:48": [
+      "C20"
+    ],
+    "ldzytjzcf:49": [
+      "C20"
+    ],
+    "shbxf:38": [
+      "C15"
+    ],
+    "shbxf:39": [
+      "C15"
+    ],
+    "shbxf:41": [
+      "C16"
+    ],
+    "shbxf:45": [
+      "C18"
+    ],
+    "shbxf:46": [
+      "C18"
+    ],
+    "shbxf:50": [
+      "C18"
+    ],
+    "shbxf:63": [
+      "C16"
+    ]
+  },
+  "test_only_ids": [
+    "ldhtf:14",
+    "ldhtf:19",
+    "ldhtf:20",
+    "ldhtf:21",
+    "ldhtf:30",
+    "ldhtf:38",
+    "ldhtf:39",
+    "ldhtf:40",
+    "ldhtf:42",
+    "ldhtf:45",
+    "ldhtf:46",
+    "ldhtf:47",
+    "ldhtf:50",
+    "ldhtf:63",
+    "ldhtf:65",
+    "ldhtf:66",
+    "ldhtf:82",
+    "ldhtf:83",
+    "ldhtf:85",
+    "ldhtf:87",
+    "ldf:41",
+    "ldf:44",
+    "ldf:50",
+    "ldhtf_ssl:7",
+    "ldhtf_ssl:10",
+    "ldhtf_ssl:11",
+    "ldhtf_ssl:25",
+    "ldhtf_ssl:31",
+    "ldzytjzcf:16",
+    "ldzytjzcf:27",
+    "ldzytjzcf:47",
+    "ldzytjzcf:48",
+    "jieshi1:13",
+    "jieshi1:15",
+    "jieshi1:21",
+    "jieshi1:42",
+    "jieshi1:46",
+    "jieshi2:8",
+    "jieshi2:9",
+    "jieshi2:10",
+    "jieshi2:17",
+    "jieshi2:20",
+    "shbxf:38",
+    "shbxf:39",
+    "shbxf:41",
+    "shbxf:45",
+    "shbxf:46",
+    "shbxf:50",
+    "shbxf:63",
+    "gsbxtl:14",
+    "gsbxtl:16",
+    "gsbxtl:17",
+    "gsbxtl:33",
+    "gsbxtl:37",
+    "gsbxtl:62"
+  ],
+  "selected_ids": [
+    "ldhtf:4",
+    "ldhtf:14",
+    "ldhtf:19",
+    "ldhtf:20",
+    "ldhtf:21",
+    "ldhtf:26",
+    "ldhtf:30",
+    "ldhtf:38",
+    "ldhtf:39",
+    "ldhtf:40",
+    "ldhtf:42",
+    "ldhtf:45",
+    "ldhtf:46",
+    "ldhtf:47",
+    "ldhtf:50",
+    "ldhtf:63",
+    "ldhtf:65",
+    "ldhtf:66",
+    "ldhtf:72",
+    "ldhtf:82",
+    "ldhtf:83",
+    "ldhtf:84",
+    "ldhtf:85",
+    "ldhtf:87",
+    "ldhtf:92",
+    "ldf:12",
+    "ldf:28",
+    "ldf:30",
+    "ldf:41",
+    "ldf:44",
+    "ldf:50",
+    "ldf:65",
+    "ldf:78",
+    "ldhtf_ssl:7",
+    "ldhtf_ssl:10",
+    "ldhtf_ssl:11",
+    "ldhtf_ssl:15",
+    "ldhtf_ssl:25",
+    "ldhtf_ssl:27",
+    "ldhtf_ssl:29",
+    "ldhtf_ssl:31",
+    "ldhtf_ssl:35",
+    "ldhtf_ssl:38",
+    "ldzytjzcf:1",
+    "ldzytjzcf:11",
+    "ldzytjzcf:16",
+    "ldzytjzcf:18",
+    "ldzytjzcf:27",
+    "ldzytjzcf:47",
+    "ldzytjzcf:48",
+    "ldzytjzcf:49",
+    "ldzytjzcf:52",
+    "jieshi1:7",
+    "jieshi1:9",
+    "jieshi1:13",
+    "jieshi1:15",
+    "jieshi1:21",
+    "jieshi1:35",
+    "jieshi1:42",
+    "jieshi1:44",
+    "jieshi1:46",
+    "jieshi1:48",
+    "jieshi2:1",
+    "jieshi2:2",
+    "jieshi2:3",
+    "jieshi2:8",
+    "jieshi2:9",
+    "jieshi2:10",
+    "jieshi2:14",
+    "jieshi2:17",
+    "jieshi2:19",
+    "jieshi2:20",
+    "shbxf:20",
+    "shbxf:36",
+    "shbxf:38",
+    "shbxf:39",
+    "shbxf:41",
+    "shbxf:44",
+    "shbxf:45",
+    "shbxf:46",
+    "shbxf:50",
+    "shbxf:55",
+    "shbxf:63",
+    "shbxf:90",
+    "gsbxtl:4",
+    "gsbxtl:14",
+    "gsbxtl:15",
+    "gsbxtl:16",
+    "gsbxtl:17",
+    "gsbxtl:29",
+    "gsbxtl:32",
+    "gsbxtl:33",
+    "gsbxtl:36",
+    "gsbxtl:37",
+    "gsbxtl:62"
+  ]
+}

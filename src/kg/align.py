@@ -1,38 +1,37 @@
 import hashlib
+import json
+import re
 from collections import defaultdict
 from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
 
 import numpy as np
 
 from src.kg.api import prompt
 
 THRESHOLD = 0.85
-# The schema's manual seeds apply to Concept; model-confirmed aliases are typed in the cache.
-SEEDS = {
-    "经济补偿": ["补偿金", "N", "离职补偿", "遣散费"],
-    "赔偿金": ["2N", "违法解除赔偿金", "违法辞退赔偿"],
-    "解除劳动合同": ["辞退", "开除", "辞职", "炒鱿鱼", "被裁"],
-    "无固定期限劳动合同": ["长期合同", "无固定期限合同"],
-    "二倍工资": ["双倍工资", "双倍工资差额"],
-    "试用期": ["实习期", "考察期"],
-    "加班费": ["加班工资", "延长工作时间工资报酬"],
-    "工伤保险待遇": ["工伤赔偿", "工伤待遇"],
-    "停工留薪期": ["工伤休养期", "养伤期间"],
-    "劳务派遣": ["派遣", "外包派遣", "人力公司派遣"],
-    "仲裁时效": ["仲裁期限", "申请仲裁的期限"],
-    "医疗期": ["病假期"],
-    "社会保险费": ["社保", "五险"],
-    "失业保险金": ["失业金"],
-    "劳动报酬": ["工资", "薪水"],
-}
+SEED_TABLES = json.loads(Path(__file__).with_name("synonym_seeds.json").read_text(encoding="utf-8"))
+SEEDS = SEED_TABLES["strict"]
+QUERY_ALIASES = SEED_TABLES["query"]
+SEED_NAMES = {alias: name for name, aliases in SEEDS.items() for alias in aliases}
+TEMPLATE_WORDS = re.compile(r"用人单位|劳动者|用工单位|劳务派遣单位|职工|人民法院|应当|可以|依法")
 
 
-def normalize_seeds(terms):
-    seed_names = {alias: name for name, aliases in SEEDS.items() for alias in aliases}
+def strict_name(label, name, original_text=None):
+    if label == "Concept" and (original_text is None or name in original_text):
+        return SEED_NAMES.get(name, name)
+    return name
+
+
+def comparison_name(name):
+    return TEMPLATE_WORDS.sub("", name).strip() or name
+
+
+def normalize_seeds(terms, original_text=None):
     normalized, merges = [], {}
     for term in terms:
         name = term["name"]
-        canonical = seed_names.get(name, name) if term["label"] == "Concept" else name
+        canonical = strict_name(term["label"], name, original_text)
         if canonical != name:
             merges[name] = {"label": "Concept", "from": name, "to": canonical, "method": "seed"}
         normalized.append({**term, "name": canonical})
@@ -48,14 +47,14 @@ def similar_pairs(terms, encoder):
         names = sorted(unique)
         if len(names) < 2:
             continue
-        vectors = encoder.encode(names)
+        vectors = encoder.encode([comparison_name(name) for name in names])
         scores = vectors @ vectors.T
         for left, right in zip(*np.where(np.triu(scores >= THRESHOLD, k=1))):
             yield label, names[left], names[right], float(scores[left, right])
 
 
-def align_terms(terms, encoder, api):
-    terms, merges = normalize_seeds(terms)
+def align_terms(terms, encoder, api, original_text=None):
+    terms, merges = normalize_seeds(terms, original_text)
     pairs = sorted(similar_pairs(terms, encoder), key=lambda row: (-row[3], *row[:3]))
 
     def judge(pair):
@@ -98,10 +97,12 @@ def align_terms(terms, encoder, api):
         if name != canonical:
             merges.append({"label": label, "from": name, "to": canonical, "method": "bge-m3+DeepSeek"})
             # Keep the flat exchange format. Typed merges are replayed from raw decisions.
-            synonyms[canonical] = sorted(set(synonyms.get(canonical, [])) | {name} | set(SEEDS.get(name, [])))
+            if original_text is None or name in original_text:
+                synonyms[canonical] = sorted(set(synonyms.get(canonical, [])) | {name})
     aligned = [{
         **term, "name": canonical_name(term["label"], term["name"]),
-        "aliases": sorted(set(term["aliases"]) | ({term["name"]} if (term["label"], term["name"]) in groups else set())),
+        "aliases": sorted(set(term["aliases"]) | ({term["name"]} if (term["label"], term["name"]) in groups
+                      and (original_text is None or term["name"] in original_text) else set())),
     } for term in terms]
     return aligned, synonyms, merges, decisions, calls
 

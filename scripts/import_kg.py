@@ -18,6 +18,8 @@ RELATION_ENDPOINTS = {
     "GOVERNS": ("Article", "Procedure"),
     "REPEALS": ("Article", "Article"),
     "ELABORATES": ("Article", "Article"),
+    "SUPERSEDES": ("Article", "Article"),
+    "SANCTIONS": ("Article", "Article"),
     "NEXT_STEP": ("Procedure", "Procedure"),
 }
 NEW_LABELS = NODE_LABELS[2:]
@@ -34,11 +36,30 @@ def grouped_rows(rows, field, allowed):
     return groups
 
 
-def import_kg(driver, nodes, edges):
+def import_kg(driver, nodes, edges, previous_nodes=(), previous_edges=()):
     node_groups = grouped_rows(nodes, "label", NEW_LABELS)
     edge_groups = grouped_rows(edges, "type", RELATION_ENDPOINTS)
+    retired_node_ids = {row["id"] for row in previous_nodes if row["label"] in NEW_LABELS} - {
+        row["id"] for row in nodes
+    }
+    retired_edge_ids = {row["id"] for row in previous_edges if row["type"] in RELATION_ENDPOINTS} - {
+        row["id"] for row in edges
+    }
 
     def write(tx):
+        if retired_edge_ids:
+            tx.run("""
+                MATCH ()-[r]->()
+                WHERE type(r) IN $types AND r.id IN $ids
+                DELETE r
+                """, types=list(RELATION_ENDPOINTS), ids=sorted(retired_edge_ids)).consume()
+        if retired_node_ids:
+            tx.run("""
+                MATCH (n)
+                WHERE any(label IN labels(n) WHERE label IN $labels)
+                  AND n.id IN $ids AND NOT EXISTS { MATCH (n)--() }
+                DELETE n
+                """, labels=list(NEW_LABELS), ids=sorted(retired_node_ids)).consume()
         for label, group in node_groups.items():
             rows = [{k: v for k, v in row.items() if k != "label"} for row in group]
             tx.run(f"""
@@ -79,14 +100,19 @@ def import_kg(driver, nodes, edges):
 
 
 def main():
-    argparse.ArgumentParser(description="将新增知识图谱节点和关系导入 Neo4j").parse_args()
+    parser = argparse.ArgumentParser(description="将新增知识图谱节点和关系导入 Neo4j")
+    parser.add_argument("--previous", type=Path, help="提供上一版的节点和边快照，移除仅在该快照中存在的图谱记录")
+    args = parser.parse_args()
     kg_dir = DATA / "kg"
     log = json.loads((kg_dir / "build_log.json").read_text(encoding="utf-8"))
     if log["status"] != "complete":
         raise SystemExit("图谱构建未完成，请查看 build_log.json。")
     with connect_graph() as driver:
         driver.verify_connectivity()
-        result = import_kg(driver, read_jsonl(kg_dir / "nodes.jsonl"), read_jsonl(kg_dir / "edges.jsonl"))
+        previous_nodes = read_jsonl(args.previous / "nodes.jsonl") if args.previous else []
+        previous_edges = read_jsonl(args.previous / "edges.jsonl") if args.previous else []
+        result = import_kg(driver, read_jsonl(kg_dir / "nodes.jsonl"), read_jsonl(kg_dir / "edges.jsonl"),
+                           previous_nodes, previous_edges)
     print(json.dumps(result, ensure_ascii=False))
 
 

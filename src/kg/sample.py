@@ -21,3 +21,22 @@ def select_pilot(articles):
         )
     ]
 
+
+def ordered_articles(articles, manifest):
+    slugs = {law["slug"]: position for position, law in enumerate(manifest)}
+    return sorted(articles, key=lambda row: (slugs[row["slug"]], row["article_no"]))
+
+
+def pilot_scope(articles, manifest, sample_ids, questions):
+    gold = defaultdict(list)
+    for question in questions:
+        for article in dict.fromkeys(question["gold_articles"]):
+            gold[article].append(question["qid"])
+    by_id = {row["id"]: row for row in articles if row["status"] != "repealed"}
+    selected = ordered_articles([by_id[key] for key in set(sample_ids) | gold.keys()], manifest)
+    return selected, {
+        "original_pilot_ids": sample_ids,
+        "test_gold_articles": dict(sorted(gold.items())),
+        "test_only_ids": [row["id"] for row in selected if row["id"] not in sample_ids],
+        "selected_ids": [row["id"] for row in selected],
+    }

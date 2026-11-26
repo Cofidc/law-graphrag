@@ -91,6 +91,13 @@ class CachedCalls:
             cached = json.loads(path.read_text(encoding="utf-8"))
             if cached.get("prompt_hash") == prompt_hash and cached.get("request") == request:
                 return self.parse(cached, hit=True, attempts=0, errors=[])
+            request_identity = hashlib.sha256(
+                json.dumps(request, ensure_ascii=False, sort_keys=True).encode("utf-8")
+            ).hexdigest()
+            path = path.with_name(f"{path.stem}--{request_identity}.json")
+            if path.exists():
+                cached = json.loads(path.read_text(encoding="utf-8"))
+                return self.parse(cached, hit=True, attempts=0, errors=[])
 
         errors = []
         for attempt in range(1, 4):

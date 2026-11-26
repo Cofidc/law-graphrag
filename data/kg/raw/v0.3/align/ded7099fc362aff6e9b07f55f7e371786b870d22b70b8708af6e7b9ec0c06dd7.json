@@ -1,0 +1,52 @@
+{
+  "model": "deepseek-flash",
+  "called_at": "2026-11-26T06:38:49+00:00",
+  "prompt_hash": "20d1c58843a5faa142b117e7e987f90e82874eee4edf5020e042e520ee98d5d4",
+  "request": {
+    "model": "deepseek-flash",
+    "temperature": 0,
+    "thinking": {
+      "type": "disabled"
+    },
+    "response_format": {
+      "type": "json_object"
+    },
+    "max_tokens": 1024,
+    "messages": [
+      {
+        "role": "user",
+        "content": "你是劳动法律知识图谱标注员。只有两个名称法律含义完全相同、可以在各自法条语境互换时，才判 yes。主体、承担方、适用范围、构成要件、后果或分档数字有差异，一律判 no。并列事项、上下位关系、部分重叠或不确定均判 no。\n反例：“用人单位作出辞退决定”≠“用人单位作出开除决定”；“职工因工作原因受到事故伤害”≠“职工发生工伤”。“经济补偿”≠“竞业限制经济补偿”。事故伤害也不能替代职业病等其他工伤情形。\n\n类型：Consequence\nA：工伤保险基金支付一次性医疗补助金\nB：工伤保险基金支付一次性工伤医疗补助金\n\n只输出 JSON，例如 {\"decision\":\"no\",\"reason\":\"两者适用人群不同\"}。\n"
+      }
+    ]
+  },
+  "response": {
+    "id": "6ee3cc0b-b5c5-41f3-9ca3-b5fccc2a9204",
+    "object": "chat.completion",
+    "created": 1795675127,
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"decision\":\"no\",\"reason\":\"名称不完全相同，A缺少“工伤”限定，可能指其他情形的医疗补助金，法律含义与适用范围不能确定完全一致，不能互换。\"}"
+        },
+        "logprobs": null,
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 187,
+      "completion_tokens": 40,
+      "total_tokens": 227,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 187
+    },
+    "system_fingerprint": "bc19ba97cbe016479903222bb1578db6"
+  },
+  "attempts": 1,
+  "request_errors": []
+}

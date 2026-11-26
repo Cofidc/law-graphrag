@@ -4,16 +4,16 @@
 $text
 
 【要抽取的内容】
-1. concepts：这条法条主要调整的法律概念（最多 3 个），role 为 define（明确给出定义）或 main（主要规定）。
-2. situations：法条规定的适用情形（最多 6 个），写成“主体＋行为/状态”，actor 为用人单位、劳动者或其他。职工归入劳动者，机构归入其他。
-3. consequences：法条规定的法律后果（最多 4 个），写成“承担方＋动作＋对象”，bearer 为用人单位、劳动者、工伤保险基金或其他，polarity 为 positive（应当/可以）或 negative（不得/不予支持/不认定）。
-4. procedures：这条直接规定的程序环节，name 只能从以下清单选：$procedures
+1. concepts：主要调整的具体法律制度或概念，最多 3 个。定义用 role=define，其余用 role=main。
+2. situations：适用情形，最多 $max_situations 个。名称“主体＋行为/状态”，给出 actors 数组。
+3. consequences：法律后果，最多 $max_consequences 个。名称“承担方＋动作＋对象”，一律肯定式，给出 bearers 数组。原文否定或禁止这个后果时 polarity=negative，例如“不得认定为工伤”写“认定为工伤”；罚款、吊销许可证、认定无效本身由本条规定发生，polarity=positive。
+4. procedures：直接规定的程序环节，name 只能用清单里的主名（冒号后为别名）：$procedures
 
-【命名要求】
-概念使用规范名词短语，2～10 字；情形和后果不超过 20 字。简体、全角标点，不带“的”“等”结尾。不要单独抽取通用主体、泛化概念（用人单位、劳动者、职工、劳动合同、劳动关系、权利、义务）、数字、期限、比例。不得凭常识补写触发条件或后果。
-按类型优先复用已有规范名，只有语义相同才复用：$existing_names
+【命名要求】Concept 为 2～12 字具体名词短语，Situation 不超过 24 字，Consequence 不超过 20 字。简体、全角标点，不带“的”“等”结尾。后果须写出具体内容，例如“人民法院支持劳动者请求经济补偿”；禁止“依法处理”“人民法院依法予以支持”“承担法律责任”等空泛动作。机构和程序的主名及程序别名不建 Concept。去掉金额、倍率、比例和程序期限；保留构成要件或分档（满一年、连续订立二次、七级至十级伤残），以及“二倍工资”等制度名中的数字。同时涉及解除与终止统一写“解除或终止”；离职证明、解除场景统一写“劳动合同”，“确认劳动关系”“事实劳动关系”除外。
+actors 和 bearers 数组可多选（连带责任写两个）；取值限：$parties。职工归入劳动者，抽取对象缺少适当类别时用其他。
+【可复用的已有规范名】只在法律含义完全相同时复用本类型名称：$existing_names
+不要把这些泛化词作为概念：$banned_concepts。
 
-编号行是定位信息，不属于原文。跳过失效款。每个条目给出 name、paragraph（原款号，从 1 开始）、item（原项号，没有则 null）、evidence（逐字摘录，须位于该款，指定项时须位于该项）和 aliases（常见别名，最多 3 个，没有就填 []）。不得修饰或改写 evidence，保持原标点。纯适用范围或施行规定可以不抽，按重要性排序。
+每个条目给出 paragraph（整数，原款号，从 1 开始）、item（整数，原项号，没有填 null）、evidence（该款或该项中的逐字片段）。别名 aliases 可省略；若提供，只写同义且在原文中真实出现的异写。编号行不属于原文，跳过失效条款。列举型条文按项抽情形和后果。纯适用范围或施行规定可以不抽。
 只输出 JSON，例如：
-{"concepts":[{"name":"经济补偿","role":"main","paragraph":1,"item":null,"evidence":"经济补偿","aliases":["离职补偿"]}],"situations":[],"consequences":[],"procedures":[]}
-
+{"concepts":[{"name":"经济补偿","role":"main","paragraph":1,"item":null,"evidence":"经济补偿"}],"situations":[],"consequences":[],"procedures":[]}

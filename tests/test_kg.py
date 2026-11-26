@@ -57,8 +57,8 @@ def test_evidence_must_match_valid_original_location(article, updates, reason):
 def test_limits_apply_to_each_bucket(article):
     concepts = [concept(name=f"概念{n}") for n in range(4)]
     base = {"paragraph": 2, "item": None, "aliases": [], "evidence": "经济补偿"}
-    situations = [{**base, "name": f"劳动者触发情形{n}", "actor": "劳动者"} for n in range(7)]
-    consequences = [{**base, "name": f"用人单位承担后果{n}", "bearer": "用人单位",
+    situations = [{**base, "name": f"劳动者触发情形{n}", "actors": ["劳动者"]} for n in range(7)]
+    consequences = [{**base, "name": f"用人单位承担后果{n}", "bearers": ["用人单位"],
                      "polarity": "positive"} for n in range(5)]
     terms, discarded = validate_extraction(article, extraction(
         concepts=concepts, situations=situations, consequences=consequences,
@@ -79,10 +79,10 @@ def test_fixed_procedure_list_is_enforced(article):
 
 
 def test_seed_aligns_concepts_without_merging_other_types():
-    names = [{"label": label, "name": "补偿金"} for label in ("Concept", "Consequence", "Situation")]
+    names = [{"label": label, "name": "二倍的工资"} for label in ("Concept", "Consequence", "Situation")]
     terms, merges = normalize_seeds(names)
-    assert [term["name"] for term in terms] == ["经济补偿", "补偿金", "补偿金"]
-    assert merges == [{"label": "Concept", "from": "补偿金", "to": "经济补偿", "method": "seed"}]
+    assert [term["name"] for term in terms] == ["二倍工资", "二倍的工资", "二倍的工资"]
+    assert merges == [{"label": "Concept", "from": "二倍的工资", "to": "二倍工资", "method": "seed"}]
 
 
 class SimilarEncoder:

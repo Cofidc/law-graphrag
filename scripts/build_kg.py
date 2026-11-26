@@ -10,18 +10,20 @@ if __package__ in (None, ""):
 
 from dotenv import load_dotenv
 
-from src.kg.align import THRESHOLD, align_terms
+from src.kg.align import QUERY_ALIASES, THRESHOLD, align_terms
 from src.kg.api import MODEL, CachedCalls, DeepSeek, RequestFailed, call_summary, now, write_json
-from src.kg.elaborates import MIN_CONFIDENCE, TOP_K, candidate_pairs, elaboration_edges, judge_pairs
-from src.kg.extraction import extract_articles
-from src.kg.output import EDGE_TYPES, NODE_LABELS, add_extracted, hub_candidates, identify_edges, write_jsonl, write_review
+from src.kg.article_pairs import CROSS_TOP_K, LIABILITY_TOP_K, MIN_CONFIDENCE, candidate_pairs, judge_pairs
+from src.kg.connectivity import check_questions
+from src.kg.extraction import ExistingNames, extract_articles, valid_text
+from src.kg.output import EDGE_TYPES, NODE_LABELS, add_extracted, degree_stats, identify_edges, write_jsonl, write_review
 from src.kg.rules import rule_graph
-from src.kg.sample import PILOT_SEED, select_pilot
-from src.retrieval.corpus import read_jsonl
-from src.retrieval.embeddings import BgeM3
+from src.kg.sample import PILOT_SEED, ordered_articles, pilot_scope, select_pilot
+from src.retrieval.corpus import index_text, read_jsonl
+from src.retrieval.embeddings import BgeM3, article_embeddings
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data"
+SCHEMA = "0.3"
 
 
 class LazyEncoder:
@@ -48,28 +50,34 @@ def model_registry(api, kg_dir):
     return registry, 1
 
 
-def build(data, selected, articles, references, api, encoder, pilot):
+def build(data, selected, articles, references, manifest, api, encoder, scope, questions):
     kg_dir = data / "kg"
+    pilot = scope is not None
     if pilot:
-        write_json(kg_dir / "pilot_ids.json", [article["id"] for article in selected])
+        write_json(kg_dir / "pilot_scope.json", scope)
     registry, discovery_requests = model_registry(api, kg_dir)
     articles_by_id = {article["id"]: article for article in articles}
     nodes, edges = rule_graph(articles_by_id)
+    documents = {article["id"]: text for article in articles if (text := index_text(article)) is not None}
+    vectors = dict(zip(documents, article_embeddings(encoder, documents, data / "cache")))
+    original_text = "\n\n".join(valid_text(article) for article in articles if article["id"] in vectors)
+    normalizations = []
 
     print(f"抽取 {len(selected)} 条法条…", flush=True)
-    terms, discarded, extract_calls = extract_articles(selected, api)
-    pairs = list(candidate_pairs(articles, selected, references, encoder, data / "cache"))
-    print(f"判定 {len(pairs)} 个 ELABORATES 候选对…", flush=True)
-    verdicts, elaborates_calls = judge_pairs(pairs, api)
-    edges.extend(elaboration_edges(verdicts))
+    names = ExistingNames(vectors, encoder, original_text)
+    terms, discarded, extract_calls = extract_articles(selected, api, names, normalizations)
+    pairs = candidate_pairs(articles, selected, references, vectors)
+    print(f"判定 {len(pairs)} 个法条候选对…", flush=True)
+    verdicts, pair_calls = judge_pairs(pairs, api, {law["slug"]: law for law in manifest})
+    edges.extend(row["edge"] for row in verdicts if row["edge"])
 
     print(f"对齐 {len(terms)} 条已通过校验的抽取项…", flush=True)
-    terms, synonyms, merges, alignment_decisions, align_calls = align_terms(terms, encoder, api)
-    nodes, conflicts = add_extracted(nodes, edges, terms, merges)
+    terms, synonyms, merges, alignment_decisions, align_calls = align_terms(terms, encoder, api, original_text)
+    nodes, conflicts = add_extracted(nodes, edges, terms)
     edges = identify_edges(edges)
     node_counts = Counter(node["label"] for node in nodes.values())
     edge_counts = Counter(edge["type"] for edge in edges)
-    calls = extract_calls + elaborates_calls + align_calls
+    calls = extract_calls + pair_calls + align_calls
     failures = [
         {"stage": stage, "key": key, "failure": row.get("failure"),
          "request_errors": row.get("errors") or row.get("generation_errors", [])}
@@ -82,10 +90,13 @@ def build(data, selected, articles, references, api, encoder, pilot):
     api_summary["model_discovery_requests"] = discovery_requests
     api_summary["by_stage"] = {
         stage: call_summary(row for kind, _, row in calls if kind == stage)
-        for stage in ("extract", "elaborates", "align")
+        for stage in ("extract", "article_pairs", "align")
     }
+    connectivity = check_questions(questions, references, edges)
+    degrees = degree_stats(nodes, edges)
+    normalized_counts = Counter(row["field"] for row in normalizations)
     log = {
-        "schema": "0.1", "mode": "pilot" if pilot else "full", "status": "incomplete" if incomplete else "complete",
+        "schema": SCHEMA, "mode": "pilot" if pilot else "full", "status": "incomplete" if incomplete else "complete",
         "built_at": now(), "model": api.model, "temperature": 0, "thinking": "disabled",
         "model_registry": registry, "pilot_seed": PILOT_SEED if pilot else None,
         "source_article_count": len(selected), "candidate_corpus_article_count": len(articles),
@@ -93,22 +104,28 @@ def build(data, selected, articles, references, api, encoder, pilot):
         "edges": {kind: edge_counts[kind] for kind in EDGE_TYPES},
         "discarded_counts": dict(Counter(row["reason"] for row in discarded)),
         "discarded": discarded,
+        "normalized_counts": {field: normalized_counts[field] for field in ("paragraph", "item")},
+        "normalizations": normalizations,
         "align": {"threshold": THRESHOLD, "merges": merges, "decisions": alignment_decisions,
                   "attribute_conflicts": conflicts},
-        "elaborates": {"top_k": TOP_K, "min_confidence": MIN_CONFIDENCE,
-                       "outcomes": dict(Counter(row["outcome"] for row in verdicts)), "decisions": verdicts},
+        "article_pairs": {"cross_top_k": CROSS_TOP_K, "liability_top_k": LIABILITY_TOP_K,
+                          "min_confidence": MIN_CONFIDENCE,
+                          "outcomes": dict(Counter(row["outcome"] for row in verdicts)), "decisions": verdicts},
         "api": api_summary, "api_failures_and_retries": failures,
-        "hub_candidates": hub_candidates(nodes, edges),
+        "degrees": degrees, "connectivity": connectivity,
     }
     write_json(kg_dir / "build_log.json", log)
     if pilot:
-        write_review(kg_dir / "pilot_review.md", selected, nodes, edges, verdicts, discarded, failures, articles_by_id)
+        write_review(kg_dir / "pilot_review.md", selected, nodes, edges, verdicts, discarded,
+                     normalizations, failures, scope, connectivity)
     if incomplete:
         raise RequestFailed("存在未完成的请求或判定，详情见 build_log.json。")
     write_json(kg_dir / "synonyms.json", synonyms)
+    write_json(kg_dir / "query_aliases.json", QUERY_ALIASES)
     write_jsonl(kg_dir / "nodes.jsonl", sorted(nodes.values(), key=lambda node: node["id"]))
     write_jsonl(kg_dir / "edges.jsonl", edges)
-    print(json.dumps({key: log[key] for key in ("nodes", "edges", "discarded_counts")}, ensure_ascii=False))
+    print(json.dumps({key: log[key] for key in ("nodes", "edges", "discarded_counts", "normalized_counts")}, ensure_ascii=False))
+    print(f"桥接有效率 {degrees['bridge_nodes']}/{degrees['middle_nodes']}（{degrees['bridge_rate']:.2%}）。")
     print(f"合并 {len(merges)} 项，API 本轮尝试 {api_summary['attempts']} 次，"
           f"缓存命中 {api_summary['cache_hits']} 次，整批响应估算不超过 USD {api_summary['estimated_peak_usd']:.4f}。")
 
@@ -116,16 +133,26 @@ def build(data, selected, articles, references, api, encoder, pilot):
 def main():
     parser = argparse.ArgumentParser(description="构建劳动争议法律知识图谱")
     mode = parser.add_mutually_exclusive_group(required=True)
-    mode.add_argument("--pilot", action="store_true", help="按法规分层抽取 40 条")
+    mode.add_argument("--pilot", action="store_true", help="原分层抽样加 20 题标准法条")
     mode.add_argument("--full", action="store_true", help="抽取全部有效法条")
     args = parser.parse_args()
     load_dotenv(ROOT / ".env")
     articles = read_jsonl(DATA / "articles.jsonl")
-    selected = select_pilot(articles) if args.pilot else [a for a in articles if a["status"] != "repealed"]
+    manifest = json.loads((DATA / "manifest.json").read_text(encoding="utf-8"))
+    scope, questions = None, []
+    if args.pilot:
+        pilot_file = DATA / "kg" / "pilot_ids.json"
+        if not pilot_file.exists():
+            write_json(pilot_file, [article["id"] for article in select_pilot(articles)])
+        ids = json.loads(pilot_file.read_text(encoding="utf-8"))
+        questions = read_jsonl(DATA / "testset" / "cross_draft.jsonl")
+        selected, scope = pilot_scope(articles, manifest, ids, questions)
+    else:
+        selected = ordered_articles([a for a in articles if a["status"] != "repealed"], manifest)
     references = read_jsonl(DATA / "edges_refs.jsonl")
-    api = CachedCalls(DeepSeek(os.getenv("DEEPSEEK_API_KEY")), DATA / "kg" / "raw")
+    api = CachedCalls(DeepSeek(os.getenv("DEEPSEEK_API_KEY")), DATA / "kg" / "raw" / f"v{SCHEMA}")
     try:
-        build(DATA, selected, articles, references, api, LazyEncoder(), args.pilot)
+        build(DATA, selected, articles, references, manifest, api, LazyEncoder(), scope, questions)
     except RequestFailed as error:
         parser.exit(1, f"{error}\n")
 
