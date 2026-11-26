@@ -18,7 +18,9 @@ const activeIndex = ref(-1)
 const drawerId = ref(null)
 const authVisible = ref(false)
 const authTab = ref('login')
+const chatPanel = ref(null)
 let controller = null
+let historyRequest = 0
 
 const activeTurn = computed(() => turns.value[activeIndex.value] || null)
 const busy = computed(() => {
@@ -60,9 +62,21 @@ function stop() {
   controller = null
 }
 
+function newConversation() {
+  historyRequest++
+  if (!turns.value.length) return
+  stop()
+  turns.value = []
+  activeIndex.value = -1
+  activeHistoryId.value = null
+  drawerId.value = null
+  chatPanel.value?.resetComposer()
+}
+
 async function ask(question) {
   question = (question || '').trim()
   if (!question) return
+  historyRequest++
   stop()
   const ctrl = new AbortController()
   controller = ctrl
@@ -103,7 +117,9 @@ async function ask(question) {
     },
   }
   try {
-    await api.ask(question, (event, data) => handlers[event]?.(data), ctrl.signal)
+    await api.ask(question, (event, data) => {
+      if (controller === ctrl) handlers[event]?.(data)
+    }, ctrl.signal)
     if (turn.status === 'retrieving' || turn.status === 'generating') {
       turn.status = 'error'
       turn.error = turn.error || '连接意外结束'
@@ -121,9 +137,11 @@ async function ask(question) {
 }
 
 async function openHistory(id) {
+  const request = ++historyRequest
   stop()
   try {
     const item = await api.getHistory(id)
+    if (request !== historyRequest) return
     const snap = api.adaptSnapshot(item.result || {})
     turns.value = [
       {
@@ -132,13 +150,14 @@ async function openHistory(id) {
         status: snap.done ? 'done' : 'error',
         error: snap.done ? null : '该记录没有完整结果',
         fromHistory: true,
+        snapshotId: id,
         createdAt: item.created_at,
       },
     ]
     activeIndex.value = 0
     activeHistoryId.value = id
   } catch (e) {
-    ElMessage.error(`读取历史失败：${e.message}`)
+    if (request === historyRequest) ElMessage.error(`读取历史失败：${e.message}`)
   }
 }
 
@@ -150,7 +169,9 @@ async function removeHistory(id) {
   }
   try {
     await api.deleteHistory(id)
-    if (activeHistoryId.value === id) activeHistoryId.value = null
+    if (turns.value.some((turn) => turn.snapshotId === id || turn.done?.history_id === id)) {
+      newConversation()
+    }
     await refreshHistory()
   } catch (e) {
     ElMessage.error(`删除失败：${e.message}`)
@@ -222,8 +243,10 @@ onMounted(async () => {
         @open="openHistory"
         @remove="removeHistory"
         @login="openAuth('login')"
+        @new-conversation="newConversation"
       />
       <ChatPanel
+        ref="chatPanel"
         class="col col-center"
         :examples="examples"
         :turns="turns"

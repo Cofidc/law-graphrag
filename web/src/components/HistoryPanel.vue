@@ -5,7 +5,7 @@ defineProps({
   loading: Boolean,
   activeId: [Number, String],
 })
-const emit = defineEmits(['open', 'remove', 'login'])
+const emit = defineEmits(['open', 'remove', 'login', 'new-conversation'])
 
 const KIND = { answer: '回答', partial: '部分', refusal: '拒答' }
 const KIND_TYPE = { answer: 'success', partial: 'warning', refusal: 'info' }
@@ -21,7 +21,12 @@ function fmt(t) {
 
 <template>
   <aside class="history">
-    <div class="head">历史记录</div>
+    <div class="head">
+      <span>历史记录</span>
+      <el-button size="small" type="primary" plain @click="emit('new-conversation')">
+        <span class="new-icon" aria-hidden="true">＋</span>新对话
+      </el-button>
+    </div>
     <div v-if="!user" class="hint">
       登录后保存历史
       <el-button link type="primary" @click="emit('login')">去登录</el-button>
@@ -53,9 +58,15 @@ function fmt(t) {
   flex-direction: column;
 }
 .head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
   padding: 12px 14px;
   font-weight: 600;
   border-bottom: 1px solid var(--c-border);
+}
+.new-icon {
+  margin-right: 3px;
 }
 .hint {
   padding: 16px 14px;

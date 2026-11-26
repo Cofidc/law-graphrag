@@ -12,8 +12,18 @@ const props = defineProps({
 const emit = defineEmits(['ask', 'stop', 'select', 'cite'])
 
 const input = ref('')
+const inputBox = ref(null)
 const scroller = ref(null)
 const examplesVisible = ref(false)
+
+async function resetComposer() {
+  input.value = ''
+  examplesVisible.value = false
+  await nextTick()
+  inputBox.value?.focus()
+}
+
+defineExpose({ resetComposer })
 
 function submit(q) {
   const text = (q ?? input.value).trim()
@@ -75,6 +85,7 @@ watch(
         <ExampleGroups :examples="examples" @select="submit" />
       </el-popover>
       <el-input
+        ref="inputBox"
         v-model="input"
         type="textarea"
         :autosize="{ minRows: 2, maxRows: 4 }"

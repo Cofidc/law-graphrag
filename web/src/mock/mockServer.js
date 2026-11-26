@@ -302,18 +302,9 @@ export function askStream(question, signal) {
       cache_hit: true,
       history_id: null,
     }
-    if (user) {
-      done.history_id = nextId++
-      history.unshift({
-        id: done.history_id,
-        question,
-        kind: s.kind,
-        created_at: new Date().toISOString(),
-        result: { retrieval: s.retrieval, graph: s.graph, sentences, done },
-      })
-    }
     at(t, 'done', done)
   }
+  const owner = user
   const timers = []
   return new ReadableStream({
     start(controller) {
@@ -326,8 +317,21 @@ export function askStream(question, signal) {
       plan.forEach((p, i) => {
         timers.push(
           setTimeout(() => {
+            if (p.event === 'done' && owner && user === owner) {
+              p.data.history_id = nextId++
+              history.unshift({
+                id: p.data.history_id,
+                question,
+                kind: s.kind,
+                created_at: new Date().toISOString(),
+                result: { retrieval: s.retrieval, graph: s.graph, sentences, done: p.data },
+              })
+            }
             controller.enqueue(encoder.encode(`event: ${p.event}\ndata: ${JSON.stringify(p.data)}\n\n`))
-            if (i === plan.length - 1) controller.close()
+            if (i === plan.length - 1) {
+              signal?.removeEventListener('abort', abort)
+              controller.close()
+            }
           }, p.ms - (Date.now() - t0)),
         )
       })
