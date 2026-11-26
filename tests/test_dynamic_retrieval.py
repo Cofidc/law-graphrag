@@ -151,3 +151,35 @@ def test_citation_baseline_quota_is_opt_in():
     limited = graph_rrf(ids, ids, hybrid, rows, ["s"], per_seed=2)
     assert sum("expansions" in row for row in legacy) == 3
     assert [row["id"] for row in limited if "expansions" in row] == ["a", "b"]
+
+
+def test_budget_keeps_all_citations_and_limits_other_layers_per_question():
+    ids = ["s1", "s2", "c1", "c2", "c3", "c4", "c5", "c6", "e1", "e2", "e3", "b1", "dup"]
+    graph = DynamicGraph([
+        *(edge("CITES", "s1", target) for target in ("c1", "c2", "c3", "c4", "c5", "c6")),
+        edge("CITES", "s2", "dup"),
+        edge("ELABORATES", "s1", "e1", confidence=0.7), edge("ELABORATES", "s2", "e2", confidence=0.9),
+        edge("ELABORATES", "s1", "e3", confidence=0.8), edge("ELABORATES", "s1", "dup", confidence=0.99),
+        edge("ABOUT", "s2", "n"), edge("ABOUT", "b1", "n"),
+    ], set(ids))
+    legacy = graph.expand(ids, {"calculation"}, seeds=2)
+    assert sum(row[0]["layer"] == 1 for row in legacy.values()) == 6
+    budgeted = graph.expand(ids, {"calculation"}, seeds=2, budget=2)
+    # 第 1 层不受每种子配额限制；dup 已在第 1 层，不占第 2、3 层名额。
+    assert list(budgeted) == ["c1", "c2", "c3", "c4", "c5", "c6", "dup", "e2", "e3"]
+    assert [row["layer"] for row in budgeted["dup"]] == [1, 2]
+    assert list(graph.expand(ids, {"calculation"}, seeds=2, budget=0))[-1] == "dup"
+    assert len(graph.expand(ids, {"calculation"}, seeds=2, budget=2, flat=True)) == 9
+    assert "b1" in graph.expand(ids, {"calculation"}, seeds=2, budget=4)
+
+
+def test_budget_mode_wiring_and_zero_budget_matches_citation_order():
+    from src.retrieval.dynamic import DYNAMIC_MODE, NO_BUDGET_MODE
+    ids = ["s", "t", "a", "b", "c", "x", "y"]
+    graph = DynamicGraph([
+        edge("CITES", "t", "a"), edge("CITES", "s", "c"), edge("CITES", "s", "b"),
+        edge("ELABORATES", "s", "x", confidence=0.9), edge("ELABORATES", "t", "y", confidence=0.95),
+    ], set(ids))
+    assert list(graph.expand(ids, {"condition"}, seeds=2, budget=0)) == ["b", "c", "a"]
+    assert list(graph.expand_mode(ids, {"condition"}, DYNAMIC_MODE, seeds=2, budget=1)) == ["b", "c", "a", "y"]
+    assert set(graph.expand_mode(ids, {"condition"}, NO_BUDGET_MODE, seeds=2, budget=1)) == set(ids) - {"s", "t"}

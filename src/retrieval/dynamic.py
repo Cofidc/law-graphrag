@@ -11,9 +11,12 @@ ORACLE_MODE = "hybrid_dynamic_oracle"
 FLAT_MODE = "hybrid_dynamic_no_layers"
 ALL_INTENTS_MODE = "hybrid_dynamic_no_intent"
 UNLIMITED_MODE = "hybrid_dynamic_no_degree_cap"
-DYNAMIC_MODES = (DYNAMIC_MODE, ORACLE_MODE, FLAT_MODE, ALL_INTENTS_MODE, UNLIMITED_MODE)
+NO_BUDGET_MODE = "hybrid_dynamic_no_budget"
+DYNAMIC_MODES = (DYNAMIC_MODE, ORACLE_MODE, FLAT_MODE, ALL_INTENTS_MODE, UNLIMITED_MODE, NO_BUDGET_MODE)
 DEGREE_CAP = 20
 DEGREE_OPTIONS = (10, 20, 30)
+BUDGET = 1
+BUDGET_OPTIONS = (1, 2, 3)
 DIRECT = {"CITES", "ELABORATES", "SANCTIONS"}
 BRIDGE_FOR_INTENT = {
     "consequence": "PROVIDES", "condition": "APPLIES_WHEN", "procedure": "GOVERNS",
@@ -79,9 +82,10 @@ class DynamicGraph:
                     yield from self.bridge_paths(kind, next_node, degree_cap, origin=node)
 
     def expand(self, hybrid_ids, intents, *, seeds=KG_SEEDS, per_seed=KG_PER_SEED,
-               degree_cap=DEGREE_CAP, flat=False):
+               degree_cap=DEGREE_CAP, flat=False, budget=None):
+        """budget=None 为 v0.1 每种子配额；budget=M 为 v0.2 证据预算。"""
         hybrid_rank = {article: rank for rank, article in enumerate(hybrid_ids)}
-        best, provenance = {}, defaultdict(list)
+        best, provenance, cited = {}, defaultdict(list), set()
 
         def path_key(path):
             define = "definition" in intents and path.get("role") == "define"
@@ -96,6 +100,8 @@ class DynamicGraph:
             for target, paths in by_target.items():
                 paths.sort(key=path_key)
                 strongest = paths[0]
+                if strongest["layer"] == 1:
+                    cited.add(target)
                 layer = None if flat else strongest["layer"]
                 score = fsum(p["score"] for p in paths) if flat else strongest["score"]
                 priority = (0, 0, -score) if flat else path_key(strongest)
@@ -103,13 +109,21 @@ class DynamicGraph:
                     "seed_id": seed, "layer": layer, "score": score, "paths": paths,
                 }))
             ranked.sort(key=lambda row: row[0])
-            for rank, target, record in ranked[:per_seed]:
+            for rank, target, record in (ranked if budget is not None else ranked[:per_seed]):
                 key = (*rank[:3], seed_rank, rank[-1])
                 best[target] = min(key, best.get(target, key))
                 provenance[target].append((key, record))
+        order = sorted(best, key=best.__getitem__)
+        if budget is not None:
+            if flat:
+                # 不分层时无法区分第 1 层，只保证与 D 相同的列表长度。
+                order = order[:len(cited) + budget]
+            else:
+                order = ([t for t in order if best[t][0] == 1]
+                         + [t for t in order if best[t][0] != 1][:budget])
         return {
             target: [record for _, record in sorted(provenance[target], key=lambda row: row[0])]
-            for target in sorted(best, key=best.__getitem__)
+            for target in order
         }
 
     def apply_supersedes(self, ranking, k):
@@ -123,6 +137,7 @@ class DynamicGraph:
                 kept.append(row)
         return kept + demoted + ranking[k:]
 
-    def expand_mode(self, hybrid_ids, intents, mode, *, seeds=KG_SEEDS, degree_cap=DEGREE_CAP):
+    def expand_mode(self, hybrid_ids, intents, mode, *, seeds=KG_SEEDS, degree_cap=DEGREE_CAP, budget=BUDGET):
         return self.expand(hybrid_ids, INTENTS if mode == ALL_INTENTS_MODE else intents, seeds=seeds,
-                           degree_cap=None if mode == UNLIMITED_MODE else degree_cap, flat=mode == FLAT_MODE)
+                           degree_cap=None if mode == UNLIMITED_MODE else degree_cap, flat=mode == FLAT_MODE,
+                           budget=None if mode == NO_BUDGET_MODE else budget)

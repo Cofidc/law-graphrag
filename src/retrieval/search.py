@@ -9,7 +9,7 @@ from rank_bm25 import BM25Okapi
 from .corpus import index_text, read_jsonl
 from .embeddings import BgeM3, article_embeddings
 from .graph import DATA, ROOT, citation_neighbors
-from .dynamic import DEGREE_CAP
+from .dynamic import BUDGET, DEGREE_CAP
 from .kg import KG_SEEDS, kg_paths, rank_kg_paths
 from .reranker import BgeReranker
 
@@ -176,9 +176,9 @@ class SearchEngine:
         return [{**row, "expansions": graph[row["id"]]} if row["id"] in graph else row for row in ranking]
 
     def dynamic_rrf(self, ranks, results, graph, intents, mode, *, k=10, rrf_k=60, seeds=KG_SEEDS,
-                    degree_cap=DEGREE_CAP):
+                    degree_cap=DEGREE_CAP, budget=BUDGET):
         provenance = graph.expand_mode([row["id"] for row in results], intents, mode,
-                                       seeds=seeds, degree_cap=degree_cap)
+                                       seeds=seeds, degree_cap=degree_cap, budget=budget)
         ranking = rrf(*ranks, rrf_k, graph_ids=provenance)
         enriched = [{**row, "expansions": provenance[row["id"]]} if row["id"] in provenance else row
                     for row in ranking]

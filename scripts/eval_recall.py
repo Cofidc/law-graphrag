@@ -11,11 +11,12 @@ if __package__ in (None, ""):
 
 from src.retrieval.corpus import read_jsonl
 from src.retrieval.dynamic import (
-    ALL_INTENTS_MODE, DEGREE_CAP, DEGREE_OPTIONS, DYNAMIC_MODE, DYNAMIC_MODES, DynamicGraph, ORACLE_MODE,
+    ALL_INTENTS_MODE, BUDGET, BUDGET_OPTIONS, DEGREE_CAP, DEGREE_OPTIONS, DYNAMIC_MODE, DYNAMIC_MODES,
+    DynamicGraph, ORACLE_MODE,
 )
 from src.retrieval.graph import DATA, connect_graph
 from src.retrieval.intent import INTENTS, IntentClassifier
-from src.retrieval.kg import KG_PER_SEED, KG_RRF_MODE
+from src.retrieval.kg import KG_RRF_MODE
 from src.retrieval.reranker import WEIGHTS_BY_PRECISION
 from src.retrieval.search import (
     EXPAND_MODES, FUSION_MODES, GRAPH_RRF_MODE, MODES, RERANK_MODES, SearchEngine,
@@ -31,6 +32,10 @@ DIAGNOSTICS = {"d1": RERANK_MODES, "d2": FUSION_MODES, "d3": ("hybrid", GRAPH_RR
                "kg_compare": ("hybrid", GRAPH_RRF_MODE, KG_RRF_MODE),
                "dynamic_compare": ("hybrid", GRAPH_RRF_MODE, KG_RRF_MODE, *DYNAMIC_MODES)}
 FORMAL_MODES = DIAGNOSTICS["dynamic_compare"]
+SWEEPS = {
+    "dynamic_tune": {f"{DYNAMIC_MODE}@{cap}": (DYNAMIC_MODE, cap, BUDGET) for cap in DEGREE_OPTIONS},
+    "dynamic_budget_tune": {f"{DYNAMIC_MODE}@M{m}": (DYNAMIC_MODE, DEGREE_CAP, m) for m in BUDGET_OPTIONS},
+}
 FORMAL_GROUPS = (*GROUPS, *((kind, lambda row, kind=kind: row["type"] == kind)
                              for kind in ("single", "cross", "procedure", "insufficient")),
                  ("引用不适用", lambda row: row["has_ref_edge"] is None))
@@ -85,9 +90,9 @@ def intent_metrics(details):
                                       if row["type"] != "insufficient" and "intent_prediction" in row)}
 
 
-def evaluate_formal(questions, engine, driver, graph, classifier, *, modes=FORMAL_MODES, sweep=False):
-    options = ({f"{DYNAMIC_MODE}@{cap}": (DYNAMIC_MODE, cap) for cap in DEGREE_OPTIONS} if sweep else
-               {mode: (mode, DEGREE_CAP) for mode in dict.fromkeys((GRAPH_RRF_MODE, *modes))})
+def evaluate_formal(questions, engine, driver, graph, classifier, *, modes=FORMAL_MODES, sweep=None):
+    options = (SWEEPS[sweep] if sweep else
+               {mode: (mode, DEGREE_CAP, BUDGET) for mode in dict.fromkeys((GRAPH_RRF_MODE, *modes))})
     details = []
     for question in questions:
         gold = question["gold_articles"]
@@ -104,11 +109,11 @@ def evaluate_formal(questions, engine, driver, graph, classifier, *, modes=FORMA
             intent_seconds = perf_counter() - started
             row["intent_prediction"] = {"intents": sorted(prediction.intents), "out_of_scope": prediction.out_of_scope,
                                         "source": prediction.source, "seconds": intent_seconds}
-        for name, (mode, cap) in options.items():
+        for name, (mode, cap, budget) in options.items():
             started = perf_counter()
             elapsed_intent = 0.0
             if mode == GRAPH_RRF_MODE:
-                ranking = engine.graph_rrf(ranks, hybrid, driver, 60, 5, per_seed=KG_PER_SEED)
+                ranking = engine.graph_rrf(ranks, hybrid, driver, 60, 5)
             elif mode == KG_RRF_MODE:
                 ranking = engine.kg_rrf(ranks, hybrid, driver, 60)
             elif mode in DYNAMIC_MODES:
@@ -119,12 +124,13 @@ def evaluate_formal(questions, engine, driver, graph, classifier, *, modes=FORMA
                 else:
                     intents = prediction.intents
                     elapsed_intent = intent_seconds
-                ranking = engine.dynamic_rrf(ranks, hybrid, graph, intents, mode, degree_cap=cap)
+                ranking = engine.dynamic_rrf(ranks, hybrid, graph, intents, mode, degree_cap=cap, budget=budget)
             else:
                 ranking = hybrid
             seconds = hybrid_seconds + (perf_counter() - started) + elapsed_intent
-            measured = {**recall_at_k(ranking, gold, 10), "seconds": seconds}
-            if not sweep and mode in DYNAMIC_MODES:
+            measured = {**recall_at_k(ranking, gold, 10), "seconds": seconds,
+                        "third": sum("expansions" in result for result in ranking)}
+            if not sweep:
                 measured["top"] = ranking[:10]
             row[name] = measured
         if not sweep:
@@ -145,6 +151,7 @@ def evaluate_formal(questions, engine, driver, graph, classifier, *, modes=FORMA
             summary[group]["modes"][mode] = {
                 "questions": len(recalls), "recall": average(recalls),
                 "seconds": average([result["seconds"] for result in results]),
+                "third": average([result["third"] for result in results]),
             }
     return {"details": details, "summary": summary, "intent": intent_metrics(details),
             "api": classifier.summary() if classifier is not None else None}
@@ -158,7 +165,8 @@ def print_formal(report):
     print("| 题组 / 指标 | " + " | ".join(modes) + " |")
     print("| --- | " + " | ".join("---" for _ in modes) + " |")
     for group, data in report["summary"].items():
-        for metric, label in (("recall", "Recall@10"), ("seconds", "秒/题"), ("questions", "计入 Recall")):
+        for metric, label in (("recall", "Recall@10"), ("seconds", "秒/题"), ("third", "第三路长度"),
+                              ("questions", "计入 Recall")):
             values = [data["modes"][mode][metric] for mode in modes]
             print(f"| {group} · {label} | " + " | ".join(
                 "—" if value is None else (str(value) if metric == "questions" else f"{value:.4f}")
@@ -242,7 +250,7 @@ def main():
     parser = argparse.ArgumentParser(description="计算逐题以及宏平均法条 Recall@K")
     parser.add_argument("--testset", type=Path, default=DATA / "testset" / "testset_v1.jsonl")
     parser.add_argument("--mode", choices=(*MODES, GRAPH_RRF_MODE, KG_RRF_MODE, "all", *DIAGNOSTICS,
-                                           *DYNAMIC_MODES, "dynamic_tune"))
+                                           *DYNAMIC_MODES, *SWEEPS))
     parser.add_argument("--split", choices=("tune", "test", "all"), default="tune")
     parser.add_argument("--confirm-test", action="store_true")
     parser.add_argument("--cache-only-intent", action="store_true", help="意图识别只读缓存，缺失时走关键词兜底")
@@ -285,12 +293,12 @@ def main():
 
     modes = ((FORMAL_MODES if formal else MODES) if args.mode == "all"
              else DIAGNOSTICS.get(args.mode, (args.mode,)))
-    sweep = args.mode == "dynamic_tune"
+    sweep = args.mode if args.mode in SWEEPS else None
     dynamic_request = sweep or any(mode in DYNAMIC_MODES for mode in modes)
     if dynamic_request and not formal:
         parser.error("动态图评估需要带 split、type 和 intents 的评测集。")
     if sweep and args.split != "tune":
-        parser.error("度数上限比较只能使用 tune。")
+        parser.error("参数比较只能使用 tune。")
     if formal and (sweep or all(mode in FORMAL_MODES for mode in modes)):
         if (args.k, args.rrf_k, args.seeds) != (10, 60, 5):
             parser.error("阶段 3 评测固定 -k 10、--rrf-k 60、--seeds 5。")
