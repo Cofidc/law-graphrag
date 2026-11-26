@@ -9,7 +9,7 @@ from scripts.import_neo4j import import_graph
 from src.retrieval.corpus import index_text, read_jsonl
 from src.retrieval.embeddings import DIMENSION, article_embeddings
 from src.retrieval.graph import DATA
-from src.retrieval.search import merge_expansion, rrf, tokenize
+from src.retrieval.search import SearchEngine, merge_expansion, rrf, tokenize
 
 
 def test_import_graph():
@@ -109,7 +109,9 @@ def test_recall_at_k_deduplicates_hits_and_handles_empty_gold():
 def test_evaluate_reports_recovered_and_lost_on_fixture():
     fixture = Path(__file__).parent / "fixtures" / "stage1_recall.jsonl"
     questions = read_jsonl(fixture)
-    engine = MagicMock()
+    engine = SearchEngine.__new__(SearchEngine)
+    engine.hybrid = MagicMock()
+    engine.expand = MagicMock()
     engine.hybrid.side_effect = [[{"id": row["gold_articles"][0]}] for row in questions]
     engine.expand.side_effect = [[{"id": row["gold_articles"][1]}] for row in questions]
     details, summary = evaluate(questions, ("hybrid", "hybrid_expand"), 1, engine)
@@ -117,4 +119,6 @@ def test_evaluate_reports_recovered_and_lost_on_fixture():
     assert engine.hybrid.call_count == 3
     assert details[0]["recovered"] == ["ldhtf:39"]
     assert details[0]["lost"] == ["ldhtf:21"]
-    assert summary["hybrid"] == summary["hybrid_expand"] == {"questions": 3, "recall": 1 / 3}
+    for mode in ("hybrid", "hybrid_expand"):
+        assert summary["全部"][mode]["questions"] == 3
+        assert summary["全部"][mode]["recall"] == 1 / 3
