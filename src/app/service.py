@@ -22,9 +22,15 @@ RECORDED_ANSWERS = DATA / "eval" / "test_stage4" / "v4" / "answers.jsonl"
 TESTSET = DATA / "testset" / "testset_v1.jsonl"
 # 示例题（设计 5.5）：单条、跨条（D 比 A 多召回 1 条）、程序、证据不足，末尾两道局限示例。
 EXAMPLES = (
-    ("N011", None), ("N016", None), ("N029", None), ("N024", None), ("N057", None), ("N081", None),
-    ("N018", "系统把抢救 30 小时误判为超过 48 小时，体现引用核对管不了推理正确性"),
-    ("N023", "标准法条《工伤保险条例》第十五条（视同工伤）被图扩展的引用邻居挤出前 10 条证据，"
+    ("N011", "怀孕八个月被排夜班", "单条法条", None),
+    ("N016", "竞业限制管谁、管多久", "单条法条", None),
+    ("N029", "员工手册能否作为辞退依据", "跨条推理", None),
+    ("N024", "新员工拒签合同能否辞退", "跨条推理", None),
+    ("N057", "仲裁受理与裁决期限", "程序问题", None),
+    ("N081", "上海最低工资是多少", "证据不足（应拒答）", None),
+    ("N018", "抢救 30 小时后去世算工伤吗", "局限示例", "系统把抢救 30 小时误判为超过 48 小时，体现引用核对管不了推理正确性"),
+    ("N023", "抢救一天一夜后去世算工伤吗", "局限示例",
+             "标准法条《工伤保险条例》第十五条（视同工伤）被图扩展的引用邻居挤出前 10 条证据，"
              "系统因证据中缺少该条而回答依据不足，属于检索漏召导致的误拒"),
 )
 
@@ -120,7 +126,8 @@ class QAService:
     # ---- 其他接口 ----
     def examples(self):
         return [{"qid": qid, "question": self.questions[qid]["question"], "type": self.questions[qid]["type"],
-                 **({"limitation": note} if note else {})} for qid, note in EXAMPLES]
+                 "title": title, "group": group,
+                 **({"limitation": note} if note else {})} for qid, title, group, note in EXAMPLES]
 
     def article(self, article_id):
         row = self.corpus.articles.get(article_id)
@@ -143,7 +150,7 @@ class QAService:
                 recorded[row["qid"]] = row
         offline = StreamClient(None, GENERATION_CACHE, allow_network=False)
         lines, ok = [], True
-        for qid, _ in EXAMPLES:
+        for qid, *_ in EXAMPLES:
             question = self.questions[qid]["question"].strip()
             events = list(self.ask(question, client=offline, speed=0, classifier=self.cached_classifier))
             evidence = [row["id"] for row in events[0][1]["evidence"]]

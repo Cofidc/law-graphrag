@@ -82,7 +82,7 @@ def test_retry_failure_replaces_partial_output():
 
 
 @pytest.mark.skipif(os.getenv("SKIP_APP_RETRIEVAL") == "1", reason="跳过本地 bge-m3 检索对照")
-def test_online_retrieval_matches_saved_d_and_examples(monkeypatch, capsys):
+def test_online_retrieval_matches_saved_d_and_examples(monkeypatch, capsys, tmp_path):
     monkeypatch.setenv("HF_HUB_OFFLINE", "1")
     service = QAService(offline=True, replay_speed=0)
     try:
@@ -101,6 +101,24 @@ def test_online_retrieval_matches_saved_d_and_examples(monkeypatch, capsys):
         assert sorted(different_orders) == ["N030", "N090"]
         assert service.self_check()[0]
         assert capsys.readouterr().out.count("证据顺序一致 · 生成缓存命中") == 8
+        with TestClient(create_app(service, db_path=tmp_path / "examples.db", demo_user=False)) as client:
+            response = client.get("/api/examples")
+        assert response.status_code == 200
+        examples = response.json()
+        assert [(e["qid"], e["title"], e["group"]) for e in examples] == [
+            ("N011", "怀孕八个月被排夜班", "单条法条"),
+            ("N016", "竞业限制管谁、管多久", "单条法条"),
+            ("N029", "员工手册能否作为辞退依据", "跨条推理"),
+            ("N024", "新员工拒签合同能否辞退", "跨条推理"),
+            ("N057", "仲裁受理与裁决期限", "程序问题"),
+            ("N081", "上海最低工资是多少", "证据不足（应拒答）"),
+            ("N018", "抢救 30 小时后去世算工伤吗", "局限示例"),
+            ("N023", "抢救一天一夜后去世算工伤吗", "局限示例"),
+        ]
+        assert [e["qid"] for e in examples if e.get("limitation")] == ["N018", "N023"]
+        for example in examples:
+            original = service.questions[example["qid"]]
+            assert (example["question"], example["type"]) == (original["question"], original["type"])
     finally:
         service.close()
 

@@ -1,6 +1,7 @@
 <script setup>
 import { ref, watch, nextTick } from 'vue'
 import AnswerCard from './AnswerCard.vue'
+import ExampleGroups from './ExampleGroups.vue'
 
 const props = defineProps({
   examples: { type: Array, default: () => [] },
@@ -12,10 +13,12 @@ const emit = defineEmits(['ask', 'stop', 'select', 'cite'])
 
 const input = ref('')
 const scroller = ref(null)
+const examplesVisible = ref(false)
 
 function submit(q) {
   const text = (q ?? input.value).trim()
   if (!text) return
+  examplesVisible.value = false
   emit('ask', text)
   input.value = ''
 }
@@ -43,23 +46,11 @@ watch(
 
 <template>
   <section class="chat">
-    <div class="examples">
-      <span class="label">示例题：</span>
-      <template v-for="ex in examples" :key="ex.qid">
-        <el-tooltip v-if="ex.limitation" placement="bottom" :content="`局限示例：${ex.limitation}`" :show-after="200">
-          <el-button size="small" type="warning" plain :disabled="busy" @click="submit(ex.question)">
-            {{ ex.question }}
-          </el-button>
-        </el-tooltip>
-        <el-button v-else size="small" type="primary" plain :disabled="busy" :title="ex.type" @click="submit(ex.question)">
-          {{ ex.question }}
-        </el-button>
-      </template>
-    </div>
-    <div ref="scroller" class="turns">
-      <div v-if="!turns.length" class="empty">
-        输入劳动争议相关问题，或点击上方示例题。回答中的 [n] 可点击查看法条原文。
-      </div>
+    <div ref="scroller" class="turns" :class="{ 'empty-turns': !turns.length }">
+      <section v-if="!turns.length" class="welcome">
+        <p>基于 8 部劳动法规、537 条法条的知识图谱问答，回答附法条引用。</p>
+        <ExampleGroups v-if="examples.length" :examples="examples" @select="submit" />
+      </section>
       <AnswerCard
         v-for="(t, i) in turns"
         :key="i"
@@ -70,6 +61,19 @@ watch(
       />
     </div>
     <div class="composer">
+      <el-popover
+        v-if="turns.length && examples.length"
+        v-model:visible="examplesVisible"
+        trigger="click"
+        placement="top-start"
+        :width="460"
+        :disabled="busy"
+      >
+        <template #reference>
+          <el-button :disabled="busy" :aria-expanded="examplesVisible">示例题</el-button>
+        </template>
+        <ExampleGroups :examples="examples" @select="submit" />
+      </el-popover>
       <el-input
         v-model="input"
         type="textarea"
@@ -92,40 +96,28 @@ watch(
   display: flex;
   flex-direction: column;
 }
-.examples {
-  padding: 10px 16px;
-  border-bottom: 1px solid var(--c-border);
-  background: #fff;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  align-items: center;
-  max-height: 120px;
-  overflow-y: auto;
-}
-.examples .el-button {
-  margin: 0;
-  max-width: 100%;
-}
-.examples .el-button :deep(span) {
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-.label {
-  font-size: 13px;
-  color: #606266;
-}
 .turns {
   flex: 1;
   overflow-y: auto;
   overflow-x: hidden;
   padding: 16px;
 }
-.empty {
-  color: #909399;
+.empty-turns {
+  display: flex;
+  flex-direction: column;
+  padding: 24px;
+}
+.welcome {
+  width: 100%;
+  max-width: 580px;
+  margin: auto;
+}
+.welcome p {
+  margin: 0 0 24px;
+  font-size: 16px;
+  line-height: 1.6;
+  color: #1f3a5f;
   text-align: center;
-  margin-top: 60px;
-  font-size: 14px;
 }
 .composer {
   display: flex;

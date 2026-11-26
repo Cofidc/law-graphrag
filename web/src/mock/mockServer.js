@@ -185,12 +185,12 @@ const scenarioC = {
 const scenarioD = { ...scenarioA, error: '离线模式下生成缓存未命中（模拟）', reset: false }
 
 const EXAMPLES = [
-  { qid: 'N001', question: '公司违法解除劳动合同，劳动者可以要求多少赔偿？', type: '跨条' },
-  { qid: 'N002', question: '和公司发生劳动争议，申请仲裁和起诉的流程是什么？', type: '程序' },
-  { qid: 'N003', question: '公司年会抽奖承诺的奖品不兑现，可以申请劳动仲裁吗？', type: '证据不足' },
-  { qid: 'N004', question: '演示：生成服务不可用时会怎样？', type: '降级演示' },
-  { qid: 'N018', question: '每周加班 30 小时是否超过法定上限？', type: '局限示例', limitation: '模型推理错误：把 30 小时误判为超过 48 小时，引用核对管不了推理正确性。' },
-  { qid: 'N023', question: '试用期被辞退有没有经济补偿？', type: '局限示例', limitation: '检索前 10 缺少关键法条，回答不完整。' },
+  { qid: 'N001', question: '公司违法解除劳动合同，劳动者可以要求多少赔偿？', type: '跨条', title: '违法解除应赔多少钱', group: '跨条推理' },
+  { qid: 'N002', question: '和公司发生劳动争议，申请仲裁和起诉的流程是什么？', type: '程序', title: '仲裁和起诉的流程', group: '程序问题' },
+  { qid: 'N003', question: '公司年会抽奖承诺的奖品不兑现，可以申请劳动仲裁吗？', type: '证据不足', title: '年会奖品不兑现能否仲裁', group: '证据不足（应拒答）' },
+  { qid: 'N004', question: '演示：生成服务不可用时会怎样？', type: '降级演示', title: '生成服务不可用时会怎样', group: '降级演示' },
+  { qid: 'N018', question: '每周加班 30 小时是否超过法定上限？', type: '局限示例', title: '每周加班 30 小时是否超限', group: '局限示例', limitation: '模型推理错误：把 30 小时误判为超过 48 小时，引用核对管不了推理正确性。' },
+  { qid: 'N023', question: '试用期被辞退有没有经济补偿？', type: '局限示例', title: '试用期被辞退有无经济补偿', group: '局限示例', limitation: '检索前 10 缺少关键法条，回答不完整。' },
 ]
 
 function pick(question) {
