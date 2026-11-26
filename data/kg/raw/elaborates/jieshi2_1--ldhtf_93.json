@@ -1,0 +1,50 @@
+{
+  "model": "deepseek-flash",
+  "called_at": "2026-11-26T06:23:56+00:00",
+  "prompt_hash": "c226ce358a72aaebb5b9c7d92ed2c3f042cbd4443c9de58b2d2c22fd857c7d8d",
+  "request": {
+    "model": "deepseek-flash",
+    "temperature": 0,
+    "thinking": {
+      "type": "disabled"
+    },
+    "response_format": {
+      "type": "json_object"
+    },
+    "max_tokens": 1024,
+    "messages": [
+      {
+        "role": "user",
+        "content": "你是劳动法律知识图谱标注员。判断 A 是否在无显式引用 B 的情况下，细化、补充或具体执行 B 的规定。只依据所给有效原文和法规类型判断。相同主题、平行规定、同一法律层次的重复、A 明确引用 B 或 A 反而更宽泛时判 no。行政法规和司法解释不得把彼此的规定当成上位法律。B 应提供 A 所具体化的基础规则。\n\n【A：潜在下位规定】《劳动争议解释（二）》第一条\n【第1款】\n具备合法经营资格的承包人将承包业务转包或者分包给不具备合法经营资格的组织或者个人，该组织或者个人招用的劳动者请求确认承包人为承担用工主体责任单位，承担支付劳动报酬、认定工伤后的工伤保险待遇等责任的，人民法院依法予以支持。\n\n【B：潜在上位规定】《劳动合同法》第九十三条\n【第1款】\n对不具备合法经营资格的用人单位的违法犯罪行为，依法追究法律责任；劳动者已经付出劳动的，该单位或者其出资人应当依照本法有关规定向劳动者支付劳动报酬、经济补偿、赔偿金；给劳动者造成损害的，应当承担赔偿责任。\n\n只输出 JSON，decision 为 \"yes\" 或 \"no\"，confidence 为 0 到 1 的数字表示对判定的置信度，reason 说明两条的具体关系。yes 时 evidence 是 A 中支持该细化关系的逐字片段，paragraph 是 A 的原款号，item 是具体项号（没有为 null）。no 时后三个字段为 null。\n{\"decision\":\"no\",\"reason\":\"两条只共享术语，适用情形不同\",\"confidence\":0.9,\"evidence\":null,\"paragraph\":null,\"item\":null}\n\n"
+      }
+    ]
+  },
+  "response": {
+    "id": "77b99689-c969-4b28-9946-15337b0a9203",
+    "object": "chat.completion",
+    "created": 1795674234,
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"decision\":\"no\",\"reason\":\"《劳动合同法》第九十三条针对不具备合法经营资格的用人单位本身，规定其及出资人对已付出劳动劳动者的支付责任；《劳动争议解释（二）》第一条则针对承包人将业务转包/分包给不具备合法经营资格组织或个人时，由承包人承担用工主体责任的情形。两者适用主体与情形不同，A 并非对 B 基础规则的细化或具体执行，而是独立的责任分配规则。\",\"confidence\":0.85,\"evidence\":null,\"paragraph\":null,\"item\":null}"
+        },
+        "logprobs": null,
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 386,
+      "completion_tokens": 110,
+      "total_tokens": 496,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 386
+    },
+    "system_fingerprint": "bc19ba97cbe016479903222bb1578db6"
+  }
+}

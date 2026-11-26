@@ -1,0 +1,50 @@
+{
+  "model": "deepseek-flash",
+  "called_at": "2026-11-26T06:23:53+00:00",
+  "prompt_hash": "ac0e46e55faadd44e15993987b5154c6bbf402f37858ece6e55d622394e809a1",
+  "request": {
+    "model": "deepseek-flash",
+    "temperature": 0,
+    "thinking": {
+      "type": "disabled"
+    },
+    "response_format": {
+      "type": "json_object"
+    },
+    "max_tokens": 1024,
+    "messages": [
+      {
+        "role": "user",
+        "content": "你是劳动法律知识图谱标注员。判断 A 是否在无显式引用 B 的情况下，细化、补充或具体执行 B 的规定。只依据所给有效原文和法规类型判断。相同主题、平行规定、同一法律层次的重复、A 明确引用 B 或 A 反而更宽泛时判 no。行政法规和司法解释不得把彼此的规定当成上位法律。B 应提供 A 所具体化的基础规则。\n\n【A：潜在下位规定】《劳动争议解释（一）》第三十五条\n【第1款】\n劳动者与用人单位就解除或者终止劳动合同办理相关手续、支付工资报酬、加班费、经济补偿或者赔偿金等达成的协议，不违反法律、行政法规的强制性规定，且不存在欺诈、胁迫或者乘人之危情形的，应当认定有效。\n【第2款】\n前款协议存在重大误解或者显失公平情形，当事人请求撤销的，人民法院应予支持。\n\n【B：潜在上位规定】《劳动争议解释（二）》第十八条\n【第1款】\n用人单位违法解除、终止可以继续履行的劳动合同，劳动者请求用人单位支付违法解除、终止决定作出后至劳动合同继续履行前一日工资的，用人单位应当按照劳动者提供正常劳动时的工资标准向劳动者支付上述期间的工资。\n【第2款】\n用人单位、劳动者对于劳动合同解除、终止都有过错的，应当各自承担相应的责任。\n\n只输出 JSON，decision 为 \"yes\" 或 \"no\"，confidence 为 0 到 1 的数字表示对判定的置信度，reason 说明两条的具体关系。yes 时 evidence 是 A 中支持该细化关系的逐字片段，paragraph 是 A 的原款号，item 是具体项号（没有为 null）。no 时后三个字段为 null。\n{\"decision\":\"no\",\"reason\":\"两条只共享术语，适用情形不同\",\"confidence\":0.9,\"evidence\":null,\"paragraph\":null,\"item\":null}\n\n"
+      }
+    ]
+  },
+  "response": {
+    "id": "a82dac0c-e6d7-42a7-9aea-fc40a34761ef",
+    "object": "chat.completion",
+    "created": 1795674231,
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"decision\":\"no\",\"reason\":\"A规定的是劳动者与用人单位就解除或终止劳动合同达成的协议效力及撤销问题，B规定的是违法解除、终止后继续履行期间工资支付及双方过错责任分担，二者主题和适用情形不同，B并未提供A所具体化的基础规则，A也不是对B的细化或补充。\",\"confidence\":0.95,\"evidence\":null,\"paragraph\":null,\"item\":null}"
+        },
+        "logprobs": null,
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 434,
+      "completion_tokens": 90,
+      "total_tokens": 524,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 434
+    },
+    "system_fingerprint": "bc19ba97cbe016479903222bb1578db6"
+  }
+}

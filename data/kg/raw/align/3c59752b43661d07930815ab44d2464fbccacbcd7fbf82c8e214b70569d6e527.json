@@ -1,0 +1,50 @@
+{
+  "model": "deepseek-flash",
+  "called_at": "2026-11-26T06:26:33+00:00",
+  "prompt_hash": "f58496cb4734aec43b0f66303b3fe1fba3453de0f69ce628cef36c3330f6d7ac",
+  "request": {
+    "model": "deepseek-flash",
+    "temperature": 0,
+    "thinking": {
+      "type": "disabled"
+    },
+    "response_format": {
+      "type": "json_object"
+    },
+    "max_tokens": 1024,
+    "messages": [
+      {
+        "role": "user",
+        "content": "你是劳动法律知识图谱标注员。判断同一种节点类型中的两个规范名是否表示同一个法律含义，在检索中互换后不会改变适用范围、触发条件、行为主体或承担方。上下位概念、部分重合、主客体颠倒和不同待遇项目都判 no。存在歧义判 no。\n\n类型：Consequence\nA：被挂靠单位承担工伤保险待遇\nB：被挂靠单位支付劳动报酬\n\n只输出 JSON，例如 {\"decision\":\"no\",\"reason\":\"两者适用人群不同\"}。\n\n"
+      }
+    ]
+  },
+  "response": {
+    "id": "2da27814-df9a-475c-8d3a-8718f20d77b2",
+    "object": "chat.completion",
+    "created": 1795674391,
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"decision\":\"no\",\"reason\":\"两者法律后果不同：前者是承担工伤保险待遇，后者是支付劳动报酬，待遇项目不同\"}"
+        },
+        "logprobs": null,
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 136,
+      "completion_tokens": 28,
+      "total_tokens": 164,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 136
+    },
+    "system_fingerprint": "bc19ba97cbe016479903222bb1578db6"
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "model": "deepseek-flash",
+  "called_at": "2026-11-26T06:24:02+00:00",
+  "prompt_hash": "f63458ae33d8d1612b5ced27eea112bba5ee5ec41c23d10edab17a1f449e3ecf",
+  "request": {
+    "model": "deepseek-flash",
+    "temperature": 0,
+    "thinking": {
+      "type": "disabled"
+    },
+    "response_format": {
+      "type": "json_object"
+    },
+    "max_tokens": 1024,
+    "messages": [
+      {
+        "role": "user",
+        "content": "你是劳动法律知识图谱标注员。判断 A 是否在无显式引用 B 的情况下，细化、补充或具体执行 B 的规定。只依据所给有效原文和法规类型判断。相同主题、平行规定、同一法律层次的重复、A 明确引用 B 或 A 反而更宽泛时判 no。行政法规和司法解释不得把彼此的规定当成上位法律。B 应提供 A 所具体化的基础规则。\n\n【A：潜在下位规定】《劳动合同法实施条例》第二十九条\n【第1款】\n用工单位应当履行劳动合同法第六十二条规定的义务，维护被派遣劳动者的合法权益。\n\n【B：潜在上位规定】《劳动合同法》第五十八条\n【第1款】\n劳务派遣单位是本法所称用人单位，应当履行用人单位对劳动者的义务。劳务派遣单位与被派遣劳动者订立的劳动合同，除应当载明本法第十七条规定的事项外，还应当载明被派遣劳动者的用工单位以及派遣期限、工作岗位等情况。\n【第2款】\n劳务派遣单位应当与被派遣劳动者订立二年以上的固定期限劳动合同，按月支付劳动报酬；被派遣劳动者在无工作期间，劳务派遣单位应当按照所在地人民政府规定的最低工资标准，向其按月支付报酬。\n\n只输出 JSON，decision 为 \"yes\" 或 \"no\"，confidence 为 0 到 1 的数字表示对判定的置信度，reason 说明两条的具体关系。yes 时 evidence 是 A 中支持该细化关系的逐字片段，paragraph 是 A 的原款号，item 是具体项号（没有为 null）。no 时后三个字段为 null。\n{\"decision\":\"no\",\"reason\":\"两条只共享术语，适用情形不同\",\"confidence\":0.9,\"evidence\":null,\"paragraph\":null,\"item\":null}\n\n"
+      }
+    ]
+  },
+  "response": {
+    "id": "c2386d41-4c71-4551-9cb1-d3f5acb041dd",
+    "object": "chat.completion",
+    "created": 1795674240,
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"decision\":\"no\",\"reason\":\"A第二十九条要求用工单位履行《劳动合同法》第六十二条规定的义务，其上位依据是第六十二条而非第五十八条；B第五十八条规范的是劳务派遣单位作为用人单位的义务及劳动合同内容，二者主体不同、规则基础不同，A并未细化或具体执行B的规定。\",\"confidence\":0.95,\"evidence\":null,\"paragraph\":null,\"item\":null}"
+        },
+        "logprobs": null,
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 398,
+      "completion_tokens": 85,
+      "total_tokens": 483,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 398
+    },
+    "system_fingerprint": "bc19ba97cbe016479903222bb1578db6"
+  }
+}

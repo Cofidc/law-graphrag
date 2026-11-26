@@ -1,0 +1,50 @@
+{
+  "model": "deepseek-flash",
+  "called_at": "2026-11-26T06:23:58+00:00",
+  "prompt_hash": "5fbf5d607ab2803cbaf935ee8ba81b55fdb5380e4adf95a9001abd414222720c",
+  "request": {
+    "model": "deepseek-flash",
+    "temperature": 0,
+    "thinking": {
+      "type": "disabled"
+    },
+    "response_format": {
+      "type": "json_object"
+    },
+    "max_tokens": 1024,
+    "messages": [
+      {
+        "role": "user",
+        "content": "你是劳动法律知识图谱标注员。判断 A 是否在无显式引用 B 的情况下，细化、补充或具体执行 B 的规定。只依据所给有效原文和法规类型判断。相同主题、平行规定、同一法律层次的重复、A 明确引用 B 或 A 反而更宽泛时判 no。行政法规和司法解释不得把彼此的规定当成上位法律。B 应提供 A 所具体化的基础规则。\n\n【A：潜在下位规定】《劳动争议解释（二）》第三条\n【第1款】\n劳动者被多个存在关联关系的单位交替或者同时用工，其请求确认劳动关系的，人民法院按照下列情形分别处理：\n（一）已订立书面劳动合同，劳动者请求按照劳动合同确认劳动关系的，人民法院依法予以支持；\n（二）未订立书面劳动合同的，根据用工管理行为，综合考虑工作时间、工作内容、劳动报酬支付、社会保险费缴纳等因素确认劳动关系。\n【第2款】\n劳动者请求符合前款第二项规定情形的关联单位共同承担支付劳动报酬、福利待遇等责任的，人民法院依法予以支持，但关联单位之间依法对劳动者的劳动报酬、福利待遇等作出约定且经劳动者同意的除外。\n\n【B：潜在上位规定】《劳动争议解释（一）》第二十七条\n【第1款】\n用人单位招用尚未解除劳动合同的劳动者，原用人单位与劳动者发生的劳动争议，可以列新的用人单位为第三人。\n【第2款】\n原用人单位以新的用人单位侵权为由提起诉讼的，可以列劳动者为第三人。\n【第3款】\n原用人单位以新的用人单位和劳动者共同侵权为由提起诉讼的，新的用人单位和劳动者列为共同被告。\n\n只输出 JSON，decision 为 \"yes\" 或 \"no\"，confidence 为 0 到 1 的数字表示对判定的置信度，reason 说明两条的具体关系。yes 时 evidence 是 A 中支持该细化关系的逐字片段，paragraph 是 A 的原款号，item 是具体项号（没有为 null）。no 时后三个字段为 null。\n{\"decision\":\"no\",\"reason\":\"两条只共享术语，适用情形不同\",\"confidence\":0.9,\"evidence\":null,\"paragraph\":null,\"item\":null}\n\n"
+      }
+    ]
+  },
+  "response": {
+    "id": "47ef2d64-7b11-40f7-b1de-f712f2721c3d",
+    "object": "chat.completion",
+    "created": 1795674236,
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"decision\":\"no\",\"reason\":\"A（解释二第三条）规定关联单位交替或同时用工时劳动关系的确认及关联单位共同责任，B（解释一第二十七条）规定招用尚未解除劳动合同劳动者的诉讼第三人/共同被告列明问题。两者主题和适用情形不同，B未提供A所具体化的基础规则，A也非对B的细化或补充。\",\"confidence\":0.95,\"evidence\":null,\"paragraph\":null,\"item\":null}"
+        },
+        "logprobs": null,
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 484,
+      "completion_tokens": 99,
+      "total_tokens": 583,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 356
+    },
+    "system_fingerprint": "bc19ba97cbe016479903222bb1578db6"
+  }
+}

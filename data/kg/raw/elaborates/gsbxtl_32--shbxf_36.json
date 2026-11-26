@@ -1,0 +1,50 @@
+{
+  "model": "deepseek-flash",
+  "called_at": "2026-11-26T06:23:50+00:00",
+  "prompt_hash": "e83fbb05883b4991d867f8e357f6907fdabf4856139f227c33593a8c1f3848bc",
+  "request": {
+    "model": "deepseek-flash",
+    "temperature": 0,
+    "thinking": {
+      "type": "disabled"
+    },
+    "response_format": {
+      "type": "json_object"
+    },
+    "max_tokens": 1024,
+    "messages": [
+      {
+        "role": "user",
+        "content": "你是劳动法律知识图谱标注员。判断 A 是否在无显式引用 B 的情况下，细化、补充或具体执行 B 的规定。只依据所给有效原文和法规类型判断。相同主题、平行规定、同一法律层次的重复、A 明确引用 B 或 A 反而更宽泛时判 no。行政法规和司法解释不得把彼此的规定当成上位法律。B 应提供 A 所具体化的基础规则。\n\n【A：潜在下位规定】《工伤保险条例》第三十二条\n【第1款】\n工伤职工因日常生活或者就业需要，经劳动能力鉴定委员会确认，可以安装假肢、矫形器、假眼、假牙和配置轮椅等辅助器具，所需费用按照国家规定的标准从工伤保险基金支付。\n\n【B：潜在上位规定】《社会保险法》第三十六条\n【第1款】\n职工因工作原因受到事故伤害或者患职业病，且经工伤认定的，享受工伤保险待遇；其中，经劳动能力鉴定丧失劳动能力的，享受伤残待遇。\n【第2款】\n工伤认定和劳动能力鉴定应当简捷、方便。\n\n只输出 JSON，decision 为 \"yes\" 或 \"no\"，confidence 为 0 到 1 的数字表示对判定的置信度，reason 说明两条的具体关系。yes 时 evidence 是 A 中支持该细化关系的逐字片段，paragraph 是 A 的原款号，item 是具体项号（没有为 null）。no 时后三个字段为 null。\n{\"decision\":\"no\",\"reason\":\"两条只共享术语，适用情形不同\",\"confidence\":0.9,\"evidence\":null,\"paragraph\":null,\"item\":null}\n\n"
+      }
+    ]
+  },
+  "response": {
+    "id": "419dfc3b-bbc0-4d13-ae52-66f1f1d269b0",
+    "object": "chat.completion",
+    "created": 1795674228,
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"decision\":\"no\",\"reason\":\"B第三十六条规定的是工伤认定后享受工伤保险待遇及劳动能力鉴定丧失劳动能力后享受伤残待遇的基础规则，并原则性要求工伤认定和劳动能力鉴定简捷方便；A第三十二条则具体规定工伤职工安装配置辅助器具的条件及费用从工伤保险基金支付，属于辅助器具配置与费用支付的具体规则，并非对B第三十六条待遇享受条件或鉴定程序规定的细化、补充或具体执行，二者主题不同，A未具体化B的规则。\",\"confidence\":0.85,\"evidence\":null,\"paragraph\":null,\"item\":null}"
+        },
+        "logprobs": null,
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 377,
+      "completion_tokens": 126,
+      "total_tokens": 503,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 377
+    },
+    "system_fingerprint": "bc19ba97cbe016479903222bb1578db6"
+  }
+}

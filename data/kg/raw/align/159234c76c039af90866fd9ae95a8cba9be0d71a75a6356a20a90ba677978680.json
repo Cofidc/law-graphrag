@@ -1,0 +1,50 @@
+{
+  "model": "deepseek-flash",
+  "called_at": "2026-11-26T06:26:32+00:00",
+  "prompt_hash": "d0e1b42b2ef6c10d4b7eceead2381b594b8c350325d4864e119e4a7c55607b1f",
+  "request": {
+    "model": "deepseek-flash",
+    "temperature": 0,
+    "thinking": {
+      "type": "disabled"
+    },
+    "response_format": {
+      "type": "json_object"
+    },
+    "max_tokens": 1024,
+    "messages": [
+      {
+        "role": "user",
+        "content": "你是劳动法律知识图谱标注员。判断同一种节点类型中的两个规范名是否表示同一个法律含义，在检索中互换后不会改变适用范围、触发条件、行为主体或承担方。上下位概念、部分重合、主客体颠倒和不同待遇项目都判 no。存在歧义判 no。\n\n类型：Situation\nA：职工发生工伤\nB：职工因工作原因受到事故伤害\n\n只输出 JSON，例如 {\"decision\":\"no\",\"reason\":\"两者适用人群不同\"}。\n\n"
+      }
+    ]
+  },
+  "response": {
+    "id": "eab67011-92df-46c3-9236-789618a94f00",
+    "object": "chat.completion",
+    "created": 1795674390,
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"decision\":\"yes\",\"reason\":\"两者均指职工因工作遭受事故伤害的工伤情形，法律含义一致，互换不改变适用范围、触发条件、行为主体或承担方\"}"
+        },
+        "logprobs": null,
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 132,
+      "completion_tokens": 38,
+      "total_tokens": 170,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 132
+    },
+    "system_fingerprint": "bc19ba97cbe016479903222bb1578db6"
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "model": "deepseek-flash",
+  "called_at": "2026-11-26T06:26:31+00:00",
+  "prompt_hash": "116e9e422e54001f26ac136da3fcc15c4218a26e0bbf80844d609e29f6071416",
+  "request": {
+    "model": "deepseek-flash",
+    "temperature": 0,
+    "thinking": {
+      "type": "disabled"
+    },
+    "response_format": {
+      "type": "json_object"
+    },
+    "max_tokens": 1024,
+    "messages": [
+      {
+        "role": "user",
+        "content": "你是劳动法律知识图谱标注员。判断同一种节点类型中的两个规范名是否表示同一个法律含义，在检索中互换后不会改变适用范围、触发条件、行为主体或承担方。上下位概念、部分重合、主客体颠倒和不同待遇项目都判 no。存在歧义判 no。\n\n类型：Consequence\nA：人民法院确认劳动合同无效\nB：劳动争议仲裁机构确认劳动合同无效\n\n只输出 JSON，例如 {\"decision\":\"no\",\"reason\":\"两者适用人群不同\"}。\n\n"
+      }
+    ]
+  },
+  "response": {
+    "id": "7abedd43-7128-4d64-ac3b-224c3d2b0354",
+    "object": "chat.completion",
+    "created": 1795674389,
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"decision\":\"no\",\"reason\":\"行为主体不同：A为人民法院，B为劳动争议仲裁机构，互换会改变作出确认的主体\"}"
+        },
+        "logprobs": null,
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 132,
+      "completion_tokens": 28,
+      "total_tokens": 160,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 132
+    },
+    "system_fingerprint": "bc19ba97cbe016479903222bb1578db6"
+  }
+}

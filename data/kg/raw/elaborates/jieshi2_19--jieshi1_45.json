@@ -1,0 +1,50 @@
+{
+  "model": "deepseek-flash",
+  "called_at": "2026-11-26T06:23:59+00:00",
+  "prompt_hash": "6220e8049699dc6e24d4d15c763bb8d606396b15f8297cadfb181c60c0611807",
+  "request": {
+    "model": "deepseek-flash",
+    "temperature": 0,
+    "thinking": {
+      "type": "disabled"
+    },
+    "response_format": {
+      "type": "json_object"
+    },
+    "max_tokens": 1024,
+    "messages": [
+      {
+        "role": "user",
+        "content": "你是劳动法律知识图谱标注员。判断 A 是否在无显式引用 B 的情况下，细化、补充或具体执行 B 的规定。只依据所给有效原文和法规类型判断。相同主题、平行规定、同一法律层次的重复、A 明确引用 B 或 A 反而更宽泛时判 no。行政法规和司法解释不得把彼此的规定当成上位法律。B 应提供 A 所具体化的基础规则。\n\n【A：潜在下位规定】《劳动争议解释（二）》第十九条\n【第1款】\n用人单位与劳动者约定或者劳动者向用人单位承诺无需缴纳社会保险费的，人民法院应当认定该约定或者承诺无效。用人单位未依法缴纳社会保险费，劳动者根据劳动合同法第三十八条第一款第三项规定请求解除劳动合同、由用人单位支付经济补偿的，人民法院依法予以支持。\n【第2款】\n有前款规定情形，用人单位依法补缴社会保险费后，请求劳动者返还已支付的社会保险费补偿的，人民法院依法予以支持。\n\n【B：潜在上位规定】《劳动争议解释（一）》第四十五条\n【第1款】\n用人单位有下列情形之一，迫使劳动者提出解除劳动合同的，用人单位应当支付劳动者的劳动报酬和经济补偿，并可支付赔偿金：\n（一）以暴力、威胁或者非法限制人身自由的手段强迫劳动的；\n（二）未按照劳动合同约定支付劳动报酬或者提供劳动条件的；\n（三）克扣或者无故拖欠劳动者工资的；\n（四）拒不支付劳动者延长工作时间工资报酬的；\n（五）低于当地最低工资标准支付劳动者工资的。\n\n只输出 JSON，decision 为 \"yes\" 或 \"no\"，confidence 为 0 到 1 的数字表示对判定的置信度，reason 说明两条的具体关系。yes 时 evidence 是 A 中支持该细化关系的逐字片段，paragraph 是 A 的原款号，item 是具体项号（没有为 null）。no 时后三个字段为 null。\n{\"decision\":\"no\",\"reason\":\"两条只共享术语，适用情形不同\",\"confidence\":0.9,\"evidence\":null,\"paragraph\":null,\"item\":null}\n\n"
+      }
+    ]
+  },
+  "response": {
+    "id": "af42b3f7-59fd-4f75-9609-b4981f0c61f1",
+    "object": "chat.completion",
+    "created": 1795674237,
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"decision\":\"no\",\"reason\":\"A第十九条针对约定或承诺无需缴纳社保费的效力及劳动者依劳动合同法第三十八条第一款第三项解除并主张经济补偿，并涉及补缴后返还补偿；B第四十五条列举的是迫使劳动者解除劳动合同的若干具体情形（强迫劳动、未按约支付报酬或提供劳动条件、克扣拖欠工资等），并未规定社保费约定效力或社保未缴解除问题。A并非对B所列情形的细化或具体执行，二者主题与适用情形不同，且A未引用B。\",\"confidence\":0.93,\"evidence\":null,\"paragraph\":null,\"item\":null}"
+        },
+        "logprobs": null,
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 466,
+      "completion_tokens": 133,
+      "total_tokens": 599,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 466
+    },
+    "system_fingerprint": "bc19ba97cbe016479903222bb1578db6"
+  }
+}

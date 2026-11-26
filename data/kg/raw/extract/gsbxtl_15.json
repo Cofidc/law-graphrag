@@ -1,0 +1,50 @@
+{
+  "model": "deepseek-flash",
+  "called_at": "2026-11-26T06:23:12+00:00",
+  "prompt_hash": "50d17f1bffe0e89de81451f7d0a6e8d8d1df5727c594629a1f757bbd998f1f76",
+  "request": {
+    "model": "deepseek-flash",
+    "temperature": 0,
+    "thinking": {
+      "type": "disabled"
+    },
+    "response_format": {
+      "type": "json_object"
+    },
+    "max_tokens": 4096,
+    "messages": [
+      {
+        "role": "user",
+        "content": "你是劳动法律知识图谱的标注员。只依据下面这条法条的原文抽取，不要补充原文没有的内容。\n\n【法条】《工伤保险条例》第十五条\n【第1款】\n职工有下列情形之一的，视同工伤：\n(一)在工作时间和工作岗位，突发疾病死亡或者在48小时之内经抢救无效死亡的；\n(二)在抢险救灾等维护国家利益、公共利益活动中受到伤害的；\n(三)职工原在军队服役，因战、因公负伤致残，已取得革命伤残军人证，到用人单位后旧伤复发的。\n【第2款】\n职工有前款第(一)项、第(二)项情形的，按照本条例的有关规定享受工伤保险待遇；职工有前款第(三)项情形的，按照本条例的有关规定享受除一次性伤残补助金以外的工伤保险待遇。\n\n【要抽取的内容】\n1. concepts：这条法条主要调整的法律概念（最多 3 个），role 为 define（明确给出定义）或 main（主要规定）。\n2. situations：法条规定的适用情形（最多 6 个），写成“主体＋行为/状态”，actor 为用人单位、劳动者或其他。职工归入劳动者，机构归入其他。\n3. consequences：法条规定的法律后果（最多 4 个），写成“承担方＋动作＋对象”，bearer 为用人单位、劳动者、工伤保险基金或其他，polarity 为 positive（应当/可以）或 negative（不得/不予支持/不认定）。\n4. procedures：这条直接规定的程序环节，name 只能从以下清单选：协商、调解、劳动仲裁、终局裁决、撤销仲裁裁决、一审诉讼、二审诉讼、支付令、督促程序终结、强制执行、劳动保障监察、工伤认定、劳动能力鉴定、工伤保险待遇核定、失业登记、社会保险费征缴、社会保险争议处理\n\n【命名要求】\n概念使用规范名词短语，2～10 字；情形和后果不超过 20 字。简体、全角标点，不带“的”“等”结尾。不要单独抽取通用主体、泛化概念（用人单位、劳动者、职工、劳动合同、劳动关系、权利、义务）、数字、期限、比例。不得凭常识补写触发条件或后果。\n按类型优先复用已有规范名，只有语义相同才复用：{\"Concept\": [\"工伤保险公示\", \"工伤救治\", \"职业病危害预防\"], \"Situation\": [\"用人单位参加工伤保险\", \"用人单位和职工遵守安全生产法规\", \"职工发生工伤\"], \"Consequence\": [\"用人单位公示参保情况\", \"用人单位及时救治工伤职工\", \"用人单位和职工执行安全卫生规程\"]}\n\n编号行是定位信息，不属于原文。跳过失效款。每个条目给出 name、paragraph（原款号，从 1 开始）、item（原项号，没有则 null）、evidence（逐字摘录，须位于该款，指定项时须位于该项）和 aliases（常见别名，最多 3 个，没有就填 []）。不得修饰或改写 evidence，保持原标点。纯适用范围或施行规定可以不抽，按重要性排序。\n只输出 JSON，例如：\n{\"concepts\":[{\"name\":\"经济补偿\",\"role\":\"main\",\"paragraph\":1,\"item\":null,\"evidence\":\"经济补偿\",\"aliases\":[\"离职补偿\"]}],\"situations\":[],\"consequences\":[],\"procedures\":[]}\n\n"
+      }
+    ]
+  },
+  "response": {
+    "id": "6d970910-3098-464f-9fa3-53c969f313ec",
+    "object": "chat.completion",
+    "created": 1795674190,
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"concepts\":[{\"name\":\"视同工伤\",\"role\":\"define\",\"paragraph\":1,\"item\":null,\"evidence\":\"职工有下列情形之一的，视同工伤：\",\"aliases\":[\"视为工伤\"]},{\"name\":\"工伤保险待遇\",\"role\":\"main\",\"paragraph\":2,\"item\":null,\"evidence\":\"按照本条例的有关规定享受工伤保险待遇\",\"aliases\":[]}],\"situations\":[{\"name\":\"职工突发疾病死亡\",\"actor\":\"劳动者\",\"paragraph\":1,\"item\":1,\"evidence\":\"在工作时间和工作岗位，突发疾病死亡\",\"aliases\":[]},{\"name\":\"职工48小时内抢救无效死亡\",\"actor\":\"劳动者\",\"paragraph\":1,\"item\":1,\"evidence\":\"在48小时之内经抢救无效死亡\",\"aliases\":[]},{\"name\":\"职工抢险救灾受伤\",\"actor\":\"劳动者\",\"paragraph\":1,\"item\":2,\"evidence\":\"在抢险救灾等维护国家利益、公共利益活动中受到伤害\",\"aliases\":[]},{\"name\":\"伤残军人旧伤复发\",\"actor\":\"劳动者\",\"paragraph\":1,\"item\":3,\"evidence\":\"职工原在军队服役，因战、因公负伤致残，已取得革命伤残军人证，到用人单位后旧伤复发\",\"aliases\":[]}],\"consequences\":[{\"name\":\"劳动者享受工伤保险待遇\",\"bearer\":\"劳动者\",\"paragraph\":2,\"item\":null,\"evidence\":\"按照本条例的有关规定享受工伤保险待遇\",\"polarity\":\"positive\",\"aliases\":[]},{\"name\":\"劳动者享受除一次性伤残补助金外待遇\",\"bearer\":\"劳动者\",\"paragraph\":2,\"item\":null,\"evidence\":\"按照本条例的有关规定享受除一次性伤残补助金以外的工伤保险待遇\",\"polarity\":\"positive\",\"aliases\":[]}],\"procedures\":[]}"
+        },
+        "logprobs": null,
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 732,
+      "completion_tokens": 347,
+      "total_tokens": 1079,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 732
+    },
+    "system_fingerprint": "bc19ba97cbe016479903222bb1578db6"
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "model": "deepseek-flash",
+  "called_at": "2026-11-26T06:26:32+00:00",
+  "prompt_hash": "0b9c776fff7216345fd3412404d99c3eaf099ad8903430e1442adc0ca75a8789",
+  "request": {
+    "model": "deepseek-flash",
+    "temperature": 0,
+    "thinking": {
+      "type": "disabled"
+    },
+    "response_format": {
+      "type": "json_object"
+    },
+    "max_tokens": 1024,
+    "messages": [
+      {
+        "role": "user",
+        "content": "你是劳动法律知识图谱标注员。判断同一种节点类型中的两个规范名是否表示同一个法律含义，在检索中互换后不会改变适用范围、触发条件、行为主体或承担方。上下位概念、部分重合、主客体颠倒和不同待遇项目都判 no。存在歧义判 no。\n\n类型：Concept\nA：生育医疗费用\nB：计划生育的医疗费用\n\n只输出 JSON，例如 {\"decision\":\"no\",\"reason\":\"两者适用人群不同\"}。\n\n"
+      }
+    ]
+  },
+  "response": {
+    "id": "58737f72-0176-49f7-a20c-5a6dc08298c0",
+    "object": "chat.completion",
+    "created": 1795674391,
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"decision\":\"no\",\"reason\":\"生育医疗费用与计划生育的医疗费用是并列的不同待遇项目，前者针对生育分娩相关医疗支出，后者针对计划生育手术等支出，适用范围不同\"}"
+        },
+        "logprobs": null,
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 128,
+      "completion_tokens": 39,
+      "total_tokens": 167,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 128
+    },
+    "system_fingerprint": "bc19ba97cbe016479903222bb1578db6"
+  }
+}

@@ -1,0 +1,205 @@
+{"id": "Concept:一次性伤残补助金", "label": "Concept", "name": "一次性伤残补助金", "source_articles": ["gsbxtl:36"], "aliases": []}
+{"id": "Concept:一次性工伤医疗补助金", "label": "Concept", "name": "一次性工伤医疗补助金", "source_articles": ["gsbxtl:36"], "aliases": []}
+{"id": "Concept:不予受理", "label": "Concept", "name": "不予受理", "source_articles": ["jieshi1:7", "jieshi1:9"], "aliases": []}
+{"id": "Concept:个人缴费", "label": "Concept", "name": "个人缴费", "source_articles": ["shbxf:20"], "aliases": []}
+{"id": "Concept:主体不适格", "label": "Concept", "name": "主体不适格", "source_articles": ["jieshi1:7"], "aliases": []}
+{"id": "Concept:举证责任", "label": "Concept", "name": "举证责任", "source_articles": ["jieshi1:44"], "aliases": ["证明责任"]}
+{"id": "Concept:书面劳动合同", "label": "Concept", "name": "书面劳动合同", "source_articles": ["jieshi2:3"], "aliases": []}
+{"id": "Concept:仲裁规则", "label": "Concept", "name": "仲裁规则", "source_articles": ["ldzytjzcf:18"], "aliases": []}
+{"id": "Concept:伤残津贴", "label": "Concept", "name": "伤残津贴", "source_articles": ["gsbxtl:36"], "aliases": []}
+{"id": "Concept:关联关系", "label": "Concept", "name": "关联关系", "source_articles": ["jieshi2:3"], "aliases": ["关联单位"]}
+{"id": "Concept:劳务派遣", "label": "Concept", "name": "劳务派遣", "source_articles": ["ldhtf:92", "ldhtf_ssl:29", "ldhtf_ssl:35"], "aliases": ["人力公司派遣", "劳务派遣业务", "外包派遣", "派遣", "派遣用工"]}
+{"id": "Concept:劳动争议", "label": "Concept", "name": "劳动争议", "source_articles": ["jieshi1:44", "ldf:78", "ldzytjzcf:1", "ldzytjzcf:52"], "aliases": []}
+{"id": "Concept:劳动争议仲裁委员会", "label": "Concept", "name": "劳动争议仲裁委员会", "source_articles": ["ldzytjzcf:49"], "aliases": []}
+{"id": "Concept:劳动争议仲裁工作指导", "label": "Concept", "name": "劳动争议仲裁工作指导", "source_articles": ["ldzytjzcf:18"], "aliases": []}
+{"id": "Concept:劳动争议调解组织", "label": "Concept", "name": "劳动争议调解组织", "source_articles": ["ldzytjzcf:11"], "aliases": []}
+{"id": "Concept:劳动合同无效", "label": "Concept", "name": "劳动合同无效", "source_articles": ["ldhtf:26"], "aliases": ["劳动合同部分无效"]}
+{"id": "Concept:劳动合同无效确认", "label": "Concept", "name": "劳动合同无效确认", "source_articles": ["ldhtf:26"], "aliases": ["无效劳动合同确认"], "definition_articles": ["ldhtf:26"], "definition_article": "ldhtf:26"}
+{"id": "Concept:劳动报酬结算支付周期", "label": "Concept", "name": "劳动报酬结算支付周期", "source_articles": ["ldhtf:72"], "aliases": ["工资支付周期"]}
+{"id": "Concept:劳动能力鉴定", "label": "Concept", "name": "劳动能力鉴定", "source_articles": ["gsbxtl:29", "gsbxtl:32", "shbxf:36"], "aliases": ["再次鉴定", "复查鉴定"]}
+{"id": "Concept:劳动规章制度", "label": "Concept", "name": "劳动规章制度", "source_articles": ["ldhtf:4"], "aliases": ["规章制度"]}
+{"id": "Concept:协议撤销", "label": "Concept", "name": "协议撤销", "source_articles": ["jieshi1:35"], "aliases": ["撤销协议"]}
+{"id": "Concept:协议效力认定", "label": "Concept", "name": "协议效力认定", "source_articles": ["jieshi1:35"], "aliases": ["协议有效"]}
+{"id": "Concept:在职期间竞业限制", "label": "Concept", "name": "在职期间竞业限制", "source_articles": ["jieshi2:14"], "aliases": []}
+{"id": "Concept:失业保险", "label": "Concept", "name": "失业保险", "source_articles": ["shbxf:44"], "aliases": []}
+{"id": "Concept:失业保险费", "label": "Concept", "name": "失业保险费", "source_articles": ["shbxf:44"], "aliases": []}
+{"id": "Concept:就业歧视", "label": "Concept", "name": "就业歧视", "source_articles": ["ldf:12"], "aliases": ["反就业歧视", "就业歧视禁止"]}
+{"id": "Concept:工会支持帮助", "label": "Concept", "name": "工会支持帮助", "source_articles": ["ldf:30"], "aliases": ["工会支持起诉"]}
+{"id": "Concept:工会监督", "label": "Concept", "name": "工会监督", "source_articles": ["ldf:30"], "aliases": ["工会意见权"]}
+{"id": "Concept:工伤保险公示", "label": "Concept", "name": "工伤保险公示", "source_articles": ["gsbxtl:4"], "aliases": []}
+{"id": "Concept:工伤保险待遇", "label": "Concept", "name": "工伤保险待遇", "source_articles": ["gsbxtl:15", "jieshi2:1", "shbxf:36"], "aliases": ["工伤待遇", "工伤赔偿"]}
+{"id": "Concept:工伤救治", "label": "Concept", "name": "工伤救治", "source_articles": ["gsbxtl:4"], "aliases": []}
+{"id": "Concept:工伤认定", "label": "Concept", "name": "工伤认定", "source_articles": ["shbxf:36"], "aliases": []}
+{"id": "Concept:平等协商确定", "label": "Concept", "name": "平等协商确定", "source_articles": ["ldhtf:4"], "aliases": []}
+{"id": "Concept:扣押劳动者档案", "label": "Concept", "name": "扣押劳动者档案", "source_articles": ["ldhtf:84"], "aliases": ["扣押档案物品"]}
+{"id": "Concept:扣押劳动者证件", "label": "Concept", "name": "扣押劳动者证件", "source_articles": ["ldhtf:84"], "aliases": ["扣押身份证"]}
+{"id": "Concept:挂靠经营", "label": "Concept", "name": "挂靠经营", "source_articles": ["jieshi2:2"], "aliases": []}
+{"id": "Concept:撤销仲裁裁决", "label": "Concept", "name": "撤销仲裁裁决", "source_articles": ["ldzytjzcf:49"], "aliases": ["撤销裁决"]}
+{"id": "Concept:收取财物", "label": "Concept", "name": "收取财物", "source_articles": ["ldhtf:84"], "aliases": ["违法收取财物"]}
+{"id": "Concept:政府补贴", "label": "Concept", "name": "政府补贴", "source_articles": ["shbxf:20"], "aliases": []}
+{"id": "Concept:最低小时工资标准", "label": "Concept", "name": "最低小时工资标准", "source_articles": ["ldhtf:72"], "aliases": ["小时最低工资"]}
+{"id": "Concept:最低工资标准", "label": "Concept", "name": "最低工资标准", "source_articles": ["ldhtf_ssl:15", "ldhtf_ssl:27"], "aliases": ["最低工资"]}
+{"id": "Concept:未成年工健康检查", "label": "Concept", "name": "未成年工健康检查", "source_articles": ["ldf:65"], "aliases": ["未成年工定期健康检查"]}
+{"id": "Concept:生育医疗费用", "label": "Concept", "name": "生育医疗费用", "source_articles": ["shbxf:55"], "aliases": ["生育医疗费", "生育的医疗费用"], "definition_articles": ["shbxf:55"], "definition_article": "shbxf:55"}
+{"id": "Concept:用工主体责任", "label": "Concept", "name": "用工主体责任", "source_articles": ["jieshi2:1", "jieshi2:2"], "aliases": []}
+{"id": "Concept:用工管理行为", "label": "Concept", "name": "用工管理行为", "source_articles": ["jieshi2:3"], "aliases": []}
+{"id": "Concept:社会保险费征缴", "label": "Concept", "name": "社会保险费征缴", "source_articles": ["shbxf:90"], "aliases": []}
+{"id": "Concept:社会保险费缴纳约定", "label": "Concept", "name": "社会保险费缴纳约定", "source_articles": ["jieshi2:19"], "aliases": ["不缴社保承诺", "社保免缴约定"]}
+{"id": "Concept:社会保险费缴费基数", "label": "Concept", "name": "社会保险费缴费基数", "source_articles": ["shbxf:90"], "aliases": ["缴费基数"]}
+{"id": "Concept:社会保险费补偿", "label": "Concept", "name": "社会保险费补偿", "source_articles": ["jieshi2:19"], "aliases": ["社保补偿"]}
+{"id": "Concept:社会保险费费率", "label": "Concept", "name": "社会保险费费率", "source_articles": ["shbxf:90"], "aliases": ["缴费费率"]}
+{"id": "Concept:竞业限制", "label": "Concept", "name": "竞业限制", "source_articles": ["jieshi2:14"], "aliases": ["竞业禁止"]}
+{"id": "Concept:经济补偿", "label": "Concept", "name": "经济补偿", "source_articles": ["jieshi1:48", "jieshi2:14", "jieshi2:19", "ldf:28", "ldhtf_ssl:27"], "aliases": ["N", "离职补偿", "补偿金", "遣散费"]}
+{"id": "Concept:经营期限届满", "label": "Concept", "name": "经营期限届满", "source_articles": ["jieshi1:48"], "aliases": [], "definition_articles": ["jieshi1:48"], "definition_article": "jieshi1:48"}
+{"id": "Concept:职业病危害预防", "label": "Concept", "name": "职业病危害预防", "source_articles": ["gsbxtl:4"], "aliases": []}
+{"id": "Concept:视同工伤", "label": "Concept", "name": "视同工伤", "source_articles": ["gsbxtl:15"], "aliases": ["视为工伤"], "definition_articles": ["gsbxtl:15"], "definition_article": "gsbxtl:15"}
+{"id": "Concept:计划生育的医疗费用", "label": "Concept", "name": "计划生育的医疗费用", "source_articles": ["shbxf:55"], "aliases": []}
+{"id": "Concept:试用期工资", "label": "Concept", "name": "试用期工资", "source_articles": ["ldhtf_ssl:15"], "aliases": ["试用期工资标准"]}
+{"id": "Concept:调解员", "label": "Concept", "name": "调解员", "source_articles": ["ldzytjzcf:11"], "aliases": ["劳动争议调解员"], "definition_articles": ["ldzytjzcf:11"], "definition_article": "ldzytjzcf:11"}
+{"id": "Concept:辅助器具配置", "label": "Concept", "name": "辅助器具配置", "source_articles": ["gsbxtl:32"], "aliases": ["辅助器具安装"]}
+{"id": "Concept:连带赔偿责任", "label": "Concept", "name": "连带赔偿责任", "source_articles": ["ldhtf:92", "ldhtf_ssl:35"], "aliases": ["连带责任"]}
+{"id": "Concept:重新处理", "label": "Concept", "name": "重新处理", "source_articles": ["ldf:30"], "aliases": []}
+{"id": "Concept:非全日制用工", "label": "Concept", "name": "非全日制用工", "source_articles": ["ldhtf:72"], "aliases": ["非全日制"]}
+{"id": "Concept:驳回起诉", "label": "Concept", "name": "驳回起诉", "source_articles": ["jieshi1:7", "jieshi1:9"], "aliases": []}
+{"id": "Consequence:人民法院不予受理", "label": "Consequence", "name": "人民法院不予受理", "source_articles": ["jieshi1:7", "jieshi1:9"], "aliases": [], "bearer": "其他"}
+{"id": "Consequence:人民法院不予支持", "label": "Consequence", "name": "人民法院不予支持", "source_articles": ["jieshi2:14"], "aliases": [], "bearer": "其他"}
+{"id": "Consequence:人民法院依法予以支持", "label": "Consequence", "name": "人民法院依法予以支持", "source_articles": ["jieshi2:19", "jieshi2:2"], "aliases": [], "bearer": "其他"}
+{"id": "Consequence:人民法院支持撤销协议", "label": "Consequence", "name": "人民法院支持撤销协议", "source_articles": ["jieshi1:35"], "aliases": [], "bearer": "其他"}
+{"id": "Consequence:人民法院支持返还社会保险费补偿", "label": "Consequence", "name": "人民法院支持返还社会保险费补偿", "source_articles": ["jieshi2:19"], "aliases": [], "bearer": "其他"}
+{"id": "Consequence:人民法院确认劳动合同无效", "label": "Consequence", "name": "人民法院确认劳动合同无效", "source_articles": ["ldhtf:26"], "aliases": [], "bearer": "其他"}
+{"id": "Consequence:人民法院裁定撤销仲裁裁决", "label": "Consequence", "name": "人民法院裁定撤销仲裁裁决", "source_articles": ["ldzytjzcf:49"], "aliases": [], "bearer": "其他"}
+{"id": "Consequence:人民法院裁定驳回起诉", "label": "Consequence", "name": "人民法院裁定驳回起诉", "source_articles": ["jieshi1:7", "jieshi1:9"], "aliases": [], "bearer": "其他"}
+{"id": "Consequence:人民法院认定约定或承诺无效", "label": "Consequence", "name": "人民法院认定约定或承诺无效", "source_articles": ["jieshi2:19"], "aliases": ["认定承诺无效", "认定约定无效"], "bearer": "其他"}
+{"id": "Consequence:依照有关法律规定给予处罚", "label": "Consequence", "name": "依照有关法律规定给予处罚", "source_articles": ["ldhtf:84"], "aliases": [], "bearer": "其他"}
+{"id": "Consequence:劳务派遣单位和用工单位承担连带赔偿责任", "label": "Consequence", "name": "劳务派遣单位和用工单位承担连带赔偿责任", "source_articles": ["ldhtf_ssl:35"], "aliases": [], "bearer": "其他"}
+{"id": "Consequence:劳动争议仲裁机构确认劳动合同无效", "label": "Consequence", "name": "劳动争议仲裁机构确认劳动合同无效", "source_articles": ["ldhtf:26"], "aliases": [], "bearer": "其他"}
+{"id": "Consequence:劳动者享受工伤保险待遇", "label": "Consequence", "name": "劳动者享受工伤保险待遇", "source_articles": ["gsbxtl:15"], "aliases": [], "bearer": "劳动者"}
+{"id": "Consequence:劳动者享受除一次性伤残补助金外待遇", "label": "Consequence", "name": "劳动者享受除一次性伤残补助金外待遇", "source_articles": ["gsbxtl:15"], "aliases": [], "bearer": "劳动者"}
+{"id": "Consequence:劳动行政部门没收违法所得", "label": "Consequence", "name": "劳动行政部门没收违法所得", "source_articles": ["ldhtf:92"], "aliases": [], "bearer": "其他"}
+{"id": "Consequence:劳动行政部门责令停止违法行为", "label": "Consequence", "name": "劳动行政部门责令停止违法行为", "source_articles": ["ldhtf:92"], "aliases": [], "bearer": "其他"}
+{"id": "Consequence:劳动行政部门责令限期改正", "label": "Consequence", "name": "劳动行政部门责令限期改正", "source_articles": ["ldhtf:92", "ldhtf_ssl:35"], "aliases": [], "bearer": "其他"}
+{"id": "Consequence:劳动行政部门责令限期退还", "label": "Consequence", "name": "劳动行政部门责令限期退还", "source_articles": ["ldhtf:84"], "aliases": [], "bearer": "其他"}
+{"id": "Consequence:吊销劳务派遣业务经营许可证", "label": "Consequence", "name": "吊销劳务派遣业务经营许可证", "source_articles": ["ldhtf:92"], "aliases": [], "bearer": "其他"}
+{"id": "Consequence:对直接责任人员依法给予处分", "label": "Consequence", "name": "对直接责任人员依法给予处分", "source_articles": ["shbxf:90"], "aliases": [], "bearer": "其他"}
+{"id": "Consequence:工伤保险基金支付一次性伤残补助金", "label": "Consequence", "name": "工伤保险基金支付一次性伤残补助金", "source_articles": ["gsbxtl:36"], "aliases": [], "bearer": "工伤保险基金"}
+{"id": "Consequence:工伤保险基金支付辅助器具费用", "label": "Consequence", "name": "工伤保险基金支付辅助器具费用", "source_articles": ["gsbxtl:32"], "aliases": [], "bearer": "工伤保险基金"}
+{"id": "Consequence:当事人可就劳动争议事项提起诉讼", "label": "Consequence", "name": "当事人可就劳动争议事项提起诉讼", "source_articles": ["ldzytjzcf:49"], "aliases": [], "bearer": "其他"}
+{"id": "Consequence:按每人一千元以上五千元以下罚款", "label": "Consequence", "name": "按每人一千元以上五千元以下罚款", "source_articles": ["ldhtf_ssl:35"], "aliases": [], "bearer": "其他"}
+{"id": "Consequence:按每人五百元以上二千元以下罚款", "label": "Consequence", "name": "按每人五百元以上二千元以下罚款", "source_articles": ["ldhtf:84"], "aliases": [], "bearer": "其他"}
+{"id": "Consequence:有关行政部门责令追缴社会保险费", "label": "Consequence", "name": "有关行政部门责令追缴社会保险费", "source_articles": ["shbxf:90"], "aliases": [], "bearer": "其他"}
+{"id": "Consequence:有关行政部门责令退还社会保险费", "label": "Consequence", "name": "有关行政部门责令退还社会保险费", "source_articles": ["shbxf:90"], "aliases": [], "bearer": "其他"}
+{"id": "Consequence:用人单位与工会平等协商确定", "label": "Consequence", "name": "用人单位与工会平等协商确定", "source_articles": ["ldhtf:4"], "aliases": [], "bearer": "用人单位"}
+{"id": "Consequence:用人单位保障劳动者享有劳动权利", "label": "Consequence", "name": "用人单位保障劳动者享有劳动权利", "source_articles": ["ldhtf:4"], "aliases": [], "bearer": "用人单位"}
+{"id": "Consequence:用人单位公示参保情况", "label": "Consequence", "name": "用人单位公示参保情况", "source_articles": ["gsbxtl:4"], "aliases": [], "bearer": "用人单位"}
+{"id": "Consequence:用人单位公示或告知劳动者", "label": "Consequence", "name": "用人单位公示或告知劳动者", "source_articles": ["ldhtf:4"], "aliases": [], "bearer": "用人单位"}
+{"id": "Consequence:用人单位及时救治工伤职工", "label": "Consequence", "name": "用人单位及时救治工伤职工", "source_articles": ["gsbxtl:4"], "aliases": [], "bearer": "用人单位"}
+{"id": "Consequence:用人单位和职工执行安全卫生规程", "label": "Consequence", "name": "用人单位和职工执行安全卫生规程", "source_articles": ["gsbxtl:4"], "aliases": [], "bearer": "用人单位"}
+{"id": "Consequence:用人单位建立和完善劳动规章制度", "label": "Consequence", "name": "用人单位建立和完善劳动规章制度", "source_articles": ["ldhtf:4"], "aliases": [], "bearer": "用人单位"}
+{"id": "Consequence:用人单位按实际工作月数计算", "label": "Consequence", "name": "用人单位按实际工作月数计算", "source_articles": ["ldhtf_ssl:27"], "aliases": [], "bearer": "用人单位"}
+{"id": "Consequence:用人单位按最低工资标准计算", "label": "Consequence", "name": "用人单位按最低工资标准计算", "source_articles": ["ldhtf_ssl:27"], "aliases": [], "bearer": "用人单位"}
+{"id": "Consequence:用人单位按月发给伤残津贴", "label": "Consequence", "name": "用人单位按月发给伤残津贴", "source_articles": ["gsbxtl:36"], "aliases": [], "bearer": "用人单位"}
+{"id": "Consequence:用人单位支付不低于最低小时工资标准", "label": "Consequence", "name": "用人单位支付不低于最低小时工资标准", "source_articles": ["ldhtf:72"], "aliases": [], "bearer": "用人单位"}
+{"id": "Consequence:用人单位支付试用期工资不低于最低工资标准", "label": "Consequence", "name": "用人单位支付试用期工资不低于最低工资标准", "source_articles": ["ldhtf_ssl:15"], "aliases": [], "bearer": "用人单位"}
+{"id": "Consequence:用人单位结算支付周期不超过十五日", "label": "Consequence", "name": "用人单位结算支付周期不超过十五日", "source_articles": ["ldhtf:72"], "aliases": [], "bearer": "用人单位"}
+{"id": "Consequence:用人单位给予经济补偿", "label": "Consequence", "name": "用人单位给予经济补偿", "source_articles": ["ldf:28"], "aliases": [], "bearer": "用人单位"}
+{"id": "Consequence:用人单位缴纳各项社会保险费", "label": "Consequence", "name": "用人单位缴纳各项社会保险费", "source_articles": ["gsbxtl:36"], "aliases": [], "bearer": "用人单位"}
+{"id": "Consequence:用人单位补足伤残津贴差额", "label": "Consequence", "name": "用人单位补足伤残津贴差额", "source_articles": ["gsbxtl:36"], "aliases": [], "bearer": "用人单位"}
+{"id": "Consequence:用人单位负举证责任", "label": "Consequence", "name": "用人单位负举证责任", "source_articles": ["jieshi1:44"], "aliases": [], "bearer": "用人单位"}
+{"id": "Consequence:被挂靠单位承担工伤保险待遇", "label": "Consequence", "name": "被挂靠单位承担工伤保险待遇", "source_articles": ["jieshi2:2"], "aliases": [], "bearer": "用人单位"}
+{"id": "Consequence:被挂靠单位承担用工主体责任", "label": "Consequence", "name": "被挂靠单位承担用工主体责任", "source_articles": ["jieshi2:2"], "aliases": [], "bearer": "用人单位"}
+{"id": "Consequence:被挂靠单位支付劳动报酬", "label": "Consequence", "name": "被挂靠单位支付劳动报酬", "source_articles": ["jieshi2:2"], "aliases": [], "bearer": "用人单位"}
+{"id": "Consequence:认定协议有效", "label": "Consequence", "name": "认定协议有效", "source_articles": ["jieshi1:35"], "aliases": [], "bearer": "其他"}
+{"label": "Procedure", "id": "Procedure:一审诉讼", "name": "一审诉讼", "aliases": [], "source_articles": ["jieshi1:13", "jieshi1:7", "jieshi1:9", "ldzytjzcf:29", "ldzytjzcf:43", "ldzytjzcf:48", "ldzytjzcf:49", "ldzytjzcf:50", "msssf:171", "msssf:235"]}
+{"label": "Procedure", "id": "Procedure:二审诉讼", "name": "二审诉讼", "aliases": [], "source_articles": ["msssf:171"]}
+{"label": "Procedure", "id": "Procedure:劳动仲裁", "name": "劳动仲裁", "aliases": [], "source_articles": ["jieshi1:1", "jieshi1:13", "jieshi1:7", "jieshi1:9", "ldf:30", "ldf:79", "ldhtf:26", "ldhtf:85", "ldzytjzcf:2", "ldzytjzcf:29", "ldzytjzcf:4", "ldzytjzcf:43", "ldzytjzcf:47", "ldzytjzcf:5", "ldzytjzcf:50", "ldzytjzcf:51", "ldzytjzcf:9"]}
+{"label": "Procedure", "id": "Procedure:劳动保障监察", "name": "劳动保障监察", "aliases": [], "source_articles": ["jieshi1:1", "ldhtf:84", "ldhtf:85", "ldhtf:92", "ldzytjzcf:2", "ldzytjzcf:5", "ldzytjzcf:9"]}
+{"label": "Procedure", "id": "Procedure:劳动能力鉴定", "name": "劳动能力鉴定", "aliases": ["再次鉴定", "复查鉴定"], "source_articles": ["gsbxtl:20", "gsbxtl:21", "gsbxtl:22", "gsbxtl:29", "gsbxtl:32", "gsbxtl:35", "gsbxtl:36", "shbxf:36"]}
+{"label": "Procedure", "id": "Procedure:协商", "name": "协商", "aliases": [], "source_articles": ["ldf:79", "ldhtf:4", "ldzytjzcf:4", "ldzytjzcf:5"]}
+{"label": "Procedure", "id": "Procedure:失业登记", "name": "失业登记", "aliases": [], "source_articles": ["shbxf:50"]}
+{"label": "Procedure", "id": "Procedure:工伤保险待遇核定", "name": "工伤保险待遇核定", "aliases": [], "source_articles": ["gsbxtl:22", "gsbxtl:35"]}
+{"label": "Procedure", "id": "Procedure:工伤认定", "name": "工伤认定", "aliases": [], "source_articles": ["gsbxtl:20", "gsbxtl:21", "shbxf:36"]}
+{"label": "Procedure", "id": "Procedure:强制执行", "name": "强制执行", "aliases": [], "source_articles": ["ldzytjzcf:51", "msssf:235"]}
+{"label": "Procedure", "id": "Procedure:撤销仲裁裁决", "name": "撤销仲裁裁决", "aliases": [], "source_articles": ["ldzytjzcf:49"]}
+{"label": "Procedure", "id": "Procedure:支付令", "name": "支付令", "aliases": [], "source_articles": ["jieshi1:13", "ldzytjzcf:16", "msssf:228"]}
+{"label": "Procedure", "id": "Procedure:督促程序终结", "name": "督促程序终结", "aliases": [], "source_articles": ["jieshi1:13", "msssf:228"]}
+{"label": "Procedure", "id": "Procedure:社会保险争议处理", "name": "社会保险争议处理", "aliases": [], "source_articles": ["shbxf:83"]}
+{"label": "Procedure", "id": "Procedure:社会保险费征缴", "name": "社会保险费征缴", "aliases": [], "source_articles": ["shbxf:44", "shbxf:63", "shbxf:90"]}
+{"label": "Procedure", "id": "Procedure:终局裁决", "name": "终局裁决", "aliases": [], "source_articles": ["ldzytjzcf:47", "ldzytjzcf:48", "ldzytjzcf:49"]}
+{"label": "Procedure", "id": "Procedure:调解", "name": "调解", "aliases": [], "source_articles": ["ldzytjzcf:16", "ldzytjzcf:4", "ldzytjzcf:5"]}
+{"id": "Situation:事业单位聘用制工作人员发生劳动争议", "label": "Situation", "name": "事业单位聘用制工作人员发生劳动争议", "source_articles": ["ldzytjzcf:52"], "aliases": [], "actor": "劳动者"}
+{"id": "Situation:仲裁事项不属于法院受理范围", "label": "Situation", "name": "仲裁事项不属于法院受理范围", "source_articles": ["jieshi1:9"], "aliases": [], "actor": "其他"}
+{"id": "Situation:仲裁机构以主体不适格不予受理", "label": "Situation", "name": "仲裁机构以主体不适格不予受理", "source_articles": ["jieshi1:7"], "aliases": [], "actor": "其他"}
+{"id": "Situation:伤残军人旧伤复发", "label": "Situation", "name": "伤残军人旧伤复发", "source_articles": ["gsbxtl:15"], "aliases": [], "actor": "劳动者"}
+{"id": "Situation:关联单位交替或同时用工", "label": "Situation", "name": "关联单位交替或同时用工", "source_articles": ["jieshi2:3"], "aliases": [], "actor": "用人单位"}
+{"id": "Situation:劳务派遣单位违反劳务派遣规定", "label": "Situation", "name": "劳务派遣单位违反劳务派遣规定", "source_articles": ["ldhtf:92"], "aliases": [], "actor": "其他"}
+{"id": "Situation:劳动合同不能继续履行", "label": "Situation", "name": "劳动合同不能继续履行", "source_articles": ["jieshi1:48"], "aliases": [], "actor": "用人单位"}
+{"id": "Situation:劳动合同违反强制性规定", "label": "Situation", "name": "劳动合同违反强制性规定", "source_articles": ["ldhtf:26"], "aliases": [], "actor": "其他"}
+{"id": "Situation:劳动者以欺诈手段订立劳动合同", "label": "Situation", "name": "劳动者以欺诈手段订立劳动合同", "source_articles": ["ldhtf:26"], "aliases": [], "actor": "劳动者"}
+{"id": "Situation:劳动者向用人单位承诺无需缴纳社会保险费", "label": "Situation", "name": "劳动者向用人单位承诺无需缴纳社会保险费", "source_articles": ["jieshi2:19"], "aliases": [], "actor": "劳动者"}
+{"id": "Situation:劳动者在试用期", "label": "Situation", "name": "劳动者在试用期", "source_articles": ["ldhtf_ssl:15"], "aliases": [], "actor": "劳动者"}
+{"id": "Situation:劳动者工作不满12个月", "label": "Situation", "name": "劳动者工作不满12个月", "source_articles": ["ldhtf_ssl:27"], "aliases": [], "actor": "劳动者"}
+{"id": "Situation:劳动者平均工资低于最低工资标准", "label": "Situation", "name": "劳动者平均工资低于最低工资标准", "source_articles": ["ldhtf_ssl:27"], "aliases": [], "actor": "劳动者"}
+{"id": "Situation:劳动者申请仲裁", "label": "Situation", "name": "劳动者申请仲裁", "source_articles": ["ldf:30"], "aliases": [], "actor": "劳动者"}
+{"id": "Situation:劳动者认为规章制度不适当", "label": "Situation", "name": "劳动者认为规章制度不适当", "source_articles": ["ldhtf:4"], "aliases": [], "actor": "劳动者"}
+{"id": "Situation:劳动者请求关联单位共同担责", "label": "Situation", "name": "劳动者请求关联单位共同担责", "source_articles": ["jieshi2:3"], "aliases": [], "actor": "劳动者"}
+{"id": "Situation:劳动者请求按劳动合同确认劳动关系", "label": "Situation", "name": "劳动者请求按劳动合同确认劳动关系", "source_articles": ["jieshi2:3"], "aliases": [], "actor": "劳动者"}
+{"id": "Situation:劳动者请求支付经济补偿", "label": "Situation", "name": "劳动者请求支付经济补偿", "source_articles": ["jieshi1:48", "jieshi2:19"], "aliases": [], "actor": "劳动者"}
+{"id": "Situation:劳动者请求确认劳动关系", "label": "Situation", "name": "劳动者请求确认劳动关系", "source_articles": ["jieshi2:3"], "aliases": [], "actor": "劳动者"}
+{"id": "Situation:劳动者请求确认承包人承担主体责任", "label": "Situation", "name": "劳动者请求确认承包人承担主体责任", "source_articles": ["jieshi2:1"], "aliases": [], "actor": "劳动者"}
+{"id": "Situation:劳动者请求确认竞业限制条款无效", "label": "Situation", "name": "劳动者请求确认竞业限制条款无效", "source_articles": ["jieshi2:14"], "aliases": [], "actor": "劳动者"}
+{"id": "Situation:劳动者请求确认被挂靠单位担责", "label": "Situation", "name": "劳动者请求确认被挂靠单位担责", "source_articles": ["jieshi2:2"], "aliases": [], "actor": "劳动者"}
+{"id": "Situation:劳动者请求解除劳动合同", "label": "Situation", "name": "劳动者请求解除劳动合同", "source_articles": ["jieshi2:19"], "aliases": [], "actor": "劳动者"}
+{"id": "Situation:协议不存在欺诈胁迫乘人之危", "label": "Situation", "name": "协议不存在欺诈胁迫乘人之危", "source_articles": ["jieshi1:35"], "aliases": [], "actor": "其他"}
+{"id": "Situation:协议不违反强制性规定", "label": "Situation", "name": "协议不违反强制性规定", "source_articles": ["jieshi1:35"], "aliases": [], "actor": "其他"}
+{"id": "Situation:协议存在重大误解", "label": "Situation", "name": "协议存在重大误解", "source_articles": ["jieshi1:35"], "aliases": [], "actor": "其他"}
+{"id": "Situation:协议显失公平", "label": "Situation", "name": "协议显失公平", "source_articles": ["jieshi1:35"], "aliases": [], "actor": "其他"}
+{"id": "Situation:工会认为规章制度不适当", "label": "Situation", "name": "工会认为规章制度不适当", "source_articles": ["ldhtf:4"], "aliases": [], "actor": "其他"}
+{"id": "Situation:工伤职工就业需要辅助器具", "label": "Situation", "name": "工伤职工就业需要辅助器具", "source_articles": ["gsbxtl:32"], "aliases": [], "actor": "劳动者"}
+{"id": "Situation:工伤职工日常生活需要辅助器具", "label": "Situation", "name": "工伤职工日常生活需要辅助器具", "source_articles": ["gsbxtl:32"], "aliases": [], "actor": "劳动者"}
+{"id": "Situation:工伤职工本人提出解除劳动关系", "label": "Situation", "name": "工伤职工本人提出解除劳动关系", "source_articles": ["gsbxtl:36"], "aliases": [], "actor": "劳动者"}
+{"id": "Situation:已订立书面劳动合同", "label": "Situation", "name": "已订立书面劳动合同", "source_articles": ["jieshi2:3"], "aliases": [], "actor": "用人单位"}
+{"id": "Situation:当事人不服不予受理提起诉讼", "label": "Situation", "name": "当事人不服不予受理提起诉讼", "source_articles": ["jieshi1:7"], "aliases": [], "actor": "劳动者"}
+{"id": "Situation:当事人不服依法提起诉讼", "label": "Situation", "name": "当事人不服依法提起诉讼", "source_articles": ["jieshi1:9"], "aliases": [], "actor": "劳动者"}
+{"id": "Situation:当事人请求撤销协议", "label": "Situation", "name": "当事人请求撤销协议", "source_articles": ["jieshi1:35"], "aliases": [], "actor": "其他"}
+{"id": "Situation:征收机构擅自更改缴费基数费率", "label": "Situation", "name": "征收机构擅自更改缴费基数费率", "source_articles": ["shbxf:90"], "aliases": [], "actor": "其他"}
+{"id": "Situation:承包人转包分包给无资格组织个人", "label": "Situation", "name": "承包人转包分包给无资格组织个人", "source_articles": ["jieshi2:1"], "aliases": [], "actor": "用人单位"}
+{"id": "Situation:无资格组织个人招用劳动者", "label": "Situation", "name": "无资格组织个人招用劳动者", "source_articles": ["jieshi2:1", "jieshi2:2"], "aliases": [], "actor": "其他"}
+{"id": "Situation:无资格组织个人挂靠经营", "label": "Situation", "name": "无资格组织个人挂靠经营", "source_articles": ["jieshi2:2"], "aliases": [], "actor": "其他"}
+{"id": "Situation:未经许可擅自经营劳务派遣业务", "label": "Situation", "name": "未经许可擅自经营劳务派遣业务", "source_articles": ["ldhtf:92"], "aliases": [], "actor": "其他"}
+{"id": "Situation:未订立书面劳动合同", "label": "Situation", "name": "未订立书面劳动合同", "source_articles": ["jieshi2:3"], "aliases": [], "actor": "用人单位"}
+{"id": "Situation:用人单位与劳动者约定无需缴纳社会保险费", "label": "Situation", "name": "用人单位与劳动者约定无需缴纳社会保险费", "source_articles": ["jieshi2:19"], "aliases": [], "actor": "用人单位"}
+{"id": "Situation:用人单位以担保名义收取财物", "label": "Situation", "name": "用人单位以担保名义收取财物", "source_articles": ["ldhtf:84"], "aliases": [], "actor": "用人单位"}
+{"id": "Situation:用人单位作出开除决定", "label": "Situation", "name": "用人单位作出开除决定", "source_articles": ["jieshi1:44"], "aliases": ["用人单位作出辞退决定"], "actor": "用人单位"}
+{"id": "Situation:用人单位作出除名决定", "label": "Situation", "name": "用人单位作出除名决定", "source_articles": ["jieshi1:44"], "aliases": [], "actor": "用人单位"}
+{"id": "Situation:用人单位依法补缴社会保险费", "label": "Situation", "name": "用人单位依法补缴社会保险费", "source_articles": ["jieshi2:19"], "aliases": [], "actor": "用人单位"}
+{"id": "Situation:用人单位修改劳动规章制度", "label": "Situation", "name": "用人单位修改劳动规章制度", "source_articles": ["ldhtf:4"], "aliases": [], "actor": "用人单位"}
+{"id": "Situation:用人单位免除法定责任", "label": "Situation", "name": "用人单位免除法定责任", "source_articles": ["ldhtf:26"], "aliases": [], "actor": "用人单位"}
+{"id": "Situation:用人单位公示规章制度", "label": "Situation", "name": "用人单位公示规章制度", "source_articles": ["ldhtf:4"], "aliases": [], "actor": "用人单位"}
+{"id": "Situation:用人单位决定重大事项", "label": "Situation", "name": "用人单位决定重大事项", "source_articles": ["ldhtf:4"], "aliases": [], "actor": "用人单位"}
+{"id": "Situation:用人单位减少劳动报酬", "label": "Situation", "name": "用人单位减少劳动报酬", "source_articles": ["jieshi1:44"], "aliases": [], "actor": "用人单位"}
+{"id": "Situation:用人单位制定劳动规章制度", "label": "Situation", "name": "用人单位制定劳动规章制度", "source_articles": ["ldhtf:4"], "aliases": [], "actor": "用人单位"}
+{"id": "Situation:用人单位参加工伤保险", "label": "Situation", "name": "用人单位参加工伤保险", "source_articles": ["gsbxtl:4"], "aliases": [], "actor": "用人单位"}
+{"id": "Situation:用人单位和职工遵守安全生产法规", "label": "Situation", "name": "用人单位和职工遵守安全生产法规", "source_articles": ["gsbxtl:4"], "aliases": [], "actor": "用人单位"}
+{"id": "Situation:用人单位对未成年工定期健康检查", "label": "Situation", "name": "用人单位对未成年工定期健康检查", "source_articles": ["ldf:65"], "aliases": [], "actor": "用人单位"}
+{"id": "Situation:用人单位扣押劳动者档案物品", "label": "Situation", "name": "用人单位扣押劳动者档案物品", "source_articles": ["ldhtf:84"], "aliases": [], "actor": "用人单位"}
+{"id": "Situation:用人单位扣押劳动者证件", "label": "Situation", "name": "用人单位扣押劳动者证件", "source_articles": ["ldhtf:84"], "aliases": [], "actor": "用人单位"}
+{"id": "Situation:用人单位未依法缴纳社会保险费", "label": "Situation", "name": "用人单位未依法缴纳社会保险费", "source_articles": ["jieshi2:19"], "aliases": [], "actor": "用人单位"}
+{"id": "Situation:用人单位经营期限届满不再继续经营", "label": "Situation", "name": "用人单位经营期限届满不再继续经营", "source_articles": ["jieshi1:48"], "aliases": [], "actor": "用人单位"}
+{"id": "Situation:用人单位解除劳动合同", "label": "Situation", "name": "用人单位解除劳动合同", "source_articles": ["jieshi1:44", "ldf:28", "ldf:30"], "aliases": [], "actor": "用人单位"}
+{"id": "Situation:用人单位计算劳动者工作年限", "label": "Situation", "name": "用人单位计算劳动者工作年限", "source_articles": ["jieshi1:44"], "aliases": [], "actor": "用人单位"}
+{"id": "Situation:用人单位违反法律法规或劳动合同", "label": "Situation", "name": "用人单位违反法律法规或劳动合同", "source_articles": ["ldf:30"], "aliases": [], "actor": "用人单位"}
+{"id": "Situation:用人单位采用非全日制用工", "label": "Situation", "name": "用人单位采用非全日制用工", "source_articles": ["ldhtf:72"], "aliases": [], "actor": "用人单位"}
+{"id": "Situation:用人单位难以安排工作", "label": "Situation", "name": "用人单位难以安排工作", "source_articles": ["gsbxtl:36"], "aliases": [], "actor": "用人单位"}
+{"id": "Situation:用工单位给被派遣劳动者造成损害", "label": "Situation", "name": "用工单位给被派遣劳动者造成损害", "source_articles": ["ldhtf:92", "ldhtf_ssl:35"], "aliases": [], "actor": "其他"}
+{"id": "Situation:用工单位违反劳务派遣规定", "label": "Situation", "name": "用工单位违反劳务派遣规定", "source_articles": ["ldhtf:92", "ldhtf_ssl:29", "ldhtf_ssl:35"], "aliases": [], "actor": "其他"}
+{"id": "Situation:经审查确属主体不适格", "label": "Situation", "name": "经审查确属主体不适格", "source_articles": ["jieshi1:7"], "aliases": [], "actor": "其他"}
+{"id": "Situation:职工48小时内抢救无效死亡", "label": "Situation", "name": "职工48小时内抢救无效死亡", "source_articles": ["gsbxtl:15"], "aliases": [], "actor": "劳动者"}
+{"id": "Situation:职工参加失业保险", "label": "Situation", "name": "职工参加失业保险", "source_articles": ["shbxf:44"], "aliases": [], "actor": "劳动者"}
+{"id": "Situation:职工发生工伤", "label": "Situation", "name": "职工发生工伤", "source_articles": ["gsbxtl:4", "shbxf:36"], "aliases": ["职工因工作原因受到事故伤害"], "actor": "劳动者"}
+{"id": "Situation:职工因工致残被鉴定为五级伤残", "label": "Situation", "name": "职工因工致残被鉴定为五级伤残", "source_articles": ["gsbxtl:36"], "aliases": [], "actor": "劳动者"}
+{"id": "Situation:职工因工致残被鉴定为六级伤残", "label": "Situation", "name": "职工因工致残被鉴定为六级伤残", "source_articles": ["gsbxtl:36"], "aliases": [], "actor": "劳动者"}
+{"id": "Situation:职工患职业病", "label": "Situation", "name": "职工患职业病", "source_articles": ["shbxf:36"], "aliases": [], "actor": "劳动者"}
+{"id": "Situation:职工抢险救灾受伤", "label": "Situation", "name": "职工抢险救灾受伤", "source_articles": ["gsbxtl:15"], "aliases": [], "actor": "劳动者"}
+{"id": "Situation:职工突发疾病死亡", "label": "Situation", "name": "职工突发疾病死亡", "source_articles": ["gsbxtl:15"], "aliases": [], "actor": "劳动者"}
+{"id": "Situation:职工经劳动能力鉴定丧失劳动能力", "label": "Situation", "name": "职工经劳动能力鉴定丧失劳动能力", "source_articles": ["shbxf:36"], "aliases": [], "actor": "劳动者"}
+{"id": "Situation:职工经工伤认定", "label": "Situation", "name": "职工经工伤认定", "source_articles": ["shbxf:36"], "aliases": [], "actor": "劳动者"}

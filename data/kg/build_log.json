@@ -1,0 +1,2338 @@
+{
+  "schema": "0.1",
+  "mode": "pilot",
+  "status": "complete",
+  "built_at": "2026-11-26T06:29:18+00:00",
+  "model": "deepseek-flash",
+  "temperature": 0,
+  "thinking": "disabled",
+  "model_registry": {
+    "available": [
+      "deepseek-flash",
+      "deepseek-v4-pro"
+    ],
+    "checked_at": "2026-11-26T06:26:26+00:00"
+  },
+  "pilot_seed": 42,
+  "source_article_count": 40,
+  "candidate_corpus_article_count": 537,
+  "nodes": {
+    "Law": 0,
+    "Article": 0,
+    "Concept": 63,
+    "Situation": 77,
+    "Consequence": 48,
+    "Procedure": 17
+  },
+  "edges": {
+    "CONTAINS": 0,
+    "CITES": 0,
+    "REPEALS": 1,
+    "ELABORATES": 2,
+    "ABOUT": 82,
+    "APPLIES_WHEN": 86,
+    "PROVIDES": 53,
+    "GOVERNS": 19,
+    "NEXT_STEP": 17
+  },
+  "discarded_counts": {
+    "invalid_name": 6,
+    "invalid_polarity": 9,
+    "evidence_not_verbatim": 2,
+    "invalid_aliases": 3,
+    "invalid_item": 6
+  },
+  "discarded": [
+    {
+      "article": "jieshi1:35",
+      "bucket": "concepts",
+      "reason": "invalid_name",
+      "term": {
+        "name": "解除或者终止劳动合同协议",
+        "role": "main",
+        "paragraph": 1,
+        "item": null,
+        "evidence": "劳动者与用人单位就解除或者终止劳动合同办理相关手续、支付工资报酬、加班费、经济补偿或者赔偿金等达成的协议",
+        "aliases": [
+          "离职协议",
+          "解除劳动合同协议"
+        ]
+      }
+    },
+    {
+      "article": "jieshi1:35",
+      "bucket": "situations",
+      "reason": "invalid_name",
+      "term": {
+        "name": "劳动者与用人单位达成解除或者终止劳动合同协议",
+        "actor": "劳动者",
+        "paragraph": 1,
+        "item": null,
+        "evidence": "劳动者与用人单位就解除或者终止劳动合同办理相关手续、支付工资报酬、加班费、经济补偿或者赔偿金等达成的协议",
+        "aliases": []
+      }
+    },
+    {
+      "article": "jieshi1:48",
+      "bucket": "consequences",
+      "reason": "invalid_polarity",
+      "term": {
+        "name": "人民法院支持支付经济补偿",
+        "bearer": "其他",
+        "paragraph": 1,
+        "item": null,
+        "evidence": "人民法院应予支持",
+        "aliases": []
+      }
+    },
+    {
+      "article": "jieshi2:1",
+      "bucket": "consequences",
+      "reason": "invalid_polarity",
+      "term": {
+        "name": "承包人承担支付劳动报酬责任",
+        "bearer": "用人单位",
+        "paragraph": 1,
+        "item": null,
+        "evidence": "承担支付劳动报酬",
+        "aliases": []
+      }
+    },
+    {
+      "article": "jieshi2:1",
+      "bucket": "consequences",
+      "reason": "invalid_polarity",
+      "term": {
+        "name": "承包人承担工伤保险待遇责任",
+        "bearer": "用人单位",
+        "paragraph": 1,
+        "item": null,
+        "evidence": "认定工伤后的工伤保险待遇等责任的",
+        "aliases": []
+      }
+    },
+    {
+      "article": "jieshi2:1",
+      "bucket": "consequences",
+      "reason": "invalid_polarity",
+      "term": {
+        "name": "人民法院支持劳动者请求",
+        "bearer": "其他",
+        "paragraph": 1,
+        "item": null,
+        "evidence": "人民法院依法予以支持",
+        "aliases": []
+      }
+    },
+    {
+      "article": "jieshi2:3",
+      "bucket": "consequences",
+      "reason": "invalid_polarity",
+      "term": {
+        "name": "人民法院依法予以支持",
+        "bearer": "其他",
+        "paragraph": 1,
+        "item": 1,
+        "evidence": "人民法院依法予以支持",
+        "aliases": []
+      }
+    },
+    {
+      "article": "jieshi2:3",
+      "bucket": "consequences",
+      "reason": "invalid_polarity",
+      "term": {
+        "name": "人民法院依法予以支持",
+        "bearer": "其他",
+        "paragraph": 2,
+        "item": null,
+        "evidence": "人民法院依法予以支持",
+        "aliases": []
+      }
+    },
+    {
+      "article": "jieshi2:14",
+      "bucket": "situations",
+      "reason": "invalid_name",
+      "term": {
+        "name": "用人单位与负有保密义务人员约定在职竞业限制",
+        "actor": "用人单位",
+        "paragraph": 1,
+        "item": null,
+        "evidence": "用人单位与高级管理人员、高级技术人员和其他负有保密义务的人员约定在职期间竞业限制条款",
+        "aliases": []
+      }
+    },
+    {
+      "article": "ldf:30",
+      "bucket": "situations",
+      "reason": "evidence_not_verbatim",
+      "term": {
+        "name": "劳动者提起诉讼",
+        "actor": "劳动者",
+        "paragraph": 1,
+        "item": null,
+        "evidence": "劳动者提起诉讼",
+        "aliases": []
+      }
+    },
+    {
+      "article": "ldf:30",
+      "bucket": "consequences",
+      "reason": "invalid_aliases",
+      "term": {
+        "name": "工会提出意见",
+        "bearer": "其他",
+        "paragraph": 1,
+        "item": null,
+        "evidence": "有权提出意见",
+        "polarity": "positive"
+      }
+    },
+    {
+      "article": "ldf:30",
+      "bucket": "consequences",
+      "reason": "invalid_aliases",
+      "term": {
+        "name": "工会要求重新处理",
+        "bearer": "其他",
+        "paragraph": 1,
+        "item": null,
+        "evidence": "工会有权要求重新处理",
+        "polarity": "positive"
+      }
+    },
+    {
+      "article": "ldf:30",
+      "bucket": "consequences",
+      "reason": "invalid_aliases",
+      "term": {
+        "name": "工会给予支持和帮助",
+        "bearer": "其他",
+        "paragraph": 1,
+        "item": null,
+        "evidence": "工会应当依法给予支持和帮助",
+        "polarity": "positive"
+      }
+    },
+    {
+      "article": "ldf:30",
+      "bucket": "procedures",
+      "reason": "evidence_not_verbatim",
+      "term": {
+        "name": "一审诉讼",
+        "paragraph": 1,
+        "item": null,
+        "evidence": "劳动者提起诉讼",
+        "aliases": []
+      }
+    },
+    {
+      "article": "ldhtf:4",
+      "bucket": "concepts",
+      "reason": "invalid_name",
+      "term": {
+        "name": "直接涉及劳动者切身利益",
+        "role": "define",
+        "paragraph": 2,
+        "item": null,
+        "evidence": "直接涉及劳动者切身利益的规章制度或者重大事项",
+        "aliases": []
+      }
+    },
+    {
+      "article": "ldhtf_ssl:15",
+      "bucket": "consequences",
+      "reason": "invalid_name",
+      "term": {
+        "name": "用人单位支付试用期工资不低于约定工资80%",
+        "bearer": "用人单位",
+        "polarity": "negative",
+        "paragraph": 1,
+        "item": null,
+        "evidence": "不得低于劳动合同约定工资的80%",
+        "aliases": []
+      }
+    },
+    {
+      "article": "ldzytjzcf:49",
+      "bucket": "situations",
+      "reason": "invalid_item",
+      "term": {
+        "name": "用人单位有证据证明裁决适用法律错误",
+        "actor": "用人单位",
+        "paragraph": 1,
+        "item": "（一）",
+        "evidence": "适用法律、法规确有错误的",
+        "aliases": []
+      }
+    },
+    {
+      "article": "ldzytjzcf:49",
+      "bucket": "situations",
+      "reason": "invalid_item",
+      "term": {
+        "name": "劳动争议仲裁委员会无管辖权",
+        "actor": "其他",
+        "paragraph": 1,
+        "item": "（二）",
+        "evidence": "劳动争议仲裁委员会无管辖权的",
+        "aliases": []
+      }
+    },
+    {
+      "article": "ldzytjzcf:49",
+      "bucket": "situations",
+      "reason": "invalid_item",
+      "term": {
+        "name": "仲裁违反法定程序",
+        "actor": "其他",
+        "paragraph": 1,
+        "item": "（三）",
+        "evidence": "违反法定程序的",
+        "aliases": []
+      }
+    },
+    {
+      "article": "ldzytjzcf:49",
+      "bucket": "situations",
+      "reason": "invalid_item",
+      "term": {
+        "name": "裁决所根据的证据是伪造",
+        "actor": "其他",
+        "paragraph": 1,
+        "item": "（四）",
+        "evidence": "裁决所根据的证据是伪造的",
+        "aliases": []
+      }
+    },
+    {
+      "article": "ldzytjzcf:49",
+      "bucket": "situations",
+      "reason": "invalid_item",
+      "term": {
+        "name": "对方当事人隐瞒足以影响公正裁决的证据",
+        "actor": "其他",
+        "paragraph": 1,
+        "item": "（五）",
+        "evidence": "对方当事人隐瞒了足以影响公正裁决的证据的",
+        "aliases": []
+      }
+    },
+    {
+      "article": "ldzytjzcf:49",
+      "bucket": "situations",
+      "reason": "invalid_item",
+      "term": {
+        "name": "仲裁员索贿受贿徇私舞弊枉法裁决",
+        "actor": "其他",
+        "paragraph": 1,
+        "item": "（六）",
+        "evidence": "仲裁员在仲裁该案时有索贿受贿、徇私舞弊、枉法裁决行为的",
+        "aliases": []
+      }
+    },
+    {
+      "article": "shbxf:20",
+      "bucket": "concepts",
+      "reason": "invalid_name",
+      "term": {
+        "name": "新型农村社会养老保险制度",
+        "role": "main",
+        "paragraph": 1,
+        "item": null,
+        "evidence": "新型农村社会养老保险制度",
+        "aliases": [
+          "新农保制度"
+        ]
+      }
+    },
+    {
+      "article": "shbxf:36",
+      "bucket": "consequences",
+      "reason": "invalid_polarity",
+      "term": {
+        "name": "劳动者享受工伤保险待遇",
+        "bearer": "劳动者",
+        "paragraph": 1,
+        "item": null,
+        "evidence": "享受工伤保险待遇",
+        "aliases": []
+      }
+    },
+    {
+      "article": "shbxf:36",
+      "bucket": "consequences",
+      "reason": "invalid_polarity",
+      "term": {
+        "name": "劳动者享受伤残待遇",
+        "bearer": "劳动者",
+        "paragraph": 1,
+        "item": null,
+        "evidence": "享受伤残待遇",
+        "aliases": []
+      }
+    },
+    {
+      "article": "shbxf:44",
+      "bucket": "consequences",
+      "reason": "invalid_polarity",
+      "term": {
+        "name": "用人单位和职工共同缴纳失业保险费",
+        "bearer": "用人单位",
+        "paragraph": 1,
+        "item": null,
+        "evidence": "由用人单位和职工按照国家规定共同缴纳失业保险费",
+        "aliases": []
+      }
+    }
+  ],
+  "align": {
+    "threshold": 0.85,
+    "merges": [
+      {
+        "label": "Concept",
+        "from": "生育的医疗费用",
+        "to": "生育医疗费用",
+        "method": "bge-m3+DeepSeek"
+      },
+      {
+        "label": "Situation",
+        "from": "用人单位作出辞退决定",
+        "to": "用人单位作出开除决定",
+        "method": "bge-m3+DeepSeek"
+      },
+      {
+        "label": "Situation",
+        "from": "职工因工作原因受到事故伤害",
+        "to": "职工发生工伤",
+        "method": "bge-m3+DeepSeek"
+      }
+    ],
+    "decisions": [
+      {
+        "label": "Concept",
+        "left": "生育医疗费用",
+        "right": "生育的医疗费用",
+        "similarity": 0.964949,
+        "decision": "yes",
+        "reason": "两者均指生育保险待遇中的医疗费用项目，仅表述差异，法律含义、适用范围和承担方一致",
+        "failure": null
+      },
+      {
+        "label": "Consequence",
+        "left": "按每人一千元以上五千元以下罚款",
+        "right": "按每人五百元以上二千元以下罚款",
+        "similarity": 0.961704,
+        "decision": "no",
+        "reason": "罚款金额区间不同，属于不同法律后果，互换会改变处罚幅度。",
+        "failure": null
+      },
+      {
+        "label": "Situation",
+        "left": "劳务派遣单位违反劳务派遣规定",
+        "right": "用工单位违反劳务派遣规定",
+        "similarity": 0.951457,
+        "decision": "no",
+        "reason": "两者行为主体不同，分别为劳务派遣单位和用工单位，责任承担方也不同",
+        "failure": null
+      },
+      {
+        "label": "Concept",
+        "left": "劳动合同无效",
+        "right": "劳动合同无效确认",
+        "similarity": 0.950448,
+        "decision": "no",
+        "reason": "A指劳动合同因法定情形而无效的法律状态，B指对该无效状态进行确认的程序或行为，二者含义不同，互换会改变行为主体与适用场景",
+        "failure": null
+      },
+      {
+        "label": "Situation",
+        "left": "劳动者请求按劳动合同确认劳动关系",
+        "right": "劳动者请求确认劳动关系",
+        "similarity": 0.943964,
+        "decision": "no",
+        "reason": "A限定了按劳动合同确认，B未限定依据，A的适用范围更窄，互换会改变触发条件与适用范围",
+        "failure": null
+      },
+      {
+        "label": "Situation",
+        "left": "工伤职工就业需要辅助器具",
+        "right": "工伤职工日常生活需要辅助器具",
+        "similarity": 0.921722,
+        "decision": "no",
+        "reason": "两者分别对应就业场景和日常生活场景的辅助器具需求，触发条件与适用范围不同，不能互换。",
+        "failure": null
+      },
+      {
+        "label": "Situation",
+        "left": "劳动者认为规章制度不适当",
+        "right": "工会认为规章制度不适当",
+        "similarity": 0.915938,
+        "decision": "no",
+        "reason": "行为主体不同：A为劳动者，B为工会，主体不同导致提出主体和适用人群不同",
+        "failure": null
+      },
+      {
+        "label": "Situation",
+        "left": "劳动者向用人单位承诺无需缴纳社会保险费",
+        "right": "用人单位与劳动者约定无需缴纳社会保险费",
+        "similarity": 0.911622,
+        "decision": "no",
+        "reason": "行为主体不同：A是劳动者单方承诺，B是双方约定，触发条件和承担方不同",
+        "failure": null
+      },
+      {
+        "label": "Consequence",
+        "left": "人民法院确认劳动合同无效",
+        "right": "劳动争议仲裁机构确认劳动合同无效",
+        "similarity": 0.911083,
+        "decision": "no",
+        "reason": "行为主体不同：A为人民法院，B为劳动争议仲裁机构，互换会改变作出确认的主体",
+        "failure": null
+      },
+      {
+        "label": "Situation",
+        "left": "用人单位扣押劳动者档案物品",
+        "right": "用人单位扣押劳动者证件",
+        "similarity": 0.909218,
+        "decision": "no",
+        "reason": "扣押对象不同，档案物品与证件是不同标的，适用范围和触发条件不同",
+        "failure": null
+      },
+      {
+        "label": "Situation",
+        "left": "职工发生工伤",
+        "right": "职工经工伤认定",
+        "similarity": 0.908243,
+        "decision": "no",
+        "reason": "A是工伤事实发生，B是经行政认定确认工伤，触发条件与法律状态不同，互换会改变适用前提",
+        "failure": null
+      },
+      {
+        "label": "Consequence",
+        "left": "人民法院不予受理",
+        "right": "人民法院不予支持",
+        "similarity": 0.904844,
+        "decision": "no",
+        "reason": "两者法律含义不同：不予受理指法院对起诉/申请不立案受理，不予支持指法院经审理后对诉讼请求不予认可，适用阶段和法律效果不同，互换会改变适用范围。",
+        "failure": null
+      },
+      {
+        "label": "Concept",
+        "left": "最低小时工资标准",
+        "right": "最低工资标准",
+        "similarity": 0.90173,
+        "decision": "no",
+        "reason": "最低小时工资标准适用于非全日制用工，最低工资标准通常指月最低工资标准适用于全日制用工，两者适用范围和计算单位不同",
+        "failure": null
+      },
+      {
+        "label": "Concept",
+        "left": "生育的医疗费用",
+        "right": "计划生育的医疗费用",
+        "similarity": 0.89949,
+        "decision": "no",
+        "reason": "两者是并列的不同待遇项目，分别对应生育和计划生育两类医疗费用，适用范围不同",
+        "failure": null
+      },
+      {
+        "label": "Consequence",
+        "left": "有关行政部门责令追缴社会保险费",
+        "right": "有关行政部门责令退还社会保险费",
+        "similarity": 0.893494,
+        "decision": "no",
+        "reason": "追缴与退还的行为对象和承担方不同，前者要求补缴欠缴费用，后者要求返还已收费用，互换会改变法律含义。",
+        "failure": null
+      },
+      {
+        "label": "Situation",
+        "left": "用人单位作出开除决定",
+        "right": "用人单位作出辞退决定",
+        "similarity": 0.888778,
+        "decision": "yes",
+        "reason": "开除与辞退均为用人单位单方解除劳动关系的行为，在劳动法律语境下可互换，不改变行为主体、触发条件或承担方",
+        "failure": null
+      },
+      {
+        "label": "Situation",
+        "left": "职工因工致残被鉴定为五级伤残",
+        "right": "职工因工致残被鉴定为六级伤残",
+        "similarity": 0.884118,
+        "decision": "no",
+        "reason": "两者伤残等级不同，适用人群和待遇标准不同",
+        "failure": null
+      },
+      {
+        "label": "Situation",
+        "left": "职工发生工伤",
+        "right": "职工因工作原因受到事故伤害",
+        "similarity": 0.88107,
+        "decision": "yes",
+        "reason": "两者均指职工因工作遭受事故伤害的工伤情形，法律含义一致，互换不改变适用范围、触发条件、行为主体或承担方",
+        "failure": null
+      },
+      {
+        "label": "Situation",
+        "left": "劳动者请求解除劳动合同",
+        "right": "用人单位解除劳动合同",
+        "similarity": 0.879996,
+        "decision": "no",
+        "reason": "两者行为主体和解除发起方不同，A由劳动者提出，B由用人单位提出，互换会改变行为主体和适用情形",
+        "failure": null
+      },
+      {
+        "label": "Concept",
+        "left": "失业保险",
+        "right": "失业保险费",
+        "similarity": 0.877742,
+        "decision": "no",
+        "reason": "失业保险是险种/待遇制度，失业保险费是缴费义务，二者法律含义不同",
+        "failure": null
+      },
+      {
+        "label": "Concept",
+        "left": "生育医疗费用",
+        "right": "计划生育的医疗费用",
+        "similarity": 0.876722,
+        "decision": "no",
+        "reason": "生育医疗费用与计划生育的医疗费用是并列的不同待遇项目，前者针对生育分娩相关医疗支出，后者针对计划生育手术等支出，适用范围不同",
+        "failure": null
+      },
+      {
+        "label": "Concept",
+        "left": "扣押劳动者档案",
+        "right": "扣押劳动者证件",
+        "similarity": 0.874353,
+        "decision": "no",
+        "reason": "两者指向不同的扣押对象（档案与证件），属于不同行为客体，法律含义和适用范围不同",
+        "failure": null
+      },
+      {
+        "label": "Concept",
+        "left": "一次性伤残补助金",
+        "right": "一次性工伤医疗补助金",
+        "similarity": 0.867191,
+        "decision": "no",
+        "reason": "两者是不同待遇项目：一次性伤残补助金在伤残等级确定后由工伤保险基金支付，一次性工伤医疗补助金在解除或终止劳动关系时支付，触发条件和承担方不同",
+        "failure": null
+      },
+      {
+        "label": "Situation",
+        "left": "已订立书面劳动合同",
+        "right": "未订立书面劳动合同",
+        "similarity": 0.864518,
+        "decision": "no",
+        "reason": "两者是互斥的事实状态，一个表示已订立书面劳动合同，另一个表示未订立，互换会改变适用前提和法律责任承担。",
+        "failure": null
+      },
+      {
+        "label": "Consequence",
+        "left": "被挂靠单位承担工伤保险待遇",
+        "right": "被挂靠单位支付劳动报酬",
+        "similarity": 0.860818,
+        "decision": "no",
+        "reason": "两者法律后果不同：前者是承担工伤保险待遇，后者是支付劳动报酬，待遇项目不同",
+        "failure": null
+      },
+      {
+        "label": "Situation",
+        "left": "用人单位作出开除决定",
+        "right": "用人单位作出除名决定",
+        "similarity": 0.857582,
+        "decision": "no",
+        "reason": "开除与除名是不同处分种类，适用条件、对象和法律依据不同，互换会改变适用范围",
+        "failure": null
+      },
+      {
+        "label": "Situation",
+        "left": "用人单位修改劳动规章制度",
+        "right": "用人单位制定劳动规章制度",
+        "similarity": 0.855332,
+        "decision": "no",
+        "reason": "修改与制定是不同行为阶段，触发条件与行为内容不同，互换会改变适用范围",
+        "failure": null
+      },
+      {
+        "label": "Concept",
+        "left": "在职期间竞业限制",
+        "right": "竞业限制",
+        "similarity": 0.850657,
+        "decision": "no",
+        "reason": "“在职期间竞业限制”是竞业限制的一种特定情形，与一般“竞业限制”为上下位概念，互换会改变适用范围和触发条件",
+        "failure": null
+      }
+    ],
+    "attribute_conflicts": []
+  },
+  "elaborates": {
+    "top_k": 5,
+    "min_confidence": 0.7,
+    "outcomes": {
+      "model_no": 91,
+      "accepted": 2,
+      "invalid_paragraph": 6,
+      "evidence_not_verbatim": 1
+    },
+    "decisions": [
+      {
+        "src": "gsbxtl:4",
+        "dst": "shbxf:33",
+        "rank": 1,
+        "similarity": 0.769398,
+        "accepted": false,
+        "decision": "no",
+        "reason": "B规定职工应参加工伤保险、由用人单位缴费且职工不缴费的参保缴费义务；A规定用人单位公示参保情况、遵守安全生产和职业病防治规定、以及工伤时及时救治。A并未细化或具体执行B的参保缴费规则，二者主题不同，A不构成对B的下位具体化。",
+        "confidence": 0.95,
+        "evidence": null,
+        "paragraph": null,
+        "item": null,
+        "outcome": "model_no"
+      },
+      {
+        "src": "gsbxtl:4",
+        "dst": "shbxf:41",
+        "rank": 2,
+        "similarity": 0.753189,
+        "accepted": false,
+        "decision": "no",
+        "reason": "A《工伤保险条例》第四条规范用人单位公示参保情况、遵守安全生产和职业病防治规定、发生工伤时及时救治等义务；B《社会保险法》第四十一条规范用人单位未依法缴纳工伤保险费时由用人单位支付待遇及基金先行支付、追偿的规则。两者主题和适用情形不同，A并未细化或具体执行B的先行支付与追偿规定，仅共享工伤保险领域术语。",
+        "confidence": 0.95,
+        "evidence": null,
+        "paragraph": null,
+        "item": null,
+        "outcome": "model_no"
+      },
+      {
+        "src": "gsbxtl:4",
+        "dst": "shbxf:36",
+        "rank": 3,
+        "similarity": 0.751616,
+        "accepted": false,
+        "decision": "no",
+        "reason": "《社会保险法》第三十六条规定的是工伤认定后享受工伤保险待遇及劳动能力鉴定丧失劳动能力后享受伤残待遇的条件，以及工伤认定和劳动能力鉴定应简捷方便；《工伤保险条例》第四条则规定用人单位公示参保情况、遵守安全生产和职业病防治法规、预防工伤事故，以及职工发生工伤时用人单位应及时救治。两者主题不同，A 并非对 B 的细化、补充或具体执行，B 也未提供 A 所具体化的基础规则。",
+        "confidence": 0.95,
+        "evidence": null,
+        "paragraph": null,
+        "item": null,
+        "outcome": "model_no"
+      },
+      {
+        "src": "gsbxtl:4",
+        "dst": "shbxf:44",
+        "rank": 4,
+        "similarity": 0.742152,
+        "accepted": false,
+        "decision": "no",
+        "reason": "A《工伤保险条例》第四条规范工伤保险中用人单位的公示、安全生产与职业病防治义务及工伤救治义务；B《社会保险法》第四十四条规范失业保险的参保与缴费义务。两者主题不同（工伤保险 vs 失业保险），不存在细化、补充或具体执行关系。",
+        "confidence": 0.98,
+        "evidence": null,
+        "paragraph": null,
+        "item": null,
+        "outcome": "model_no"
+      },
+      {
+        "src": "gsbxtl:4",
+        "dst": "shbxf:23",
+        "rank": 5,
+        "similarity": 0.735509,
+        "accepted": false,
+        "decision": "no",
+        "reason": "A《工伤保险条例》第四条规范工伤保险中的公示、安全生产与职业病防治、工伤救治义务；B《社会保险法》第二十三条规范职工基本医疗保险的参保与缴费。两者主题不同，B未提供A所具体化的基础规则，A并非对B的细化或执行。",
+        "confidence": 0.97,
+        "evidence": null,
+        "paragraph": null,
+        "item": null,
+        "outcome": "model_no"
+      },
+      {
+        "src": "gsbxtl:15",
+        "dst": "shbxf:36",
+        "rank": 1,
+        "similarity": 0.858903,
+        "accepted": false,
+        "decision": "no",
+        "reason": "《社会保险法》第三十六条规定的是因工作原因受到事故伤害或患职业病经工伤认定后享受待遇的一般规则，而《工伤保险条例》第十五条规定的是“视同工伤”的三种特殊情形（突发疾病死亡、抢险救灾受伤、旧伤复发），属于对工伤认定范围的扩展性特别规定，并非对第三十六条一般规则的具体化或执行细化；两者主题相关但规则内容不同，A 未在无引用情况下细化 B 的规定。",
+        "confidence": 0.85,
+        "evidence": null,
+        "paragraph": null,
+        "item": null,
+        "outcome": "model_no"
+      },
+      {
+        "src": "gsbxtl:15",
+        "dst": "shbxf:43",
+        "rank": 2,
+        "similarity": 0.826201,
+        "accepted": false,
+        "decision": "no",
+        "reason": "B规定停止享受工伤保险待遇的情形，A规定视同工伤的认定情形及待遇范围，二者主题不同，A并非对B规定的细化、补充或具体执行，且A未引用B。",
+        "confidence": 0.97,
+        "evidence": null,
+        "paragraph": null,
+        "item": null,
+        "outcome": "model_no"
+      },
+      {
+        "src": "gsbxtl:15",
+        "dst": "shbxf:39",
+        "rank": 3,
+        "similarity": 0.82513,
+        "accepted": false,
+        "decision": "no",
+        "reason": "《工伤保险条例》第十五条规定的是视同工伤的情形及相应待遇，属于工伤认定范围的规则；《社会保险法》第三十九条规定的是因工伤发生的特定费用由用人单位支付，属于费用承担主体的规则。两者主题不同，A 并未细化或具体执行 B 的用人单位支付费用规定，B 也未提供 A 所具体化的基础规则。",
+        "confidence": 0.95,
+        "evidence": null,
+        "paragraph": null,
+        "item": null,
+        "outcome": "model_no"
+      },
+      {
+        "src": "gsbxtl:15",
+        "dst": "shbxf:38",
+        "rank": 4,
+        "similarity": 0.8131,
+        "accepted": false,
+        "decision": "no",
+        "reason": "A《工伤保险条例》第十五条规定的是“视同工伤”的认定情形（突发疾病死亡、抢险救灾受伤、旧伤复发），属于工伤认定范围的补充规则；B《社会保险法》第三十八条规定的是工伤保险基金支付的具体费用项目。两者主题不同，B并未提供A所具体化的“视同工伤”基础规则，A也不是对B费用支付规定的细化或执行。",
+        "confidence": 0.95,
+        "evidence": null,
+        "paragraph": null,
+        "item": null,
+        "outcome": "model_no"
+      },
+      {
+        "src": "gsbxtl:15",
+        "dst": "shbxf:37",
+        "rank": 5,
+        "similarity": 0.802358,
+        "accepted": false,
+        "decision": "no",
+        "reason": "《社会保险法》第三十七条规定的是不认定为工伤的排除情形（故意犯罪、醉酒吸毒、自残自杀等），而《工伤保险条例》第十五条规定的是视同工伤的三种情形，二者主题不同、方向相反，A 并非对 B 排除规则的细化或具体执行，B 也未提供 A 所具体化的基础规则。",
+        "confidence": 0.95,
+        "evidence": null,
+        "paragraph": null,
+        "item": null,
+        "outcome": "model_no"
+      },
+      {
+        "src": "gsbxtl:29",
+        "dst": "shbxf:36",
+        "rank": 1,
+        "similarity": 0.663309,
+        "accepted": false,
+        "decision": "no",
+        "reason": "A规定的是劳动能力鉴定委员会进行再次鉴定和复查鉴定的期限依照《工伤保险条例》第二十五条第二款执行，属于鉴定程序期限的具体安排；B规定的是工伤职工享受工伤保险待遇和伤残待遇的实体条件，并要求工伤认定和劳动能力鉴定应当简捷、方便。B并未提供A所具体化的期限规则，A也不是对B第2款“简捷、方便”原则的直接细化，二者主题和规范内容不同。",
+        "confidence": 0.9,
+        "evidence": null,
+        "paragraph": null,
+        "item": null,
+        "outcome": "model_no"
+      },
+      {
+        "src": "gsbxtl:29",
+        "dst": "shbxf:39",
+        "rank": 2,
+        "similarity": 0.623842,
+        "accepted": false,
+        "decision": "no",
+        "reason": "A条（《工伤保险条例》第二十九条）规定的是劳动能力鉴定委员会再次鉴定和复查鉴定的期限，依照第二十五条第二款执行；B条（《社会保险法》第三十九条）规定的是因工伤发生的费用中由用人单位支付的项目。两条主题不同，A并未细化、补充或具体执行B的规则，二者不存在上位与下位具体化的关系。",
+        "confidence": 0.97,
+        "evidence": null,
+        "paragraph": null,
+        "item": null,
+        "outcome": "model_no"
+      },
+      {
+        "src": "gsbxtl:29",
+        "dst": "shbxf:43",
+        "rank": 3,
+        "similarity": 0.622107,
+        "accepted": false,
+        "decision": "no",
+        "reason": "A规定的是劳动能力鉴定委员会进行再次鉴定和复查鉴定的期限适用规则，属于程序性期限规定；B规定的是工伤职工停止享受工伤保险待遇的三种情形，属于实体性待遇停止条件。两者主题不同，A并未细化、补充或具体执行B的任何规定，也不存在下位规定对上位规则的展开关系。",
+        "confidence": 0.97,
+        "evidence": null,
+        "paragraph": null,
+        "item": null,
+        "outcome": "model_no"
+      },
+      {
+        "src": "gsbxtl:29",
+        "dst": "shbxf:38",
+        "rank": 4,
+        "similarity": 0.613449,
+        "accepted": false,
+        "decision": "no",
+        "reason": "A规定的是劳动能力鉴定委员会再次鉴定和复查鉴定的期限适用规则，属于程序性期限规定；B规定的是工伤保险基金支付费用的项目范围，属于实体性支付范围规定。两者主题不同，A并未细化或具体执行B的任何规定，仅共享工伤保险领域术语。",
+        "confidence": 0.95,
+        "evidence": null,
+        "paragraph": null,
+        "item": null,
+        "outcome": "model_no"
+      },
+      {
+        "src": "gsbxtl:29",
+        "dst": "shbxf:85",
+        "rank": 5,
+        "similarity": 0.610206,
+        "accepted": false,
+        "decision": "no",
+        "reason": "A（《工伤保险条例》第二十九条）规定劳动能力鉴定委员会再次鉴定和复查鉴定的期限依照本条例第二十五条第二款执行，属于工伤保险程序中的期限规则；B（《社会保险法》第八十五条）规定用人单位拒不出具终止或解除劳动关系证明时依照劳动合同法处理，属于劳动关系证明责任规则。两者主题、适用情形和规范内容均不同，A 并非对 B 的细化、补充或具体执行，B 也未提供 A 所具体化的基础规则。",
+        "confidence": 0.97,
+        "evidence": null,
+        "paragraph": null,
+        "item": null,
+        "outcome": "model_no"
+      },
+      {
+        "src": "gsbxtl:32",
+        "dst": "shbxf:38",
+        "rank": 1,
+        "similarity": 0.809271,
+        "accepted": true,
+        "decision": "yes",
+        "reason": "《社会保险法》第三十八条第四项仅概括规定安装配置伤残辅助器具费用由工伤保险基金支付，而《工伤保险条例》第三十二条在此基础上细化了辅助器具的范围（假肢、矫形器、假眼、假牙、轮椅等）、需经劳动能力鉴定委员会确认的程序要件以及按国家规定标准支付的具体执行规则，属于对上位法该项规定的具体化，且未显式引用该条。",
+        "confidence": 0.9,
+        "evidence": "工伤职工因日常生活或者就业需要，经劳动能力鉴定委员会确认，可以安装假肢、矫形器、假眼、假牙和配置轮椅等辅助器具，所需费用按照国家规定的标准从工伤保险基金支付。",
+        "paragraph": 1,
+        "item": null,
+        "outcome": "accepted"
+      },
+      {
+        "src": "gsbxtl:32",
+        "dst": "shbxf:39",
+        "rank": 2,
+        "similarity": 0.784722,
+        "accepted": false,
+        "decision": "no",
+        "reason": "A规定工伤职工辅助器具费用由工伤保险基金支付，B规定应由用人单位支付的工伤费用项目（工资福利、伤残津贴、一次性伤残就业补助金），两者主题和支付主体均不同，B未提供A所具体化的基础规则，A也非对B的细化或补充。",
+        "confidence": 0.97,
+        "evidence": null,
+        "paragraph": null,
+        "item": null,
+        "outcome": "model_no"
+      },
+      {
+        "src": "gsbxtl:32",
+        "dst": "shbxf:36",
+        "rank": 3,
+        "similarity": 0.767628,
+        "accepted": false,
+        "decision": "no",
+        "reason": "B第三十六条规定的是工伤认定后享受工伤保险待遇及劳动能力鉴定丧失劳动能力后享受伤残待遇的基础规则，并原则性要求工伤认定和劳动能力鉴定简捷方便；A第三十二条则具体规定工伤职工安装配置辅助器具的条件及费用从工伤保险基金支付，属于辅助器具配置与费用支付的具体规则，并非对B第三十六条待遇享受条件或鉴定程序规定的细化、补充或具体执行，二者主题不同，A未具体化B的规则。",
+        "confidence": 0.85,
+        "evidence": null,
+        "paragraph": null,
+        "item": null,
+        "outcome": "model_no"
+      },
+      {
+        "src": "gsbxtl:32",
+        "dst": "shbxf:42",
+        "rank": 4,
+        "similarity": 0.731125,
+        "accepted": false,
+        "decision": "no",
+        "reason": "A规定工伤职工安装辅助器具的费用从工伤保险基金支付，B规定第三人原因造成工伤时基金先行支付医疗费并追偿，二者主题和适用情形不同，B未提供A所具体化的基础规则，A也非对B的细化或补充。",
+        "confidence": 0.97,
+        "evidence": null,
+        "paragraph": null,
+        "item": null,
+        "outcome": "model_no"
+      },
+      {
+        "src": "gsbxtl:32",
+        "dst": "shbxf:41",
+        "rank": 5,
+        "similarity": 0.725235,
+        "accepted": false,
+        "decision": "no",
+        "reason": "B规定的是用人单位未依法缴纳工伤保险费时工伤保险待遇的支付与基金先行支付、追偿规则；A规定的是工伤职工经确认可安装配置辅助器具并由基金按国家标准支付费用。A并非对B第41条先行支付或追偿规则的具体化，二者适用情形和规范内容不同，仅同属工伤保险待遇相关主题。",
+        "confidence": 0.95,
+        "evidence": null,
+        "paragraph": null,
+        "item": null,
+        "outcome": "model_no"
+      },
+      {
+        "src": "gsbxtl:36",
+        "dst": "shbxf:39",
+        "rank": 1,
+        "similarity": 0.868946,
+        "accepted": false,
+        "decision": "yes",
+        "reason": "《社会保险法》第三十九条仅原则性规定五级、六级伤残职工按月伤残津贴及一次性伤残就业补助金由用人单位支付，未规定具体标准与支付条件；《工伤保险条例》第三十六条在无显式引用的情况下，将该规则具体化为伤残津贴按本人工资70%/60%计发、低于最低工资标准时补足差额，并细化一次性伤残就业补助金由用人单位支付及具体标准由省级政府规定，属于对B的细化与具体执行。",
+        "confidence": 0.85,
+        "evidence": "保留与用人单位的劳动关系，由用人单位安排适当工作。难以安排工作的，由用人单位按月发给伤残津贴，标准为：五级伤残为本人工资的70%，六级伤残为本人工资的60%，并由用人单位按照规定为其缴纳应缴纳的各项社会保险费。伤残津贴实际金额低于当地最低工资标准的，由用人单位补足差额。",
+        "paragraph": "第1款",
+        "item": "（二）",
+        "outcome": "invalid_paragraph"
+      },
+      {
+        "src": "gsbxtl:36",
+        "dst": "shbxf:36",
+        "rank": 2,
+        "similarity": 0.827254,
+        "accepted": false,
+        "decision": "yes",
+        "reason": "《社会保险法》第三十六条仅确立工伤职工经认定后享受工伤保险待遇、经劳动能力鉴定丧失劳动能力后享受伤残待遇的基础规则，未规定具体待遇项目和标准；《工伤保险条例》第三十六条针对五级、六级伤残职工，具体细化了一次性伤残补助金、伤残津贴、保留劳动关系安排工作、解除劳动关系时的一次性工伤医疗补助金和伤残就业补助金等待遇标准与执行规则，属于对上位法律基础规定的具体化。",
+        "confidence": 0.86,
+        "evidence": "职工因工致残被鉴定为五级、六级伤残的，享受以下待遇：(一)从工伤保险基金按伤残等级支付一次性伤残补助金，标准为：五级伤残为18个月的本人工资，六级伤残为16个月的本人工资；(二)保留与用人单位的劳动关系，由用人单位安排适当工作。难以安排工作的，由用人单位按月发给伤残津贴，标准为：五级伤残为本人工资的70%，六级伤残为本人工资的60%，并由用人单位按照规定为其缴纳应缴纳的各项社会保险费。伤残津贴实际金额低于当地最低工资标准的，由用人单位补足差额。",
+        "paragraph": "第1款",
+        "item": null,
+        "outcome": "evidence_not_verbatim"
+      },
+      {
+        "src": "gsbxtl:36",
+        "dst": "shbxf:38",
+        "rank": 3,
+        "similarity": 0.802684,
+        "accepted": false,
+        "decision": "no",
+        "reason": "《社会保险法》第三十八条列举工伤保险基金支付的项目范围，其中第（六）项仅涉及一次性伤残补助金和一至四级伤残职工按月领取的伤残津贴，第（七）项涉及终止或解除劳动合同时的一次性医疗补助金；而《工伤保险条例》第三十六条针对五级、六级伤残职工规定待遇，包括五级、六级一次性伤残补助金、伤残津贴、一次性工伤医疗补助金和一次性伤残就业补助金等。A 并非对 B 所列基金支付项目的细化或具体执行，二者主题相关但规定内容不同，且 A 中五级、六级伤残津贴由用人单位支付，与 B 第（六）项基金支付的伤残津贴范围不同，不构成下位规定对上位规则的细化关系。",
+        "confidence": 0.85,
+        "evidence": null,
+        "paragraph": null,
+        "item": null,
+        "outcome": "model_no"
+      },
+      {
+        "src": "gsbxtl:36",
+        "dst": "shbxf:40",
+        "rank": 4,
+        "similarity": 0.770804,
+        "accepted": false,
+        "decision": "no",
+        "reason": "B规定工伤职工符合领取基本养老金条件时停发伤残津贴并享受基本养老保险待遇及差额补足，A规定五级、六级伤残职工的一次性伤残补助金、伤残津贴及解除劳动关系后的补助金，两者适用情形和规则内容不同，A并非对B规定的细化或具体执行。",
+        "confidence": 0.95,
+        "evidence": null,
+        "paragraph": null,
+        "item": null,
+        "outcome": "model_no"
+      },
+      {
+        "src": "gsbxtl:36",
+        "dst": "shbxf:43",
+        "rank": 5,
+        "similarity": 0.748689,
+        "accepted": false,
+        "decision": "no",
+        "reason": "《社会保险法》第四十三条规定停止享受工伤保险待遇的情形，而《工伤保险条例》第三十六条规定五级、六级伤残职工的具体待遇标准与劳动关系处理，二者主题不同，A 并非对 B 的细化、补充或具体执行。",
+        "confidence": 0.95,
+        "evidence": null,
+        "paragraph": null,
+        "item": null,
+        "outcome": "model_no"
+      },
+      {
+        "src": "jieshi1:7",
+        "dst": "ldf:83",
+        "rank": 1,
+        "similarity": 0.794334,
+        "accepted": false,
+        "decision": "no",
+        "reason": "《劳动法》第八十三条规定的是对仲裁裁决不服的起诉期限及裁决执行，而《劳动争议解释（一）》第七条针对的是仲裁机构以主体不适格为由不予受理后当事人起诉的处理，二者适用情形不同，A 并非对 B 该款规定的细化或具体执行。",
+        "confidence": 0.9,
+        "evidence": null,
+        "paragraph": null,
+        "item": null,
+        "outcome": "model_no"
+      },
+      {
+        "src": "jieshi1:7",
+        "dst": "ldzytjzcf:29",
+        "rank": 2,
+        "similarity": 0.794276,
+        "accepted": false,
+        "decision": "yes",
+        "reason": "B款规定仲裁委对不符合受理条件的应书面通知不予受理，并规定申请人对不予受理可向法院起诉，但未明确法院对主体不适格情形如何处理；A第七条针对仲裁机构以主体不适格为由不予受理后当事人起诉的情形，细化了法院的审查与处理规则（不予受理或驳回起诉），属于对B款起诉救济规则的具体化补充。",
+        "confidence": 0.82,
+        "evidence": "劳动争议仲裁机构以申请仲裁的主体不适格为由，作出不予受理的书面裁决、决定或者通知，当事人不服依法提起诉讼，经审查确属主体不适格的，人民法院不予受理；已经受理的，裁定驳回起诉。",
+        "paragraph": "第1款",
+        "item": null,
+        "outcome": "invalid_paragraph"
+      },
+      {
+        "src": "jieshi1:7",
+        "dst": "ldzytjzcf:50",
+        "rank": 3,
+        "similarity": 0.767947,
+        "accepted": false,
+        "decision": "no",
+        "reason": "A（《劳动争议解释（一）》第七条）规定的是仲裁机构以主体不适格为由不予受理后当事人起诉时法院的处理方式（不予受理或驳回起诉），属于对仲裁不予受理情形下诉讼受理条件的补充；B（《劳动争议调解仲裁法》第五十条）规定的是当事人对第四十七条以外仲裁裁决不服的起诉期限及期满不起诉的效力。两者适用情形不同，B并未提供A所具体化的基础规则，A也非对B起诉期限或裁决生效规则的细化。",
+        "confidence": 0.92,
+        "evidence": null,
+        "paragraph": null,
+        "item": null,
+        "outcome": "model_no"
+      },
+      {
+        "src": "jieshi1:7",
+        "dst": "ldzytjzcf:48",
+        "rank": 4,
+        "similarity": 0.766742,
+        "accepted": false,
+        "decision": "no",
+        "reason": "A规定的是仲裁机构以主体不适格为由不予受理后当事人起诉时法院的处理（不予受理或驳回起诉），B规定的是劳动者对第四十七条终局裁决不服的起诉期限，二者适用情形和规则内容不同，A并非对B的细化或具体执行。",
+        "confidence": 0.95,
+        "evidence": null,
+        "paragraph": null,
+        "item": null,
+        "outcome": "model_no"
+      },
+      {
+        "src": "jieshi1:7",
+        "dst": "ldzytjzcf:5",
+        "rank": 5,
+        "similarity": 0.766006,
+        "accepted": false,
+        "decision": "no",
+        "reason": "B条（劳动争议调解仲裁法第五条）规定的是劳动争议处理的基本程序路径（协商、调解、仲裁、诉讼），并未规定仲裁机构以主体不适格为由不予受理后当事人起诉时法院如何处理。A条（解释一第七条）针对的是仲裁机构以主体不适格为由作出不予受理决定后，当事人提起诉讼时法院的受理与驳回规则，属于对特定情形的程序性规定，并非对B条程序路径规则的细化或具体执行，二者主题不同、无具体化关系。",
+        "confidence": 0.85,
+        "evidence": null,
+        "paragraph": null,
+        "item": null,
+        "outcome": "model_no"
+      },
+      {
+        "src": "jieshi1:9",
+        "dst": "ldzytjzcf:29",
+        "rank": 1,
+        "similarity": 0.803207,
+        "accepted": false,
+        "decision": "no",
+        "reason": "B规定仲裁委受理/不予受理及逾期未决定时当事人可起诉；A规定的是仲裁事项本身不属于法院受理范围时法院不予受理或驳回起诉，属于法院受案范围的界定，并非对B受理程序规则的细化或具体执行，主题与适用情形不同。",
+        "confidence": 0.85,
+        "evidence": null,
+        "paragraph": null,
+        "item": null,
+        "outcome": "model_no"
+      },
+      {
+        "src": "jieshi1:9",
+        "dst": "ldf:83",
+        "rank": 2,
+        "similarity": 0.779423,
+        "accepted": false,
+        "decision": "no",
+        "reason": "《劳动法》第八十三条规定的是当事人对仲裁裁决不服的起诉期限及一方不起诉又不履行时另一方的强制执行申请权；《劳动争议解释（一）》第九条则规定仲裁事项不属于法院受理范围时法院不予受理或驳回起诉。后者并非对前者起诉权或期限规则的细化、补充或具体执行，二者适用情形不同，且第九条并未以第八十三条为基础规则展开。",
+        "confidence": 0.9,
+        "evidence": null,
+        "paragraph": null,
+        "item": null,
+        "outcome": "model_no"
+      },
+      {
+        "src": "jieshi1:9",
+        "dst": "ldf:79",
+        "rank": 3,
+        "similarity": 0.77055,
+        "accepted": false,
+        "decision": "no",
+        "reason": "《劳动法》第七十九条规定的是劳动争议调解、仲裁与诉讼的程序衔接及对仲裁裁决不服可起诉；《劳动争议解释（一）》第九条则规定仲裁事项不属于法院受理范围时法院不予受理或驳回起诉，属于对法院受理条件的补充性程序规则，并非对第七十九条所设基础规则的具体化，二者主题相关但非上下位细化关系。",
+        "confidence": 0.85,
+        "evidence": null,
+        "paragraph": null,
+        "item": null,
+        "outcome": "model_no"
+      },
+      {
+        "src": "jieshi1:9",
+        "dst": "ldzytjzcf:41",
+        "rank": 4,
+        "similarity": 0.764024,
+        "accepted": false,
+        "decision": "no",
+        "reason": "A（《劳动争议解释（一）》第九条）规定的是仲裁事项不属于法院受理范围时法院不予受理或驳回起诉的程序处理规则；B（《劳动争议调解仲裁法》第四十一条）规定的是当事人申请仲裁后可自行和解并撤回仲裁申请。两者主题不同、适用情形不同，B 并未提供 A 所具体化的基础规则，A 也不是对 B 的细化或具体执行。",
+        "confidence": 0.95,
+        "evidence": null,
+        "paragraph": null,
+        "item": null,
+        "outcome": "model_no"
+      },
+      {
+        "src": "jieshi1:9",
+        "dst": "ldzytjzcf:5",
+        "rank": 5,
+        "similarity": 0.759018,
+        "accepted": false,
+        "decision": "no",
+        "reason": "B规定的是当事人对仲裁裁决不服可向法院起诉的一般程序性权利，A规定的是仲裁事项不属于法院受理范围时法院不予受理或驳回起诉的处理规则，属于不同情形下的不同规则，A并非对B的具体化或细化，且A未引用B。",
+        "confidence": 0.85,
+        "evidence": null,
+        "paragraph": null,
+        "item": null,
+        "outcome": "model_no"
+      },
+      {
+        "src": "jieshi1:35",
+        "dst": "jieshi2:18",
+        "rank": 1,
+        "similarity": 0.791056,
+        "accepted": false,
+        "decision": "no",
+        "reason": "A规定的是劳动者与用人单位就解除或终止劳动合同达成的协议效力及撤销问题，B规定的是违法解除、终止后继续履行期间工资支付及双方过错责任分担，二者主题和适用情形不同，B并未提供A所具体化的基础规则，A也不是对B的细化或补充。",
+        "confidence": 0.95,
+        "evidence": null,
+        "paragraph": null,
+        "item": null,
+        "outcome": "model_no"
+      },
+      {
+        "src": "jieshi1:35",
+        "dst": "ldhtf:38",
+        "rank": 2,
+        "similarity": 0.790586,
+        "accepted": false,
+        "decision": "no",
+        "reason": "A规定的是劳动者与用人单位就解除或终止劳动合同达成的协议效力及撤销问题，属于协议效力规则；B规定的是劳动者可以单方解除劳动合同的法定情形，属于解除权基础规则。A并未细化、补充或具体执行B的任何规定，二者主题不同，不存在下位规定对上位规定的具体化关系。",
+        "confidence": 0.95,
+        "evidence": null,
+        "paragraph": null,
+        "item": null,
+        "outcome": "model_no"
+      },
+      {
+        "src": "jieshi1:35",
+        "dst": "ldhtf:26",
+        "rank": 3,
+        "similarity": 0.788556,
+        "accepted": false,
+        "decision": "no",
+        "reason": "A 针对解除或终止劳动合同时就手续、工资、加班费、经济补偿或赔偿金等达成的协议，规定其效力及可撤销情形；B 针对劳动合同本身的无效或部分无效，规定无效事由及确认机构。两者适用对象和规则内容不同，A 并非对 B 的细化、补充或具体执行，且 A 未引用 B。",
+        "confidence": 0.92,
+        "evidence": null,
+        "paragraph": null,
+        "item": null,
+        "outcome": "model_no"
+      },
+      {
+        "src": "jieshi1:35",
+        "dst": "jieshi2:19",
+        "rank": 4,
+        "similarity": 0.784798,
+        "accepted": false,
+        "decision": "no",
+        "reason": "A规定解除或终止劳动合同相关协议（工资、加班费、经济补偿等）的效力及撤销，B规定无需缴纳社会保险费的约定或承诺无效及补缴后返还问题，二者主题和适用情形不同，B未提供A所具体化的基础规则，A也未细化B的规定。",
+        "confidence": 0.95,
+        "evidence": null,
+        "paragraph": null,
+        "item": null,
+        "outcome": "model_no"
+      },
+      {
+        "src": "jieshi1:35",
+        "dst": "ldf:30",
+        "rank": 5,
+        "similarity": 0.782325,
+        "accepted": false,
+        "decision": "no",
+        "reason": "A（《劳动争议解释（一）》第三十五条）规定的是劳动者与用人单位就解除或终止劳动合同达成的协议之效力及撤销问题，属于对协议效力规则的补充；B（《劳动法》第三十条）规定的是用人单位解除劳动合同时工会的监督权及对劳动者的支持帮助，二者主题不同、适用情形不同，A 并非对 B 的细化、补充或具体执行，B 也未提供 A 所具体化的基础规则。",
+        "confidence": 0.95,
+        "evidence": null,
+        "paragraph": null,
+        "item": null,
+        "outcome": "model_no"
+      },
+      {
+        "src": "jieshi1:44",
+        "dst": "ldzytjzcf:6",
+        "rank": 1,
+        "similarity": 0.783029,
+        "accepted": true,
+        "decision": "yes",
+        "reason": "《劳动争议解释（一）》第四十四条在无显式引用《劳动争议调解仲裁法》第六条的情况下，将第六条中“与争议事项有关的证据属于用人单位掌握管理的，用人单位应当提供”的一般举证规则，具体化为针对开除、除名、辞退、解除劳动合同、减少劳动报酬、计算工作年限等特定用人单位决定引发的争议，明确由用人单位负举证责任，属于对基础规则的细化补充。",
+        "confidence": 0.86,
+        "evidence": "因用人单位作出的开除、除名、辞退、解除劳动合同、减少劳动报酬、计算劳动者工作年限等决定而发生的劳动争议，用人单位负举证责任。",
+        "paragraph": 1,
+        "item": null,
+        "outcome": "accepted"
+      },
+      {
+        "src": "jieshi1:44",
+        "dst": "ldhtf:89",
+        "rank": 2,
+        "similarity": 0.728552,
+        "accepted": false,
+        "decision": "no",
+        "reason": "A规定劳动争议中用人单位对开除、除名、辞退、解除劳动合同、减少劳动报酬、计算工作年限等决定负举证责任，属于举证责任分配规则；B规定用人单位未出具解除或终止劳动合同书面证明的行政责任与赔偿责任，属于违法后果规则。两者主题不同，B并未提供A所具体化的基础举证规则，A也不是对B的细化或执行。",
+        "confidence": 0.95,
+        "evidence": null,
+        "paragraph": null,
+        "item": null,
+        "outcome": "model_no"
+      },
+      {
+        "src": "jieshi1:44",
+        "dst": "ldzytjzcf:2",
+        "rank": 3,
+        "similarity": 0.727672,
+        "accepted": false,
+        "decision": "no",
+        "reason": "B（《劳动争议调解仲裁法》第二条）规定的是劳动争议的受案范围，列举哪些争议适用该法；A（《劳动争议解释（一）》第四十四条）规定的是特定劳动争议中的举证责任分配，即用人单位对开除、除名、辞退、解除劳动合同、减少劳动报酬、计算工作年限等决定负举证责任。A 并未细化、补充或具体执行 B 的受案范围规则，二者主题不同（受案范围 vs. 举证责任），A 不是对 B 的具体化。",
+        "confidence": 0.95,
+        "evidence": null,
+        "paragraph": null,
+        "item": null,
+        "outcome": "model_no"
+      },
+      {
+        "src": "jieshi1:44",
+        "dst": "ldhtf:43",
+        "rank": 4,
+        "similarity": 0.727614,
+        "accepted": false,
+        "decision": "no",
+        "reason": "A规定劳动争议中用人单位对开除、除名、辞退、解除劳动合同等决定的举证责任；B规定用人单位单方解除劳动合同应事先通知工会及工会异议程序。两者主题不同，A并非对B通知工会义务的细化或具体执行，且A未引用B。",
+        "confidence": 0.95,
+        "evidence": null,
+        "paragraph": null,
+        "item": null,
+        "outcome": "model_no"
+      },
+      {
+        "src": "jieshi1:44",
+        "dst": "ldhtf_ssl:24",
+        "rank": 5,
+        "similarity": 0.725973,
+        "accepted": false,
+        "decision": "no",
+        "reason": "A规定劳动争议中用人单位对开除、除名、辞退、解除劳动合同、减少劳动报酬、计算工作年限等决定负举证责任，属于举证责任分配规则；B规定用人单位出具解除、终止劳动合同证明应写明的内容，属于证明文件的形式与内容要求。两者主题不同，B并未提供A所具体化的基础规则，A也不是对B的细化或执行。",
+        "confidence": 0.95,
+        "evidence": null,
+        "paragraph": null,
+        "item": null,
+        "outcome": "model_no"
+      },
+      {
+        "src": "jieshi1:48",
+        "dst": "jieshi2:16",
+        "rank": 1,
+        "similarity": 0.833962,
+        "accepted": false,
+        "decision": "no",
+        "reason": "A规定的是用人单位经营期限届满不再继续经营导致劳动合同不能履行时劳动者请求经济补偿的情形，属于经济补偿支付规则；B规定的是违法解除或终止后认定“劳动合同已经不能继续履行”的具体情形，属于劳动合同法第四十八条的适用认定。两者主题和规范内容不同，B并非A所具体化的基础规则，A也未细化或补充B的规定。",
+        "confidence": 0.95,
+        "evidence": null,
+        "paragraph": null,
+        "item": null,
+        "outcome": "model_no"
+      },
+      {
+        "src": "jieshi1:48",
+        "dst": "ldhtf:48",
+        "rank": 2,
+        "similarity": 0.82319,
+        "accepted": false,
+        "decision": "no",
+        "reason": "B规定的是用人单位违法解除或终止劳动合同时的继续履行与赔偿金责任（第八十七条赔偿金）；A规定的是劳动合同法施行后因用人单位经营期限届满不再继续经营致劳动合同不能履行时的经济补偿。A并非对B违法解除规则的细化或具体执行，二者适用情形和法律后果均不同，仅共享“劳动合同不能继续履行”的表述。",
+        "confidence": 0.92,
+        "evidence": null,
+        "paragraph": null,
+        "item": null,
+        "outcome": "model_no"
+      },
+      {
+        "src": "jieshi1:48",
+        "dst": "ldhtf_ssl:22",
+        "rank": 3,
+        "similarity": 0.818622,
+        "accepted": false,
+        "decision": "no",
+        "reason": "A规定的是用人单位经营期限届满不再继续经营导致劳动合同不能履行时劳动者请求经济补偿的情形，B规定的是以完成一定工作任务为期限的劳动合同因任务完成而终止时支付经济补偿的情形，两者适用情形不同，B并未提供A所具体化的基础规则，A也不是对B的细化或补充。",
+        "confidence": 0.95,
+        "evidence": null,
+        "paragraph": null,
+        "item": null,
+        "outcome": "model_no"
+      },
+      {
+        "src": "jieshi1:48",
+        "dst": "jieshi2:11",
+        "rank": 4,
+        "similarity": 0.807547,
+        "accepted": false,
+        "decision": "no",
+        "reason": "A规定的是用人单位经营期限届满不再继续经营导致劳动合同不能履行时的经济补偿问题；B规定的是劳动合同期满后继续用工、续订合同及解除合同的法律后果。两者主题和适用情形不同，B并未提供A所具体化的基础规则，A也不是对B的细化或补充。",
+        "confidence": 0.95,
+        "evidence": null,
+        "paragraph": null,
+        "item": null,
+        "outcome": "model_no"
+      },
+      {
+        "src": "jieshi1:48",
+        "dst": "ldhtf_ssl:25",
+        "rank": 5,
+        "similarity": 0.791912,
+        "accepted": false,
+        "decision": "no",
+        "reason": "A规定的是劳动合同法施行后用人单位经营期限届满不再继续经营致劳动合同不能履行时劳动者可请求经济补偿；B规定的是用人单位违法解除或终止劳动合同并已支付赔偿金后不再支付经济补偿及赔偿金计算年限。两者适用情形和规则内容不同，B并未提供A所具体化的基础规则，A也不是对B的细化或补充。",
+        "confidence": 0.95,
+        "evidence": null,
+        "paragraph": null,
+        "item": null,
+        "outcome": "model_no"
+      },
+      {
+        "src": "jieshi2:1",
+        "dst": "jieshi1:28",
+        "rank": 1,
+        "similarity": 0.754668,
+        "accepted": false,
+        "decision": "no",
+        "reason": "A规定承包人将业务转包/分包给不具备合法经营资格主体时，由承包人承担用工主体责任（支付劳动报酬、工伤保险待遇等）；B规定承包经营期间发生劳动争议时，应将发包方和承包方列为当事人。两者主题不同（前者是责任主体认定，后者是诉讼当事人列明），B并未提供A所具体化的基础规则，A也不是对B的细化或执行。",
+        "confidence": 0.95,
+        "evidence": null,
+        "paragraph": null,
+        "item": null,
+        "outcome": "model_no"
+      },
+      {
+        "src": "jieshi2:1",
+        "dst": "ldhtf:94",
+        "rank": 2,
+        "similarity": 0.754446,
+        "accepted": false,
+        "decision": "yes",
+        "reason": "A条在B条基础上细化了违法转包/分包情形下的用工主体责任：B条仅规定个人承包经营违法招用劳动者造成损害时发包组织与个人承包经营者承担连带赔偿责任，A条则具体规定承包人将业务转包或分包给不具备合法经营资格的组织或个人时，由承包人作为承担用工主体责任单位，承担支付劳动报酬、工伤保险待遇等责任，属于对B条发包方责任规则的具体化补充。",
+        "confidence": 0.78,
+        "evidence": "具备合法经营资格的承包人将承包业务转包或者分包给不具备合法经营资格的组织或者个人，该组织或者个人招用的劳动者请求确认承包人为承担用工主体责任单位，承担支付劳动报酬、认定工伤后的工伤保险待遇等责任的，人民法院依法予以支持。",
+        "paragraph": "第1款",
+        "item": null,
+        "outcome": "invalid_paragraph"
+      },
+      {
+        "src": "jieshi2:1",
+        "dst": "ldhtf:93",
+        "rank": 3,
+        "similarity": 0.718055,
+        "accepted": false,
+        "decision": "no",
+        "reason": "《劳动合同法》第九十三条针对不具备合法经营资格的用人单位本身，规定其及出资人对已付出劳动劳动者的支付责任；《劳动争议解释（二）》第一条则针对承包人将业务转包/分包给不具备合法经营资格组织或个人时，由承包人承担用工主体责任的情形。两者适用主体与情形不同，A 并非对 B 基础规则的细化或具体执行，而是独立的责任分配规则。",
+        "confidence": 0.85,
+        "evidence": null,
+        "paragraph": null,
+        "item": null,
+        "outcome": "model_no"
+      },
+      {
+        "src": "jieshi2:1",
+        "dst": "gsbxtl:43",
+        "rank": 4,
+        "similarity": 0.694359,
+        "accepted": false,
+        "decision": "no",
+        "reason": "《工伤保险条例》第四十三条规范的是用人单位分立合并转让、承包经营、借调、破产等情形下的工伤保险责任承继或承担主体，并未规定承包人将业务转包/分包给不具备合法经营资格主体时由承包人承担用工主体责任及工伤保险待遇的规则；《劳动争议解释（二）》第一条是针对违法转包分包情形的新设规则，并非对第四十三条任一款项的细化或具体执行，二者不构成上位基础规则与下位具体化的关系。",
+        "confidence": 0.88,
+        "evidence": null,
+        "paragraph": null,
+        "item": null,
+        "outcome": "model_no"
+      },
+      {
+        "src": "jieshi2:1",
+        "dst": "jieshi1:48",
+        "rank": 5,
+        "similarity": 0.694163,
+        "accepted": false,
+        "decision": "no",
+        "reason": "A规定承包人违法转包/分包后用工主体责任（劳动报酬、工伤保险待遇等）的承担，B规定用人单位经营期限届满不再继续经营导致劳动合同不能继续履行时的经济补偿。两者主题和适用情形完全不同，B并未提供A所具体化的基础规则，A也不是对B的细化或执行。",
+        "confidence": 0.97,
+        "evidence": null,
+        "paragraph": null,
+        "item": null,
+        "outcome": "model_no"
+      },
+      {
+        "src": "jieshi2:2",
+        "dst": "jieshi1:30",
+        "rank": 1,
+        "similarity": 0.757929,
+        "accepted": false,
+        "decision": "no",
+        "reason": "B（《劳动争议解释（一）》第三十条）规定的是借用他人营业执照经营时，应将用人单位与营业执照出借方列为当事人的程序性规则；A（《劳动争议解释（二）》第二条）规定的是挂靠经营中劳动者请求确认被挂靠单位承担用工主体责任（支付劳动报酬、工伤保险待遇等）的实体责任规则。二者主题相近但规则内容不同，A 并非对 B 所列当事人规则的具体化或细化，且 A 未引用 B，属于平行/不同侧面的规定。",
+        "confidence": 0.85,
+        "evidence": null,
+        "paragraph": null,
+        "item": null,
+        "outcome": "model_no"
+      },
+      {
+        "src": "jieshi2:2",
+        "dst": "ldhtf:93",
+        "rank": 2,
+        "similarity": 0.74603,
+        "accepted": false,
+        "decision": "no",
+        "reason": "A（司法解释）规定挂靠经营情形下被挂靠单位承担用工主体责任（支付劳动报酬、工伤保险待遇等），针对的是挂靠关系中责任主体的认定；B（法律）规定不具备合法经营资格用人单位的法律责任及出资人支付劳动报酬、经济补偿、赔偿金和赔偿责任，针对的是无合法经营资格单位本身及其出资人的责任。两者适用情形和责任主体不同，A 并非对 B 规定的细化或具体执行，且司法解释不得将法律未明确规定的挂靠责任视为对 B 的具体化。",
+        "confidence": 0.85,
+        "evidence": null,
+        "paragraph": null,
+        "item": null,
+        "outcome": "model_no"
+      },
+      {
+        "src": "jieshi2:2",
+        "dst": "jieshi1:6",
+        "rank": 3,
+        "similarity": 0.727116,
+        "accepted": false,
+        "decision": "no",
+        "reason": "A（解释二第二条）规定挂靠经营情形下被挂靠单位承担用工主体责任，B（解释一第六条）规定仲裁机构不予受理后当事人起诉时法院如何分别处理，二者主题和适用情形完全不同，B 未提供 A 所具体化的基础规则，A 也非对 B 的细化或补充。",
+        "confidence": 0.97,
+        "evidence": null,
+        "paragraph": null,
+        "item": null,
+        "outcome": "model_no"
+      },
+      {
+        "src": "jieshi2:2",
+        "dst": "jieshi1:51",
+        "rank": 4,
+        "similarity": 0.721602,
+        "accepted": false,
+        "decision": "no",
+        "reason": "A规定挂靠经营中用工主体责任的承担，B规定调解组织主持下达成的调解协议的效力及受理方式，二者主题和适用情形完全不同，B未提供A所具体化的基础规则。",
+        "confidence": 0.97,
+        "evidence": null,
+        "paragraph": null,
+        "item": null,
+        "outcome": "model_no"
+      },
+      {
+        "src": "jieshi2:2",
+        "dst": "jieshi1:10",
+        "rank": 5,
+        "similarity": 0.718418,
+        "accepted": false,
+        "decision": "no",
+        "reason": "A规定挂靠经营中用工主体责任的承担，B规定不服仲裁预先支付裁决的起诉受理及强制执行问题，二者主题和适用情形完全不同，B未提供A所具体化的基础规则。",
+        "confidence": 0.97,
+        "evidence": null,
+        "paragraph": null,
+        "item": null,
+        "outcome": "model_no"
+      },
+      {
+        "src": "jieshi2:3",
+        "dst": "jieshi1:1",
+        "rank": 1,
+        "similarity": 0.778789,
+        "accepted": false,
+        "decision": "no",
+        "reason": "A（解释二第三条）规定的是关联单位交替或同时用工情形下如何确认劳动关系及关联单位共同责任，属于对多重用工关系认定的具体规则；B（解释一第一条）规定的是劳动争议受案范围，列举哪些纠纷属于劳动争议并应予受理。B并未提供A所具体化的基础规则，二者主题和规范功能不同，A不是对B的细化或具体执行。",
+        "confidence": 0.93,
+        "evidence": null,
+        "paragraph": null,
+        "item": null,
+        "outcome": "model_no"
+      },
+      {
+        "src": "jieshi2:3",
+        "dst": "jieshi1:26",
+        "rank": 2,
+        "similarity": 0.769238,
+        "accepted": false,
+        "decision": "no",
+        "reason": "B规定的是用人单位合并、分立时劳动争议当事人的确定规则，A规定的是关联单位交替或同时用工情形下劳动关系确认及共同责任规则，二者适用情形和规范内容不同，A并非对B规定的细化、补充或具体执行，B也未提供A所具体化的基础规则。",
+        "confidence": 0.95,
+        "evidence": null,
+        "paragraph": null,
+        "item": null,
+        "outcome": "model_no"
+      },
+      {
+        "src": "jieshi2:3",
+        "dst": "jieshi1:46",
+        "rank": 3,
+        "similarity": 0.763508,
+        "accepted": false,
+        "decision": "no",
+        "reason": "A（解释二第三条）规定关联单位交替或同时用工时如何确认劳动关系及关联单位共同责任，B（解释一第四十六条）规定非因本人原因被安排到新单位时工作年限合并计算及情形认定。两者主题不同，B未提供A所具体化的基础规则，A也非对B的细化或补充，仅部分术语（如关联企业、轮流订立劳动合同）相近。",
+        "confidence": 0.95,
+        "evidence": null,
+        "paragraph": null,
+        "item": null,
+        "outcome": "model_no"
+      },
+      {
+        "src": "jieshi2:3",
+        "dst": "jieshi1:14",
+        "rank": 4,
+        "similarity": 0.760487,
+        "accepted": false,
+        "decision": "no",
+        "reason": "A（《劳动争议解释（二）》第三条）规定的是关联单位交替或同时用工情形下劳动关系的确认及关联单位共同责任问题；B（《劳动争议解释（一）》第十四条）规定的是劳动争议案件受理后当事人增加诉讼请求时合并审理或告知另行申请仲裁的程序问题。两者主题和适用情形完全不同，B 并未提供 A 所具体化的基础规则，A 也不是对 B 的细化、补充或具体执行。",
+        "confidence": 0.97,
+        "evidence": null,
+        "paragraph": null,
+        "item": null,
+        "outcome": "model_no"
+      },
+      {
+        "src": "jieshi2:3",
+        "dst": "jieshi1:27",
+        "rank": 5,
+        "similarity": 0.756997,
+        "accepted": false,
+        "decision": "no",
+        "reason": "A（解释二第三条）规定关联单位交替或同时用工时劳动关系的确认及关联单位共同责任，B（解释一第二十七条）规定招用尚未解除劳动合同劳动者的诉讼第三人/共同被告列明问题。两者主题和适用情形不同，B未提供A所具体化的基础规则，A也非对B的细化或补充。",
+        "confidence": 0.95,
+        "evidence": null,
+        "paragraph": null,
+        "item": null,
+        "outcome": "model_no"
+      },
+      {
+        "src": "jieshi2:14",
+        "dst": "jieshi1:37",
+        "rank": 1,
+        "similarity": 0.813889,
+        "accepted": false,
+        "decision": "no",
+        "reason": "A条针对在职期间竞业限制条款的效力，明确劳动者以不得约定在职期间竞业限制、未支付经济补偿为由请求确认无效不予支持；B条针对劳动合同或保密协议约定竞业限制和经济补偿后，解除劳动合同时双方请求履行竞业限制义务或支付经济补偿的处理。两条虽同属竞业限制主题，但适用情形不同，B并未提供A所具体化的基础规则，A也非对B的细化或补充，属于平行规定。",
+        "confidence": 0.9,
+        "evidence": null,
+        "paragraph": null,
+        "item": null,
+        "outcome": "model_no"
+      },
+      {
+        "src": "jieshi2:14",
+        "dst": "jieshi1:38",
+        "rank": 2,
+        "similarity": 0.805933,
+        "accepted": false,
+        "decision": "no",
+        "reason": "A规定在职期间竞业限制条款的效力（不得以未支付经济补偿为由主张无效），B规定劳动合同解除或终止后因用人单位原因三个月未支付经济补偿时劳动者可请求解除竞业限制约定。两者适用阶段和规则内容不同，B并未提供A所具体化的基础规则，A也不是对B的细化或补充。",
+        "confidence": 0.95,
+        "evidence": null,
+        "paragraph": null,
+        "item": null,
+        "outcome": "model_no"
+      },
+      {
+        "src": "jieshi2:14",
+        "dst": "jieshi1:39",
+        "rank": 3,
+        "similarity": 0.797857,
+        "accepted": false,
+        "decision": "no",
+        "reason": "A条针对在职期间竞业限制条款的效力及是否需支付经济补偿，B条针对竞业限制期限内用人单位解除协议及劳动者请求额外三个月补偿，二者适用情形与规则内容不同，B未提供A所具体化的基础规则，属不同主题的平行规定。",
+        "confidence": 0.95,
+        "evidence": null,
+        "paragraph": null,
+        "item": null,
+        "outcome": "model_no"
+      },
+      {
+        "src": "jieshi2:14",
+        "dst": "jieshi1:40",
+        "rank": 4,
+        "similarity": 0.783061,
+        "accepted": false,
+        "decision": "no",
+        "reason": "A条针对在职期间竞业限制条款的效力及是否需支付经济补偿，B条针对劳动者违反竞业限制支付违约金后是否应继续履行义务，二者适用情形与规则内容不同，B未提供A所具体化的基础规则，属不同主题的平行规定。",
+        "confidence": 0.95,
+        "evidence": null,
+        "paragraph": null,
+        "item": null,
+        "outcome": "model_no"
+      },
+      {
+        "src": "jieshi2:14",
+        "dst": "ldhtf:24",
+        "rank": 5,
+        "similarity": 0.769437,
+        "accepted": false,
+        "decision": "yes",
+        "reason": "A条针对B条所列人员（高级管理人员、高级技术人员和其他负有保密义务的人员）的竞业限制规则，具体细化了在职期间约定竞业限制条款的效力问题：明确此类约定不因未支付经济补偿或不得约定在职期间竞业限制而无效。B条仅规定竞业限制人员范围及约定不得违法，未涉及在职期间约定的效力，A条是在B条人员范围基础上对竞业限制约定效力的补充和具体执行。",
+        "confidence": 0.82,
+        "evidence": "用人单位与高级管理人员、高级技术人员和其他负有保密义务的人员约定在职期间竞业限制条款，劳动者以不得约定在职期间竞业限制、未支付经济补偿为由请求确认竞业限制条款无效的，人民法院不予支持。",
+        "paragraph": "第1款",
+        "item": null,
+        "outcome": "invalid_paragraph"
+      },
+      {
+        "src": "jieshi2:19",
+        "dst": "jieshi1:47",
+        "rank": 1,
+        "similarity": 0.788366,
+        "accepted": false,
+        "decision": "no",
+        "reason": "A（《劳动争议解释（二）》第十九条）规定的是社会保险费缴纳约定无效、劳动者据此解除劳动合同并主张经济补偿，以及补缴后返还补偿的问题；B（《劳动争议解释（一）》第四十七条）规定的是用人单位解除劳动合同未事先通知工会的赔偿金问题。两者主题和适用情形完全不同，B 并未提供 A 所具体化的基础规则，A 也不是对 B 的细化、补充或具体执行。",
+        "confidence": 0.97,
+        "evidence": null,
+        "paragraph": null,
+        "item": null,
+        "outcome": "model_no"
+      },
+      {
+        "src": "jieshi2:19",
+        "dst": "jieshi1:45",
+        "rank": 2,
+        "similarity": 0.788285,
+        "accepted": false,
+        "decision": "no",
+        "reason": "A第十九条针对约定或承诺无需缴纳社保费的效力及劳动者依劳动合同法第三十八条第一款第三项解除并主张经济补偿，并涉及补缴后返还补偿；B第四十五条列举的是迫使劳动者解除劳动合同的若干具体情形（强迫劳动、未按约支付报酬或提供劳动条件、克扣拖欠工资等），并未规定社保费约定效力或社保未缴解除问题。A并非对B所列情形的细化或具体执行，二者主题与适用情形不同，且A未引用B。",
+        "confidence": 0.93,
+        "evidence": null,
+        "paragraph": null,
+        "item": null,
+        "outcome": "model_no"
+      },
+      {
+        "src": "jieshi2:19",
+        "dst": "jieshi1:35",
+        "rank": 3,
+        "similarity": 0.784798,
+        "accepted": false,
+        "decision": "no",
+        "reason": "A（解释二第十九条）规定的是社会保险费缴纳约定/承诺无效及劳动者据此解除合同、经济补偿和返还补偿的问题；B（解释一第三十五条）规定的是解除或终止劳动合同相关协议（手续、工资、加班费、经济补偿、赔偿金等）的效力及撤销问题。两者主题不同，B并未提供A所具体化的基础规则，A也不是对B的细化或具体执行，仅同属劳动争议司法解释且涉及经济补偿等术语。",
+        "confidence": 0.93,
+        "evidence": null,
+        "paragraph": null,
+        "item": null,
+        "outcome": "model_no"
+      },
+      {
+        "src": "jieshi2:19",
+        "dst": "ldhtf:48",
+        "rank": 4,
+        "similarity": 0.779878,
+        "accepted": false,
+        "decision": "no",
+        "reason": "A（《劳动争议解释（二）》第十九条）规定的是社会保险费缴纳约定无效、劳动者据此解除劳动合同并主张经济补偿，以及补缴后返还补偿的问题；B（《劳动合同法》第四十八条）规定的是用人单位违法解除或终止劳动合同时继续履行或支付赔偿金的问题。两者适用情形和法律后果均不同，A 并未细化或具体执行 B 的规则，仅共享劳动合同解除相关术语。",
+        "confidence": 0.95,
+        "evidence": null,
+        "paragraph": null,
+        "item": null,
+        "outcome": "model_no"
+      },
+      {
+        "src": "jieshi2:19",
+        "dst": "ldhtf:46",
+        "rank": 5,
+        "similarity": 0.779065,
+        "accepted": false,
+        "decision": "yes",
+        "reason": "A第十九条第1款将《劳动合同法》第四十六条第一项（劳动者依第三十八条解除时用人单位应支付经济补偿）具体化：明确约定或承诺不缴社保无效，并明确劳动者依第三十八条第一款第三项解除时用人单位应支付经济补偿，属于对B所定补偿规则在社保未缴情形下的细化补充；第2款进一步补充补缴后返还补偿的处理，亦以该基础规则为前提。",
+        "confidence": 0.86,
+        "evidence": "用人单位未依法缴纳社会保险费，劳动者根据劳动合同法第三十八条第一款第三项规定请求解除劳动合同、由用人单位支付经济补偿的，人民法院依法予以支持。",
+        "paragraph": "第1款",
+        "item": null,
+        "outcome": "invalid_paragraph"
+      },
+      {
+        "src": "ldhtf_ssl:15",
+        "dst": "ldhtf:20",
+        "rank": 1,
+        "similarity": 0.92574,
+        "accepted": false,
+        "decision": "no",
+        "reason": "A第十五条与B第二十条属于同一主题的平行规定，内容基本重复（均为试用期工资不得低于本单位相同岗位最低档工资或劳动合同约定工资的80%，且不低于当地最低工资标准），A并未在无引用情况下对B作出实质细化或补充，仅表述略有差异，不构成下位规定对上位规则的具体化。",
+        "confidence": 0.85,
+        "evidence": null,
+        "paragraph": null,
+        "item": null,
+        "outcome": "model_no"
+      },
+      {
+        "src": "ldhtf_ssl:15",
+        "dst": "ldhtf:55",
+        "rank": 2,
+        "similarity": 0.787342,
+        "accepted": false,
+        "decision": "no",
+        "reason": "A条（实施条例第十五条）规定试用期工资下限（本单位同岗位最低档工资或合同约定工资的80%，且不低于当地最低工资标准），属于对试用期工资的具体量化规则；B条（劳动合同法第五十五条）规定集体合同及劳动合同标准不得低于当地最低标准或集体合同标准，涉及集体合同与劳动合同标准的关系。两者主题不同，B并未提供A所具体化的基础规则，A也不是对B的细化或执行。",
+        "confidence": 0.95,
+        "evidence": null,
+        "paragraph": null,
+        "item": null,
+        "outcome": "model_no"
+      },
+      {
+        "src": "ldhtf_ssl:15",
+        "dst": "ldhtf:83",
+        "rank": 3,
+        "similarity": 0.776168,
+        "accepted": false,
+        "decision": "no",
+        "reason": "A条（实施条例第十五条）规定试用期工资下限，B条（劳动合同法第八十三条）规定违法约定试用期的行政改正与赔偿金责任，二者主题不同，B并未提供A所具体化的试用期工资规则，A也不是对B的细化或执行。",
+        "confidence": 0.95,
+        "evidence": null,
+        "paragraph": null,
+        "item": null,
+        "outcome": "model_no"
+      },
+      {
+        "src": "ldhtf_ssl:15",
+        "dst": "ldhtf:19",
+        "rank": 4,
+        "similarity": 0.769672,
+        "accepted": false,
+        "decision": "no",
+        "reason": "B（《劳动合同法》第十九条）规定的是试用期期限、次数及禁止约定情形，A（《劳动合同法实施条例》第十五条）规定的是试用期工资下限，二者主题不同，A 并非对 B 任何条款的细化或具体执行，B 也未提供 A 所具体化的基础规则。",
+        "confidence": 0.95,
+        "evidence": null,
+        "paragraph": null,
+        "item": null,
+        "outcome": "model_no"
+      },
+      {
+        "src": "ldhtf_ssl:15",
+        "dst": "ldf:21",
+        "rank": 5,
+        "similarity": 0.768521,
+        "accepted": false,
+        "decision": "no",
+        "reason": "B仅规定试用期可以约定及最长六个月，未涉及试用期工资标准；A规定的是试用期工资下限，属于对工资保障规则的补充，并非对B试用期期限规则的具体化，二者主题不同。",
+        "confidence": 0.95,
+        "evidence": null,
+        "paragraph": null,
+        "item": null,
+        "outcome": "model_no"
+      },
+      {
+        "src": "ldhtf_ssl:27",
+        "dst": "jieshi1:36",
+        "rank": 1,
+        "similarity": 0.824759,
+        "accepted": false,
+        "decision": "no",
+        "reason": "A 规定的是《劳动合同法》第四十七条经济补偿的月工资计算口径（应得工资、低于最低工资标准时按最低工资标准、不满12个月按实际月数），B 规定的是竞业限制未约定经济补偿时按解除或终止前十二个月平均工资的30%支付及低于最低工资标准时的处理。二者虽都涉及“月平均工资”和最低工资标准，但适用情形和法律依据不同，B 并非 A 所具体化的基础规则，A 也不是对 B 的细化或补充。",
+        "confidence": 0.95,
+        "evidence": null,
+        "paragraph": null,
+        "item": null,
+        "outcome": "model_no"
+      },
+      {
+        "src": "ldhtf_ssl:27",
+        "dst": "ldhtf:46",
+        "rank": 2,
+        "similarity": 0.820939,
+        "accepted": false,
+        "decision": "no",
+        "reason": "A（《劳动合同法实施条例》第二十七条）细化的是《劳动合同法》第四十七条关于经济补偿计算标准（月工资如何计算）的规定，而非第四十六条关于何种情形应支付经济补偿的规定。B（第四十六条）规定的是支付经济补偿的适用情形，A规定的是经济补偿月工资的计算方法，二者主题不同，A并非对B的具体化或补充执行。",
+        "confidence": 0.95,
+        "evidence": null,
+        "paragraph": null,
+        "item": null,
+        "outcome": "model_no"
+      },
+      {
+        "src": "ldhtf_ssl:27",
+        "dst": "ldhtf:97",
+        "rank": 3,
+        "similarity": 0.794331,
+        "accepted": false,
+        "decision": "no",
+        "reason": "A（实施条例第二十七条）细化的是《劳动合同法》第四十七条经济补偿月工资的计算口径；B（第九十七条）规定的是本法施行前后劳动合同存续、订立及经济补偿年限的过渡适用规则。B 并未提供 A 所具体化的经济补偿月工资计算基础规则，二者主题不同，不构成上位规定与下位细化关系。",
+        "confidence": 0.95,
+        "evidence": null,
+        "paragraph": null,
+        "item": null,
+        "outcome": "model_no"
+      },
+      {
+        "src": "ldhtf_ssl:27",
+        "dst": "ldf:28",
+        "rank": 4,
+        "similarity": 0.789257,
+        "accepted": false,
+        "decision": "no",
+        "reason": "B（《劳动法》第二十八条）仅规定依据第二十四、二十六、二十七条解除合同时应依照国家有关规定给予经济补偿，属于原则性授权/援引，并未确立经济补偿月工资的计算规则；A（《劳动合同法实施条例》第二十七条）细化的是《劳动合同法》第四十七条经济补偿月工资的计算口径，其直接上位依据是《劳动合同法》第四十七条而非《劳动法》第二十八条，二者不构成A对B的具体化关系。",
+        "confidence": 0.85,
+        "evidence": null,
+        "paragraph": null,
+        "item": null,
+        "outcome": "model_no"
+      },
+      {
+        "src": "ldhtf_ssl:27",
+        "dst": "ldhtf:85",
+        "rank": 5,
+        "similarity": 0.776039,
+        "accepted": false,
+        "decision": "no",
+        "reason": "A（实施条例第二十七条）规定的是经济补偿月工资的计算口径（应得工资范围、低于最低工资标准时按最低工资标准计算、不满12个月按实际月数计算），属于对《劳动合同法》第四十七条经济补偿计算基数的细化；B（第八十五条）规定的是用人单位未及时足额支付劳动报酬、低于最低工资标准支付工资、不支付加班费、不支付经济补偿等违法情形的行政责任与加付赔偿金。二者主题不同，B 并未提供 A 所具体化的经济补偿月工资计算基础规则，A 也不是对 B 的执行性细化。",
+        "confidence": 0.93,
+        "evidence": null,
+        "paragraph": null,
+        "item": null,
+        "outcome": "model_no"
+      },
+      {
+        "src": "ldhtf_ssl:29",
+        "dst": "ldhtf:29",
+        "rank": 1,
+        "similarity": 0.787552,
+        "accepted": false,
+        "decision": "no",
+        "reason": "A 规定用工单位应履行《劳动合同法》第六十二条规定的义务（劳务派遣中用工单位的法定义务），B 规定用人单位与劳动者应按劳动合同约定全面履行义务。两者适用主体和情形不同，A 并非对 B 的细化或具体执行，且 A 明确引用的是第六十二条而非第二十九条。",
+        "confidence": 0.95,
+        "evidence": null,
+        "paragraph": null,
+        "item": null,
+        "outcome": "model_no"
+      },
+      {
+        "src": "ldhtf_ssl:29",
+        "dst": "ldhtf:64",
+        "rank": 2,
+        "similarity": 0.778445,
+        "accepted": false,
+        "decision": "no",
+        "reason": "A第二十九条要求用工单位履行《劳动合同法》第六十二条规定的义务，其上位依据是第六十二条；B第六十四条仅规定被派遣劳动者参加或组织工会的权利，与A所细化的第六十二条义务无关，二者主题不同，A并未细化B的规定。",
+        "confidence": 0.95,
+        "evidence": null,
+        "paragraph": null,
+        "item": null,
+        "outcome": "model_no"
+      },
+      {
+        "src": "ldhtf_ssl:29",
+        "dst": "ldhtf:59",
+        "rank": 3,
+        "similarity": 0.766057,
+        "accepted": false,
+        "decision": "no",
+        "reason": "A第二十九条要求用工单位履行《劳动合同法》第六十二条规定的义务，属于对第六十二条的援引和具体化；B第五十九条规范的是劳务派遣协议的订立及派遣期限确定，与A所细化的第六十二条义务并非同一基础规则，A并未细化或补充B的规定。",
+        "confidence": 0.92,
+        "evidence": null,
+        "paragraph": null,
+        "item": null,
+        "outcome": "model_no"
+      },
+      {
+        "src": "ldhtf_ssl:29",
+        "dst": "ldhtf:58",
+        "rank": 4,
+        "similarity": 0.764494,
+        "accepted": false,
+        "decision": "no",
+        "reason": "A第二十九条要求用工单位履行《劳动合同法》第六十二条规定的义务，其上位依据是第六十二条而非第五十八条；B第五十八条规范的是劳务派遣单位作为用人单位的义务及劳动合同内容，二者主体不同、规则基础不同，A并未细化或具体执行B的规定。",
+        "confidence": 0.95,
+        "evidence": null,
+        "paragraph": null,
+        "item": null,
+        "outcome": "model_no"
+      },
+      {
+        "src": "ldhtf_ssl:29",
+        "dst": "ldhtf:63",
+        "rank": 5,
+        "similarity": 0.7636,
+        "accepted": false,
+        "decision": "no",
+        "reason": "A第二十九条要求用工单位履行《劳动合同法》第六十二条规定的义务，属于对第六十二条的援引和具体化；B第六十三条则规定同工同酬权利及劳动报酬分配办法，两者主题不同。A并未细化、补充或具体执行B的同工同酬规定，且A明确引用的是第六十二条而非第六十三条。",
+        "confidence": 0.95,
+        "evidence": null,
+        "paragraph": null,
+        "item": null,
+        "outcome": "model_no"
+      },
+      {
+        "src": "ldhtf_ssl:35",
+        "dst": "ldhtf:92",
+        "rank": 1,
+        "similarity": 0.889337,
+        "accepted": false,
+        "decision": "yes",
+        "reason": "A第三十五条针对用工单位违反劳务派遣规定的行为，细化了B第九十二条第二款的责令改正与罚款规定，将罚款标准具体化为每位被派遣劳动者1000元以上5000元以下，并重申连带赔偿责任，属于对B基础规则的具体执行。",
+        "confidence": 0.85,
+        "evidence": "用工单位违反劳动合同法和本条例有关劳务派遣规定的，由劳动行政部门和其他有关主管部门责令改正；情节严重的，以每位被派遣劳动者1000元以上5000元以下的标准处以罚款；给被派遣劳动者造成损害的，劳务派遣单位和用工单位承担连带赔偿责任。",
+        "paragraph": "第1款",
+        "item": null,
+        "outcome": "invalid_paragraph"
+      },
+      {
+        "src": "ldhtf_ssl:35",
+        "dst": "ldhtf:65",
+        "rank": 2,
+        "similarity": 0.788157,
+        "accepted": false,
+        "decision": "no",
+        "reason": "A（实施条例第35条）规定用工单位违反劳务派遣规定的行政责任与连带赔偿责任，B（劳动合同法第65条）规定被派遣劳动者的解除权及用工单位退回、派遣单位解除劳动合同的情形。二者主题不同，A并非对B第65条规定的细化、补充或具体执行，B也未提供A所具体化的基础规则。",
+        "confidence": 0.95,
+        "evidence": null,
+        "paragraph": null,
+        "item": null,
+        "outcome": "model_no"
+      },
+      {
+        "src": "ldhtf_ssl:35",
+        "dst": "ldhtf:62",
+        "rank": 3,
+        "similarity": 0.783316,
+        "accepted": false,
+        "decision": "no",
+        "reason": "B（《劳动合同法》第六十二条）规定的是用工单位在劳务派遣中应履行的具体义务（劳动条件、告知、加班费、培训、工资调整、禁止再派遣），而A（《劳动合同法实施条例》第三十五条）规定的是用工单位违反劳务派遣规定时的行政责任（责令改正、罚款）和连带赔偿责任，属于法律责任条款，并非对B所列义务的细化、补充或具体执行；两者主题不同，A未具体化B的基础规则。",
+        "confidence": 0.92,
+        "evidence": null,
+        "paragraph": null,
+        "item": null,
+        "outcome": "model_no"
+      },
+      {
+        "src": "ldhtf_ssl:35",
+        "dst": "ldhtf:59",
+        "rank": 4,
+        "similarity": 0.773805,
+        "accepted": false,
+        "decision": "no",
+        "reason": "B（《劳动合同法》第五十九条）规定的是劳务派遣协议的订立及内容要求、派遣期限确定规则；A（《劳动合同法实施条例》第三十五条）规定的是用工单位违反劳务派遣规定的行政责任与连带赔偿责任，属于法律责任条款，并非对B所设协议订立与期限规则的具体化或补充执行，二者主题不同，A未细化B的规定。",
+        "confidence": 0.92,
+        "evidence": null,
+        "paragraph": null,
+        "item": null,
+        "outcome": "model_no"
+      },
+      {
+        "src": "ldhtf_ssl:35",
+        "dst": "ldf:95",
+        "rank": 5,
+        "similarity": 0.77168,
+        "accepted": false,
+        "decision": "no",
+        "reason": "A 针对用工单位违反劳务派遣规定的行政处罚与连带赔偿责任，B 针对用人单位违反女职工和未成年工保护规定的责令改正、罚款与赔偿责任。两者适用主体和违法情形完全不同，A 并非对 B 的细化、补充或具体执行，仅共享“责令改正、罚款、赔偿”等一般性责任表述。",
+        "confidence": 0.97,
+        "evidence": null,
+        "paragraph": null,
+        "item": null,
+        "outcome": "model_no"
+      },
+      {
+        "src": "ldhtf_ssl:38",
+        "dst": "ldhtf:98",
+        "rank": 1,
+        "similarity": 0.820745,
+        "accepted": false,
+        "decision": "no",
+        "reason": "A规定的是《劳动合同法实施条例》自身的施行日期（自公布之日起施行），B规定的是《劳动合同法》的施行日期（2008年1月1日）。两者是各自法规的生效条款，属于平行规定，A并未细化、补充或具体执行B的施行日期规则，B也未提供A所具体化的基础规则。",
+        "confidence": 0.97,
+        "evidence": null,
+        "paragraph": null,
+        "item": null,
+        "outcome": "model_no"
+      },
+      {
+        "src": "ldhtf_ssl:38",
+        "dst": "ldf:107",
+        "rank": 2,
+        "similarity": 0.716812,
+        "accepted": false,
+        "decision": "no",
+        "reason": "A是《劳动合同法实施条例》的施行日期条款，B是《劳动法》的施行日期条款，二者均为各自法规的生效时间规定，属于相同主题的平行规定，A并未细化、补充或具体执行B的施行日期规则，也不存在下位规定具体化上位规定的关系。",
+        "confidence": 0.97,
+        "evidence": null,
+        "paragraph": null,
+        "item": null,
+        "outcome": "model_no"
+      },
+      {
+        "src": "ldhtf_ssl:38",
+        "dst": "shbxf:98",
+        "rank": 3,
+        "similarity": 0.697173,
+        "accepted": false,
+        "decision": "no",
+        "reason": "A是《劳动合同法实施条例》的施行日期条款，B是《社会保险法》的施行日期条款，二者仅同为法规生效日期规定，属不同法律文件各自的施行条款，不存在A细化、补充或具体执行B规定的关系。",
+        "confidence": 0.98,
+        "evidence": null,
+        "paragraph": null,
+        "item": null,
+        "outcome": "model_no"
+      },
+      {
+        "src": "ldhtf_ssl:38",
+        "dst": "ldhtf:97",
+        "rank": 4,
+        "similarity": 0.696971,
+        "accepted": false,
+        "decision": "no",
+        "reason": "A第三十八条仅规定条例的施行日期，属于生效时间条款；B第九十七条是劳动合同法施行前已订立合同、已建立劳动关系及经济补偿年限的过渡性规定。A并未细化、补充或具体执行B的任何规则，二者主题不同，不存在下位规定对上位规则的细化关系。",
+        "confidence": 0.97,
+        "evidence": null,
+        "paragraph": null,
+        "item": null,
+        "outcome": "model_no"
+      },
+      {
+        "src": "ldhtf_ssl:38",
+        "dst": "ldf:28",
+        "rank": 5,
+        "similarity": 0.696019,
+        "accepted": false,
+        "decision": "no",
+        "reason": "A是《劳动合同法实施条例》的施行日期条款，属于法规生效时间规定；B是《劳动法》关于用人单位解除劳动合同应给予经济补偿的实体规则。A并未细化、补充或具体执行B的经济补偿规定，二者主题与内容均无具体化关系。",
+        "confidence": 0.98,
+        "evidence": null,
+        "paragraph": null,
+        "item": null,
+        "outcome": "model_no"
+      }
+    ]
+  },
+  "api": {
+    "attempts": 0,
+    "generation_attempts": 168,
+    "cache_hits": 168,
+    "responses": 168,
+    "call_dates_utc": [
+      "2026-11-26"
+    ],
+    "response_models": [
+      "deepseek-flash"
+    ],
+    "usage": {
+      "prompt_cache_hit_tokens": 768,
+      "prompt_cache_miss_tokens": 96781,
+      "completion_tokens": 22667
+    },
+    "new_usage": {},
+    "estimated_peak_usd": 0.056239,
+    "estimated_new_peak_usd": 0.0,
+    "pricing": {
+      "url": "https://api-docs.deepseek.com/quick_start/pricing/",
+      "peak_usd_per_million": {
+        "prompt_cache_hit_tokens": 0.006,
+        "prompt_cache_miss_tokens": 0.3,
+        "completion_tokens": 1.2
+      }
+    },
+    "model_discovery_requests": 0,
+    "by_stage": {
+      "extract": {
+        "attempts": 0,
+        "generation_attempts": 40,
+        "cache_hits": 40,
+        "responses": 40,
+        "call_dates_utc": [
+          "2026-11-26"
+        ],
+        "response_models": [
+          "deepseek-flash"
+        ],
+        "usage": {
+          "prompt_cache_hit_tokens": 0,
+          "prompt_cache_miss_tokens": 53006,
+          "completion_tokens": 10750
+        },
+        "new_usage": {},
+        "estimated_peak_usd": 0.028802,
+        "estimated_new_peak_usd": 0.0,
+        "pricing": {
+          "url": "https://api-docs.deepseek.com/quick_start/pricing/",
+          "peak_usd_per_million": {
+            "prompt_cache_hit_tokens": 0.006,
+            "prompt_cache_miss_tokens": 0.3,
+            "completion_tokens": 1.2
+          }
+        }
+      },
+      "elaborates": {
+        "attempts": 0,
+        "generation_attempts": 100,
+        "cache_hits": 100,
+        "responses": 100,
+        "call_dates_utc": [
+          "2026-11-26"
+        ],
+        "response_models": [
+          "deepseek-flash"
+        ],
+        "usage": {
+          "prompt_cache_hit_tokens": 768,
+          "prompt_cache_miss_tokens": 40100,
+          "completion_tokens": 11006
+        },
+        "new_usage": {},
+        "estimated_peak_usd": 0.025242,
+        "estimated_new_peak_usd": 0.0,
+        "pricing": {
+          "url": "https://api-docs.deepseek.com/quick_start/pricing/",
+          "peak_usd_per_million": {
+            "prompt_cache_hit_tokens": 0.006,
+            "prompt_cache_miss_tokens": 0.3,
+            "completion_tokens": 1.2
+          }
+        }
+      },
+      "align": {
+        "attempts": 0,
+        "generation_attempts": 28,
+        "cache_hits": 28,
+        "responses": 28,
+        "call_dates_utc": [
+          "2026-11-26"
+        ],
+        "response_models": [
+          "deepseek-flash"
+        ],
+        "usage": {
+          "prompt_cache_hit_tokens": 0,
+          "prompt_cache_miss_tokens": 3675,
+          "completion_tokens": 911
+        },
+        "new_usage": {},
+        "estimated_peak_usd": 0.002196,
+        "estimated_new_peak_usd": 0.0,
+        "pricing": {
+          "url": "https://api-docs.deepseek.com/quick_start/pricing/",
+          "peak_usd_per_million": {
+            "prompt_cache_hit_tokens": 0.006,
+            "prompt_cache_miss_tokens": 0.3,
+            "completion_tokens": 1.2
+          }
+        }
+      }
+    }
+  },
+  "api_failures_and_retries": [],
+  "hub_candidates": [
+    {
+      "id": "Concept:经济补偿",
+      "label": "Concept",
+      "name": "经济补偿",
+      "article_count": 5,
+      "over_threshold": false
+    },
+    {
+      "id": "Concept:劳动争议",
+      "label": "Concept",
+      "name": "劳动争议",
+      "article_count": 4,
+      "over_threshold": false
+    },
+    {
+      "id": "Procedure:劳动仲裁",
+      "label": "Procedure",
+      "name": "劳动仲裁",
+      "article_count": 4,
+      "over_threshold": false
+    },
+    {
+      "id": "Procedure:劳动能力鉴定",
+      "label": "Procedure",
+      "name": "劳动能力鉴定",
+      "article_count": 4,
+      "over_threshold": false
+    },
+    {
+      "id": "Concept:劳务派遣",
+      "label": "Concept",
+      "name": "劳务派遣",
+      "article_count": 3,
+      "over_threshold": false
+    },
+    {
+      "id": "Concept:劳动能力鉴定",
+      "label": "Concept",
+      "name": "劳动能力鉴定",
+      "article_count": 3,
+      "over_threshold": false
+    },
+    {
+      "id": "Concept:工伤保险待遇",
+      "label": "Concept",
+      "name": "工伤保险待遇",
+      "article_count": 3,
+      "over_threshold": false
+    },
+    {
+      "id": "Procedure:一审诉讼",
+      "label": "Procedure",
+      "name": "一审诉讼",
+      "article_count": 3,
+      "over_threshold": false
+    },
+    {
+      "id": "Situation:用人单位解除劳动合同",
+      "label": "Situation",
+      "name": "用人单位解除劳动合同",
+      "article_count": 3,
+      "over_threshold": false
+    },
+    {
+      "id": "Situation:用工单位违反劳务派遣规定",
+      "label": "Situation",
+      "name": "用工单位违反劳务派遣规定",
+      "article_count": 3,
+      "over_threshold": false
+    },
+    {
+      "id": "Concept:不予受理",
+      "label": "Concept",
+      "name": "不予受理",
+      "article_count": 2,
+      "over_threshold": false
+    },
+    {
+      "id": "Concept:最低工资标准",
+      "label": "Concept",
+      "name": "最低工资标准",
+      "article_count": 2,
+      "over_threshold": false
+    },
+    {
+      "id": "Concept:用工主体责任",
+      "label": "Concept",
+      "name": "用工主体责任",
+      "article_count": 2,
+      "over_threshold": false
+    },
+    {
+      "id": "Concept:连带赔偿责任",
+      "label": "Concept",
+      "name": "连带赔偿责任",
+      "article_count": 2,
+      "over_threshold": false
+    },
+    {
+      "id": "Concept:驳回起诉",
+      "label": "Concept",
+      "name": "驳回起诉",
+      "article_count": 2,
+      "over_threshold": false
+    },
+    {
+      "id": "Consequence:人民法院不予受理",
+      "label": "Consequence",
+      "name": "人民法院不予受理",
+      "article_count": 2,
+      "over_threshold": false
+    },
+    {
+      "id": "Consequence:人民法院依法予以支持",
+      "label": "Consequence",
+      "name": "人民法院依法予以支持",
+      "article_count": 2,
+      "over_threshold": false
+    },
+    {
+      "id": "Consequence:人民法院裁定驳回起诉",
+      "label": "Consequence",
+      "name": "人民法院裁定驳回起诉",
+      "article_count": 2,
+      "over_threshold": false
+    },
+    {
+      "id": "Consequence:劳动行政部门责令限期改正",
+      "label": "Consequence",
+      "name": "劳动行政部门责令限期改正",
+      "article_count": 2,
+      "over_threshold": false
+    },
+    {
+      "id": "Procedure:劳动保障监察",
+      "label": "Procedure",
+      "name": "劳动保障监察",
+      "article_count": 2,
+      "over_threshold": false
+    }
+  ]
+}
