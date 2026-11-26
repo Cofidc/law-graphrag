@@ -1,0 +1,52 @@
+{
+  "model": "deepseek-flash",
+  "called_at": "2026-11-26T06:48:56+00:00",
+  "prompt_hash": "268b64cfdb57cd2ca5c6913f44b7a51c805e8a267bedcf1020fde87d25dc6553",
+  "request": {
+    "model": "deepseek-flash",
+    "temperature": 0,
+    "thinking": {
+      "type": "disabled"
+    },
+    "response_format": {
+      "type": "json_object"
+    },
+    "max_tokens": 1024,
+    "messages": [
+      {
+        "role": "user",
+        "content": "你是劳动法律知识图谱的标注员。只依据所给两条有效原文、法规和日期，从下列三种关系中选一种，无法确立时选 NONE。禁止仅凭主题相似、常识推断、平行重复或引文猜测连边。\n- SUPERSEDES：新法或特别法对同一事项与旧法规定不一致，未明文废止，但在一定范围内替代旧法。方向是优先适用条文→实际被替代条文。scope 必须写具体被替代范围，保留旧条在范围外的适用可能。只有时间更新、一般性差异或规定互补不组成替代。《劳动争议调解仲裁法》第27条的一年仲裁时效替代《劳动法》第82条六十日是例子。\n- ELABORATES：只有不同法规可用。无显式引用且不冲突，一条增添程序、要件、标准等具体内容以细化或执行另一条；方向为细化条文→基础条文。不要求特定法规层级。相似主题、完全平行的表达、或明示引用另一条不构成。引用法规名称而未明确指向该条时，仍可判断相应实体细化。\n- SANCTIONS：一条明确规定违反另一条行为规范（义务、禁止或法定限度）的法律责任、罚则或赔偿；两条可以属同一法规。方向是罚则→行为规范。违法解除赔偿规则可指向具体的试用期解除限制和解除的法定条件；违法约定试用期的后果可指向试用期上限。不要把后果计算公式、事实认定或一般待遇当作行为规范。\n\n【A】《社会保险法》第五十一条；法规 中华人民共和国社会保险法；语料版本施行日期 2018-12-29；章节 第五章 失业保险\n【第1款】\n失业人员在领取失业保险金期间有下列情形之一的，停止领取失业保险金，并同时停止享受其他失业保险待遇：\n（一）重新就业的；\n（二）应征服兵役的；\n（三）移居境外的；\n（四）享受基本养老保险待遇的；\n（五）无正当理由，拒不接受当地人民政府指定部门或者机构介绍的适当工作或者提供的培训的。\n\n【B】《工伤保险条例》第十五条；法规 工伤保险条例；语料版本施行日期 2011-01-01；章节 第三章 工伤认定\n【第1款】\n职工有下列情形之一的，视同工伤：\n(一)在工作时间和工作岗位，突发疾病死亡或者在48小时之内经抢救无效死亡的；\n(二)在抢险救灾等维护国家利益、公共利益活动中受到伤害的；\n(三)职工原在军队服役，因战、因公负伤致残，已取得革命伤残军人证，到用人单位后旧伤复发的。\n【第2款】\n职工有前款第(一)项、第(二)项情形的，按照本条例的有关规定享受工伤保险待遇；职工有前款第(三)项情形的，按照本条例的有关规定享受除一次性伤残补助金以外的工伤保险待遇。\n\n日期是语料版本的施行日期，不是每款首次生效日期。reason 解释具体连接机制，confidence 为 0 到 1 的数字。不需要款号、项号或逐字证据。scope 仅 SUPERSEDES 要填，其他填空字符串。NONE 的 direction 约定填 A->B。\n只输出 JSON：{\"relation\":\"SUPERSEDES|ELABORATES|SANCTIONS|NONE\",\"direction\":\"A->B|B->A\",\"scope\":\"\",\"reason\":\"...\",\"confidence\":0.0}\n"
+      }
+    ]
+  },
+  "response": {
+    "id": "ac596efb-ea13-4acd-95fa-37d7ca21c28b",
+    "object": "chat.completion",
+    "created": 1795675734,
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"relation\":\"NONE\",\"direction\":\"A->B\",\"scope\":\"\",\"reason\":\"A条规定停止领取失业保险金的情形，B条规定视同工伤的情形及相应待遇，二者分属失业保险与工伤保险不同事项，无引用、细化或罚则关系。\",\"confidence\":0.95}"
+        },
+        "logprobs": null,
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 755,
+      "completion_tokens": 60,
+      "total_tokens": 815,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 627
+    },
+    "system_fingerprint": "bc19ba97cbe016479903222bb1578db6"
+  },
+  "attempts": 1,
+  "request_errors": []
+}

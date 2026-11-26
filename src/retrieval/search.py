@@ -9,6 +9,7 @@ from rank_bm25 import BM25Okapi
 from .corpus import index_text, read_jsonl
 from .embeddings import BgeM3, article_embeddings
 from .graph import DATA, ROOT, citation_neighbors
+from .kg import KG_SEEDS, kg_paths, rank_kg_paths
 from .reranker import BgeReranker
 
 jieba.setLogLevel(logging.WARNING)
@@ -156,6 +157,13 @@ class SearchEngine:
         seed_ids = [row["id"] for row in results[:seeds]]
         neighbors = citation_neighbors(driver, seed_ids) if seed_ids else []
         return graph_rrf(*ranks, results, neighbors, seed_ids, rrf_k)
+
+    def kg_rrf(self, ranks, results, driver, rrf_k):
+        seed_ids = [row["id"] for row in results[:KG_SEEDS]]
+        paths = kg_paths(driver, seed_ids) if seed_ids else []
+        graph = rank_kg_paths(paths, seed_ids, [row["id"] for row in results])
+        ranking = rrf(*ranks, rrf_k, graph_ids=graph)
+        return [{**row, "expansions": graph[row["id"]]} if row["id"] in graph else row for row in ranking]
 
     def expand(self, results, driver, decay=0.5):
         seeds = [result["id"] for result in results[:5]]

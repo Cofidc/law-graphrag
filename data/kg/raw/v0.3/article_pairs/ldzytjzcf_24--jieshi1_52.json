@@ -1,0 +1,52 @@
+{
+  "model": "deepseek-flash",
+  "called_at": "2026-11-26T06:48:28+00:00",
+  "prompt_hash": "7589d90b0784203450b0196ccb372fda1b4a8a8d45ac4217f57a8ed47158cac7",
+  "request": {
+    "model": "deepseek-flash",
+    "temperature": 0,
+    "thinking": {
+      "type": "disabled"
+    },
+    "response_format": {
+      "type": "json_object"
+    },
+    "max_tokens": 1024,
+    "messages": [
+      {
+        "role": "user",
+        "content": "你是劳动法律知识图谱的标注员。只依据所给两条有效原文、法规和日期，从下列三种关系中选一种，无法确立时选 NONE。禁止仅凭主题相似、常识推断、平行重复或引文猜测连边。\n- SUPERSEDES：新法或特别法对同一事项与旧法规定不一致，未明文废止，但在一定范围内替代旧法。方向是优先适用条文→实际被替代条文。scope 必须写具体被替代范围，保留旧条在范围外的适用可能。只有时间更新、一般性差异或规定互补不组成替代。《劳动争议调解仲裁法》第27条的一年仲裁时效替代《劳动法》第82条六十日是例子。\n- ELABORATES：只有不同法规可用。无显式引用且不冲突，一条增添程序、要件、标准等具体内容以细化或执行另一条；方向为细化条文→基础条文。不要求特定法规层级。相似主题、完全平行的表达、或明示引用另一条不构成。引用法规名称而未明确指向该条时，仍可判断相应实体细化。\n- SANCTIONS：一条明确规定违反另一条行为规范（义务、禁止或法定限度）的法律责任、罚则或赔偿；两条可以属同一法规。方向是罚则→行为规范。违法解除赔偿规则可指向具体的试用期解除限制和解除的法定条件；违法约定试用期的后果可指向试用期上限。不要把后果计算公式、事实认定或一般待遇当作行为规范。\n\n【A】《劳动争议调解仲裁法》第二十四条；法规 中华人民共和国劳动争议调解仲裁法；语料版本施行日期 2008-05-01；章节 第三章 仲裁\n【第1款】\n当事人可以委托代理人参加仲裁活动。委托他人参加仲裁活动，应当向劳动争议仲裁委员会提交有委托人签名或者盖章的委托书，委托书应当载明委托事项和权限。\n\n【B】《劳动争议解释（一）》第五十二条；法规 最高人民法院关于审理劳动争议案件适用法律问题的解释（一）；语料版本施行日期 2021-01-01；章节 无章标题\n【第1款】\n当事人在人民调解委员会主持下仅就给付义务达成的调解协议，双方认为有必要的，可以共同向人民调解委员会所在地的基层人民法院申请司法确认。\n\n日期是语料版本的施行日期，不是每款首次生效日期。reason 解释具体连接机制，confidence 为 0 到 1 的数字。不需要款号、项号或逐字证据。scope 仅 SUPERSEDES 要填，其他填空字符串。NONE 的 direction 约定填 A->B。\n只输出 JSON：{\"relation\":\"SUPERSEDES|ELABORATES|SANCTIONS|NONE\",\"direction\":\"A->B|B->A\",\"scope\":\"\",\"reason\":\"...\",\"confidence\":0.0}\n"
+      }
+    ]
+  },
+  "response": {
+    "id": "e58cd933-37a3-42b9-92cf-ff993dae23bd",
+    "object": "chat.completion",
+    "created": 1795675706,
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"relation\":\"NONE\",\"direction\":\"A->B\",\"scope\":\"\",\"reason\":\"A条规定仲裁活动中委托代理人的程序要求，B条规定人民调解协议司法确认的申请程序，二者主题不同、无引用或冲突，不构成替代、细化或罚则关系。\",\"confidence\":0.97}"
+        },
+        "logprobs": null,
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 632,
+      "completion_tokens": 64,
+      "total_tokens": 696,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 504
+    },
+    "system_fingerprint": "bc19ba97cbe016479903222bb1578db6"
+  },
+  "attempts": 1,
+  "request_errors": []
+}

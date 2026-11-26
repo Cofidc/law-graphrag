@@ -11,6 +11,7 @@ if __package__ in (None, ""):
 
 from src.retrieval.corpus import read_jsonl
 from src.retrieval.graph import connect_graph
+from src.retrieval.kg import KG_RRF_MODE
 from src.retrieval.reranker import WEIGHTS_BY_PRECISION
 from src.retrieval.search import (
     EXPAND_MODES, FUSION_MODES, GRAPH_RRF_MODE, MODES, RERANK_MODES, SearchEngine,
@@ -22,7 +23,8 @@ GROUPS = (
     ("有引用边", lambda row: row["has_ref_edge"] is True),
     ("无引用边", lambda row: row["has_ref_edge"] is False),
 )
-DIAGNOSTICS = {"d1": RERANK_MODES, "d2": FUSION_MODES, "d3": ("hybrid", GRAPH_RRF_MODE)}
+DIAGNOSTICS = {"d1": RERANK_MODES, "d2": FUSION_MODES, "d3": ("hybrid", GRAPH_RRF_MODE),
+               "kg_compare": ("hybrid", GRAPH_RRF_MODE, KG_RRF_MODE)}
 
 
 def recall_at_k(results, gold_articles, k):
@@ -40,7 +42,7 @@ def evaluate(testset, modes, k, engine, driver=None, rrf_k=60, decay=0.5, pool=3
     baseline_mode = "hybrid_rerank" if compare_rerank else "hybrid"
     if any(mode in FUSION_MODES for mode in modes):
         baseline_mode = FUSION_MODES[0]
-    needs_graph_ranks = GRAPH_RRF_MODE in modes
+    needs_graph_ranks = any(mode in modes for mode in (GRAPH_RRF_MODE, KG_RRF_MODE))
     run_modes = tuple(dict.fromkeys((baseline_mode, *modes)))
     details = []
     for question in testset:
@@ -60,6 +62,8 @@ def evaluate(testset, modes, k, engine, driver=None, rrf_k=60, decay=0.5, pool=3
             started = perf_counter()
             if mode == GRAPH_RRF_MODE:
                 ranking = candidates = engine.graph_rrf(ranks, results, driver, rrf_k, seeds)
+            elif mode == KG_RRF_MODE:
+                ranking = candidates = engine.kg_rrf(ranks, results, driver, rrf_k)
             else:
                 ranking, candidates = engine.rank_candidates(
                     query, results, mode, driver, decay, pool, seeds, rrf_k=rrf_k
@@ -79,6 +83,10 @@ def evaluate(testset, modes, k, engine, driver=None, rrf_k=60, decay=0.5, pool=3
                 hits = set(row[mode]["hits"])
                 row[mode]["recovered"] = sorted(hits - baseline_hits)
                 row[mode]["lost"] = sorted(baseline_hits - hits)
+            if mode == KG_RRF_MODE and GRAPH_RRF_MODE in measured:
+                old_hits, new_hits = set(measured[GRAPH_RRF_MODE]["hits"]), set(row[mode]["hits"])
+                row[mode]["vs_graph_rrf"] = {"recovered": sorted(new_hits - old_hits),
+                                             "lost": sorted(old_hits - new_hits)}
         if compare_rerank or needs_graph_ranks or baseline_mode in FUSION_MODES:
             row["comparison_baseline"] = baseline_mode
         if not compare_rerank and "hybrid_expand" in modes:
@@ -104,7 +112,7 @@ def evaluate(testset, modes, k, engine, driver=None, rrf_k=60, decay=0.5, pool=3
 def main():
     parser = argparse.ArgumentParser(description="计算逐题以及宏平均法条 Recall@K")
     parser.add_argument("--testset", type=Path, required=True)
-    parser.add_argument("--mode", choices=(*MODES, "all", *DIAGNOSTICS), default="all")
+    parser.add_argument("--mode", choices=(*MODES, GRAPH_RRF_MODE, KG_RRF_MODE, "all", *DIAGNOSTICS), default="all")
     parser.add_argument(
         "--precision", choices=WEIGHTS_BY_PRECISION, default="int8", help="D1、D2 的重排权重精度"
     )
@@ -133,7 +141,7 @@ def main():
         rerank=any(mode in (*RERANK_MODES, *FUSION_MODES) for mode in modes),
         rerank_precision=args.precision,
     )
-    expand_modes = (*EXPAND_MODES, FUSION_MODES[1], GRAPH_RRF_MODE)
+    expand_modes = (*EXPAND_MODES, FUSION_MODES[1], GRAPH_RRF_MODE, KG_RRF_MODE)
     connection = connect_graph() if any(mode in expand_modes for mode in modes) else nullcontext()
     with connection as driver:
         details, summary = evaluate(

@@ -1,0 +1,52 @@
+{
+  "model": "deepseek-flash",
+  "called_at": "2026-11-26T06:47:46+00:00",
+  "prompt_hash": "883bb7aecfc1513eb593c564d72afbffddb0d5676d8bcb3597f8206b0dbf13c3",
+  "request": {
+    "model": "deepseek-flash",
+    "temperature": 0,
+    "thinking": {
+      "type": "disabled"
+    },
+    "response_format": {
+      "type": "json_object"
+    },
+    "max_tokens": 1024,
+    "messages": [
+      {
+        "role": "user",
+        "content": "你是劳动法律知识图谱的标注员。只依据所给两条有效原文、法规和日期，从下列三种关系中选一种，无法确立时选 NONE。禁止仅凭主题相似、常识推断、平行重复或引文猜测连边。\n- SUPERSEDES：新法或特别法对同一事项与旧法规定不一致，未明文废止，但在一定范围内替代旧法。方向是优先适用条文→实际被替代条文。scope 必须写具体被替代范围，保留旧条在范围外的适用可能。只有时间更新、一般性差异或规定互补不组成替代。《劳动争议调解仲裁法》第27条的一年仲裁时效替代《劳动法》第82条六十日是例子。\n- ELABORATES：只有不同法规可用。无显式引用且不冲突，一条增添程序、要件、标准等具体内容以细化或执行另一条；方向为细化条文→基础条文。不要求特定法规层级。相似主题、完全平行的表达、或明示引用另一条不构成。引用法规名称而未明确指向该条时，仍可判断相应实体细化。\n- SANCTIONS：一条明确规定违反另一条行为规范（义务、禁止或法定限度）的法律责任、罚则或赔偿；两条可以属同一法规。方向是罚则→行为规范。违法解除赔偿规则可指向具体的试用期解除限制和解除的法定条件；违法约定试用期的后果可指向试用期上限。不要把后果计算公式、事实认定或一般待遇当作行为规范。\n\n【A】《劳动合同法》第七十条；法规 中华人民共和国劳动合同法；语料版本施行日期 2013-07-01；章节 第五章 特别规定\n【第1款】\n非全日制用工双方当事人不得约定试用期。\n\n【B】《劳动争议解释（二）》第八条；法规 最高人民法院关于审理劳动争议案件适用法律问题的解释（二）；语料版本施行日期 2025-09-01；章节 无章标题\n【第1款】\n劳动合同期满，有下列情形之一的，人民法院认定劳动合同期限依法自动续延，不属于用人单位未订立书面劳动合同的情形：\n（一）劳动合同法第四十二条规定的用人单位不得解除劳动合同的；\n（二）劳动合同法实施条例第十七条规定的服务期尚未到期的；\n（三）工会法第十九条规定的任期未届满的。\n\n日期是语料版本的施行日期，不是每款首次生效日期。reason 解释具体连接机制，confidence 为 0 到 1 的数字。不需要款号、项号或逐字证据。scope 仅 SUPERSEDES 要填，其他填空字符串。NONE 的 direction 约定填 A->B。\n只输出 JSON：{\"relation\":\"SUPERSEDES|ELABORATES|SANCTIONS|NONE\",\"direction\":\"A->B|B->A\",\"scope\":\"\",\"reason\":\"...\",\"confidence\":0.0}\n"
+      }
+    ]
+  },
+  "response": {
+    "id": "b0b23642-db7f-4578-9e76-4035c73e42f4",
+    "object": "chat.completion",
+    "created": 1795675664,
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"relation\":\"NONE\",\"direction\":\"A->B\",\"scope\":\"\",\"reason\":\"A条禁止非全日制用工约定试用期，B条规定劳动合同期满后特定情形下自动续延且不属于未订立书面劳动合同，二者主题不同，无引用或冲突，无法确立替代、细化或罚则关系。\",\"confidence\":0.95}"
+        },
+        "logprobs": null,
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 630,
+      "completion_tokens": 71,
+      "total_tokens": 701,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 502
+    },
+    "system_fingerprint": "bc19ba97cbe016479903222bb1578db6"
+  },
+  "attempts": 1,
+  "request_errors": []
+}

@@ -1,0 +1,52 @@
+{
+  "model": "deepseek-flash",
+  "called_at": "2026-11-26T06:49:16+00:00",
+  "prompt_hash": "00f647d5b05588c3164b2a9dbcf1f93dfe6dd39e513522d37bc44e98f89eff98",
+  "request": {
+    "model": "deepseek-flash",
+    "temperature": 0,
+    "thinking": {
+      "type": "disabled"
+    },
+    "response_format": {
+      "type": "json_object"
+    },
+    "max_tokens": 1024,
+    "messages": [
+      {
+        "role": "user",
+        "content": "你是劳动法律知识图谱的标注员。只依据所给两条有效原文、法规和日期，从下列三种关系中选一种，无法确立时选 NONE。禁止仅凭主题相似、常识推断、平行重复或引文猜测连边。\n- SUPERSEDES：新法或特别法对同一事项与旧法规定不一致，未明文废止，但在一定范围内替代旧法。方向是优先适用条文→实际被替代条文。scope 必须写具体被替代范围，保留旧条在范围外的适用可能。只有时间更新、一般性差异或规定互补不组成替代。《劳动争议调解仲裁法》第27条的一年仲裁时效替代《劳动法》第82条六十日是例子。\n- ELABORATES：只有不同法规可用。无显式引用且不冲突，一条增添程序、要件、标准等具体内容以细化或执行另一条；方向为细化条文→基础条文。不要求特定法规层级。相似主题、完全平行的表达、或明示引用另一条不构成。引用法规名称而未明确指向该条时，仍可判断相应实体细化。\n- SANCTIONS：一条明确规定违反另一条行为规范（义务、禁止或法定限度）的法律责任、罚则或赔偿；两条可以属同一法规。方向是罚则→行为规范。违法解除赔偿规则可指向具体的试用期解除限制和解除的法定条件；违法约定试用期的后果可指向试用期上限。不要把后果计算公式、事实认定或一般待遇当作行为规范。\n\n【A】《工伤保险条例》第二十八条；法规 工伤保险条例；语料版本施行日期 2011-01-01；章节 第四章 劳动能力鉴定\n【第1款】\n自劳动能力鉴定结论作出之日起1年后，工伤职工或者其近亲属、所在单位或者经办机构认为伤残情况发生变化的，可以申请劳动能力复查鉴定。\n\n【B】《社会保险法》第三十六条；法规 中华人民共和国社会保险法；语料版本施行日期 2018-12-29；章节 第四章 工伤保险\n【第1款】\n职工因工作原因受到事故伤害或者患职业病，且经工伤认定的，享受工伤保险待遇；其中，经劳动能力鉴定丧失劳动能力的，享受伤残待遇。\n【第2款】\n工伤认定和劳动能力鉴定应当简捷、方便。\n\n日期是语料版本的施行日期，不是每款首次生效日期。reason 解释具体连接机制，confidence 为 0 到 1 的数字。不需要款号、项号或逐字证据。scope 仅 SUPERSEDES 要填，其他填空字符串。NONE 的 direction 约定填 A->B。\n只输出 JSON：{\"relation\":\"SUPERSEDES|ELABORATES|SANCTIONS|NONE\",\"direction\":\"A->B|B->A\",\"scope\":\"\",\"reason\":\"...\",\"confidence\":0.0}\n"
+      }
+    ]
+  },
+  "response": {
+    "id": "28024443-d4a2-4e0b-a061-e8f1d6f0f9c2",
+    "object": "chat.completion",
+    "created": 1795675754,
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"relation\":\"NONE\",\"direction\":\"A->B\",\"scope\":\"\",\"reason\":\"A条规定劳动能力复查鉴定的申请条件（结论作出1年后、伤残情况变化），B条规定工伤认定和劳动能力鉴定后享受待遇及鉴定应简捷方便。两者主题相关但无显式引用，且不构成程序细化或执行关系：A的复查鉴定程序并非对B待遇享受条件或简捷方便要求的细化，B也未规定复查鉴定的具体程序。无替代或罚则关系。\",\"confidence\":0.9}"
+        },
+        "logprobs": null,
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 631,
+      "completion_tokens": 113,
+      "total_tokens": 744,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 503
+    },
+    "system_fingerprint": "bc19ba97cbe016479903222bb1578db6"
+  },
+  "attempts": 1,
+  "request_errors": []
+}

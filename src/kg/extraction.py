@@ -198,20 +198,23 @@ class ExistingNames:
             self.name_vectors.update(zip(new, self.encoder.encode(new)))
 
 
-def extract_articles(articles, api, names=None, normalizations=None):
+def extract_articles(articles, api, names=None, normalizations=None, *, replay_names=None, replay_ids=(), progress=False):
     terms, discarded, calls = [], [], []
-    for article in articles:
+    for index, article in enumerate(articles, 1):
+        prior_names = replay_names if article["id"] in replay_ids else names
         bounds = limits(article)
         content = prompt(
             "extract", cite=article["cite"], text=valid_text(article),
             procedures="；".join(f"{name}（{'、'.join(aliases)}）" if aliases else name
                                 for name, aliases in PROCEDURE_ALIASES.items()),
-            existing_names=json.dumps(names.nearest(article["id"]) if names else {}, ensure_ascii=False),
+            existing_names=json.dumps(prior_names.nearest(article["id"]) if prior_names else {}, ensure_ascii=False),
             max_situations=bounds["situations"], max_consequences=bounds["consequences"],
             banned_concepts="、".join(sorted(GENERIC_NAMES)), parties="、".join(PARTIES),
         )
         call = api.call("extract", article["id"], content)
         calls.append(("extract", article["id"], call))
+        if progress and (index % 25 == 0 or index == len(articles)):
+            print(f"逐条抽取 {index}/{len(articles)}，缓存命中 {sum(row.get('hit', False) for _, _, row in calls)}。", flush=True)
         if call["value"] is None:
             continue
         accepted, rejected = validate_extraction(article, call["value"], normalizations)
@@ -219,4 +222,6 @@ def extract_articles(articles, api, names=None, normalizations=None):
         discarded.extend(rejected)
         if names:
             names.update(accepted)
+        if replay_names and prior_names is replay_names:
+            replay_names.update(accepted)
     return terms, discarded, calls

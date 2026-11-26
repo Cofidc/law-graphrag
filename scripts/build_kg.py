@@ -18,6 +18,8 @@ from src.kg.extraction import ExistingNames, extract_articles, valid_text
 from src.kg.output import EDGE_TYPES, NODE_LABELS, add_extracted, degree_stats, identify_edges, write_jsonl, write_review
 from src.kg.rules import rule_graph
 from src.kg.sample import PILOT_SEED, ordered_articles, pilot_scope, select_pilot
+from src.kg.sanctions import candidate_stats, discover_sanctions
+from src.kg.synonym_rules import add_synonym_edges
 from src.retrieval.corpus import index_text, read_jsonl
 from src.retrieval.embeddings import BgeM3, article_embeddings
 
@@ -42,6 +44,8 @@ def model_registry(api, kg_dir):
         registry = json.loads(path.read_text(encoding="utf-8"))
         if api.model in registry["available"]:
             return registry, 0
+    if not api.allow_network:
+        raise RequestFailed("仅缓存模式缺少已验证的模型清单。")
     models = api.client.list_models()
     if api.model not in models:
         raise RequestFailed(f"模型 {api.model} 不在可用清单中：{', '.join(models)}")
@@ -50,9 +54,8 @@ def model_registry(api, kg_dir):
     return registry, 1
 
 
-def build(data, selected, articles, references, manifest, api, encoder, scope, questions):
+def build(data, selected, articles, references, manifest, api, encoder, scope, questions, *, pilot):
     kg_dir = data / "kg"
-    pilot = scope is not None
     if pilot:
         write_json(kg_dir / "pilot_scope.json", scope)
     registry, discovery_requests = model_registry(api, kg_dir)
@@ -65,8 +68,14 @@ def build(data, selected, articles, references, manifest, api, encoder, scope, q
 
     print(f"抽取 {len(selected)} 条法条…", flush=True)
     names = ExistingNames(vectors, encoder, original_text)
-    terms, discarded, extract_calls = extract_articles(selected, api, names, normalizations)
-    pairs = candidate_pairs(articles, selected, references, vectors)
+    replay_names = ExistingNames(vectors, encoder, original_text) if not pilot else None
+    replay_ids = set(scope["selected_ids"]) if not pilot else set()
+    terms, discarded, extract_calls = extract_articles(
+        selected, api, names, normalizations, replay_names=replay_names, replay_ids=replay_ids, progress=True
+    )
+    print("发现法律责任章条文的罚则候选…", flush=True)
+    proposals, sanction_drops, sanction_calls = discover_sanctions(ordered_articles(articles, manifest), selected, api)
+    pairs = candidate_pairs(articles, selected, references, vectors, proposals)
     print(f"判定 {len(pairs)} 个法条候选对…", flush=True)
     verdicts, pair_calls = judge_pairs(pairs, api, {law["slug"]: law for law in manifest})
     edges.extend(row["edge"] for row in verdicts if row["edge"])
@@ -74,10 +83,11 @@ def build(data, selected, articles, references, manifest, api, encoder, scope, q
     print(f"对齐 {len(terms)} 条已通过校验的抽取项…", flush=True)
     terms, synonyms, merges, alignment_decisions, align_calls = align_terms(terms, encoder, api, original_text)
     nodes, conflicts = add_extracted(nodes, edges, terms)
+    rule_about_count = add_synonym_edges(selected, synonyms, nodes, edges)
     edges = identify_edges(edges)
     node_counts = Counter(node["label"] for node in nodes.values())
     edge_counts = Counter(edge["type"] for edge in edges)
-    calls = extract_calls + pair_calls + align_calls
+    calls = extract_calls + sanction_calls + pair_calls + align_calls
     failures = [
         {"stage": stage, "key": key, "failure": row.get("failure"),
          "request_errors": row.get("errors") or row.get("generation_errors", [])}
@@ -90,7 +100,7 @@ def build(data, selected, articles, references, manifest, api, encoder, scope, q
     api_summary["model_discovery_requests"] = discovery_requests
     api_summary["by_stage"] = {
         stage: call_summary(row for kind, _, row in calls if kind == stage)
-        for stage in ("extract", "article_pairs", "align")
+        for stage in ("extract", "sanctions_candidates", "article_pairs", "align")
     }
     connectivity = check_questions(questions, references, edges)
     degrees = degree_stats(nodes, edges)
@@ -100,6 +110,10 @@ def build(data, selected, articles, references, manifest, api, encoder, scope, q
         "built_at": now(), "model": api.model, "temperature": 0, "thinking": "disabled",
         "model_registry": registry, "pilot_seed": PILOT_SEED if pilot else None,
         "source_article_count": len(selected), "candidate_corpus_article_count": len(articles),
+        "pilot_prompt_reuse": {
+            "article_count": len(replay_ids),
+            "cached": sum(row.get("hit", False) for _, key, row in extract_calls if key in replay_ids),
+        },
         "nodes": {label: node_counts[label] for label in NODE_LABELS},
         "edges": {kind: edge_counts[kind] for kind in EDGE_TYPES},
         "discarded_counts": dict(Counter(row["reason"] for row in discarded)),
@@ -111,15 +125,26 @@ def build(data, selected, articles, references, manifest, api, encoder, scope, q
         "article_pairs": {"cross_top_k": CROSS_TOP_K, "liability_top_k": LIABILITY_TOP_K,
                           "min_confidence": MIN_CONFIDENCE,
                           "outcomes": dict(Counter(row["outcome"] for row in verdicts)), "decisions": verdicts},
+        "sanctions": {**candidate_stats(verdicts), "model_proposals_before_cites_filter": len(proposals),
+                      "discarded_proposals": sanction_drops},
+        "rule_about_edges": rule_about_count,
         "api": api_summary, "api_failures_and_retries": failures,
         "degrees": degrees, "connectivity": connectivity,
     }
-    write_json(kg_dir / "build_log.json", log)
+    report_suffix = "_partial" if incomplete else ""
+    review_name = f"{'pilot' if pilot else 'full'}{report_suffix}_review.md"
+    log_name = f"{'pilot' if pilot else 'full'}_partial_build_log.json" if incomplete else "build_log.json"
+    write_json(kg_dir / log_name, log)
     if pilot:
-        write_review(kg_dir / "pilot_review.md", selected, nodes, edges, verdicts, discarded,
+        write_review(kg_dir / review_name, selected, nodes, edges, verdicts, discarded,
                      normalizations, failures, scope, connectivity)
+    else:
+        review_ids = set(scope["original_pilot_ids"])
+        review_articles = [row for row in selected if row["id"] in review_ids]
+        write_review(kg_dir / review_name, review_articles, nodes, edges, verdicts, discarded,
+                     normalizations, failures, scope, connectivity, articles_by_id)
     if incomplete:
-        raise RequestFailed("存在未完成的请求或判定，详情见 build_log.json。")
+        raise RequestFailed(f"存在未完成的请求或判定，详情见 {log_name}。")
     write_json(kg_dir / "synonyms.json", synonyms)
     write_json(kg_dir / "query_aliases.json", QUERY_ALIASES)
     write_jsonl(kg_dir / "nodes.jsonl", sorted(nodes.values(), key=lambda node: node["id"]))
@@ -132,27 +157,26 @@ def build(data, selected, articles, references, manifest, api, encoder, scope, q
 
 def main():
     parser = argparse.ArgumentParser(description="构建劳动争议法律知识图谱")
-    mode = parser.add_mutually_exclusive_group(required=True)
+    mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--pilot", action="store_true", help="原分层抽样加 20 题标准法条")
     mode.add_argument("--full", action="store_true", help="抽取全部有效法条")
+    parser.add_argument("--cache-only", action="store_true", help="仅使用已有响应缓存，缺失时输出部分核对报告")
     args = parser.parse_args()
     load_dotenv(ROOT / ".env")
     articles = read_jsonl(DATA / "articles.jsonl")
     manifest = json.loads((DATA / "manifest.json").read_text(encoding="utf-8"))
-    scope, questions = None, []
-    if args.pilot:
-        pilot_file = DATA / "kg" / "pilot_ids.json"
-        if not pilot_file.exists():
-            write_json(pilot_file, [article["id"] for article in select_pilot(articles)])
-        ids = json.loads(pilot_file.read_text(encoding="utf-8"))
-        questions = read_jsonl(DATA / "testset" / "cross_draft.jsonl")
-        selected, scope = pilot_scope(articles, manifest, ids, questions)
-    else:
-        selected = ordered_articles([a for a in articles if a["status"] != "repealed"], manifest)
+    pilot_file = DATA / "kg" / "pilot_ids.json"
+    if not pilot_file.exists():
+        write_json(pilot_file, [article["id"] for article in select_pilot(articles)])
+    ids = json.loads(pilot_file.read_text(encoding="utf-8"))
+    questions = read_jsonl(DATA / "testset" / "cross_draft.jsonl")
+    pilot_selected, scope = pilot_scope(articles, manifest, ids, questions)
+    selected = pilot_selected if args.pilot else ordered_articles([a for a in articles if a["status"] != "repealed"], manifest)
     references = read_jsonl(DATA / "edges_refs.jsonl")
-    api = CachedCalls(DeepSeek(os.getenv("DEEPSEEK_API_KEY")), DATA / "kg" / "raw" / f"v{SCHEMA}")
+    api = CachedCalls(DeepSeek(os.getenv("DEEPSEEK_API_KEY")), DATA / "kg" / "raw" / f"v{SCHEMA}",
+                      allow_network=not args.cache_only)
     try:
-        build(DATA, selected, articles, references, manifest, api, LazyEncoder(), scope, questions)
+        build(DATA, selected, articles, references, manifest, api, LazyEncoder(), scope, questions, pilot=args.pilot)
     except RequestFailed as error:
         parser.exit(1, f"{error}\n")
 

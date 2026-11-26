@@ -1,6 +1,7 @@
 import hashlib
 import json
 from collections import Counter, defaultdict
+from random import Random
 
 from src.kg.align import SEEDS
 from src.kg.api import atomic_write
@@ -89,7 +90,8 @@ def degree_stats(nodes, edges):
 def verdict_line(row):
     raw = row["result"] or {}
     routes = "、".join(
-        f"{r['seed']} {r['route']} 第 {r['rank']} 位（{r['similarity']:.4f}）"
+        (f"{r['seed']} 模型候选：{r['reason']}" if r["route"] == "liability_model"
+         else f"{r['seed']} {r['route']} 第 {r['rank']} 位（{r['similarity']:.4f}）")
         for r in row["candidates"]
     )
     return (
@@ -100,8 +102,31 @@ def verdict_line(row):
     )
 
 
-def write_review(path, selected, nodes, edges, verdicts, discarded, normalizations, failures, scope, connectivity):
-    lines = ["# 阶段 2B 试点抽取核对", "", f"共 {len(selected)} 条法条。"]
+def stratified_pair_sample(verdicts, size=30, seed=42):
+    groups = {kind: [row for row in verdicts if row["edge"] and row["edge"]["type"] == kind] for kind in PAIR_TYPES}
+    total = sum(map(len, groups.values()))
+    if total <= size:
+        return [row for rows in groups.values() for row in rows]
+    quotas = {kind: len(rows) * size / total for kind, rows in groups.items()}
+    floor = int(size >= sum(bool(rows) for rows in groups.values()))
+    counts = {kind: max(floor, int(quotas[kind])) if rows else 0 for kind, rows in groups.items()}
+    while sum(counts.values()) < size:
+        kind = max((k for k in groups if counts[k] < len(groups[k])), key=lambda k: (quotas[k] - counts[k], k))
+        counts[kind] += 1
+    while sum(counts.values()) > size:
+        kind = max((k for k in groups if counts[k] > floor), key=lambda k: (counts[k] - quotas[k], k))
+        counts[kind] -= 1
+    rng = Random(seed)
+    return [row for kind, rows in groups.items()
+            for row in rng.sample(sorted(rows, key=lambda row: (row["a"], row["b"])), counts[kind])]
+
+
+def write_review(path, selected, nodes, edges, verdicts, discarded, normalizations, failures, scope, connectivity,
+                 full_articles=None):
+    title = "阶段 2C 全量图谱抽取核对" if full_articles else "阶段 2B 试点抽取核对"
+    lines = [f"# {title}", "", f"共 {len(selected)} 条法条。"]
+    if "_partial_" in path.stem:
+        lines.extend(["", "当前只包含可读取的缓存结果。图谱与连通性统计尚未完成。"])
     lines.extend(["", connectivity_markdown(connectivity)])
     sample = set(scope["original_pilot_ids"])
     questions = scope["test_gold_articles"]
@@ -136,4 +161,14 @@ def write_review(path, selected, nodes, edges, verdicts, discarded, normalizatio
             lines.extend(["", "### 丢弃、格式规范化和请求异常", ""])
             lines.extend(f"- `{json.dumps(row, ensure_ascii=False)}`" for row in diagnostics)
         lines.append("")
+    if full_articles:
+        lines.extend(["## 法条对关系分层抽样", "", "在已入图关系中按类型比例抽样，固定随机种子 42。", ""])
+        for row in stratified_pair_sample(verdicts):
+            edge = row["edge"]
+            lines.extend([f"### {edge['type']} · {edge['src']} → {edge['dst']}", "", verdict_line(row), ""])
+            for key in (edge["src"], edge["dst"]):
+                article = full_articles[key]
+                lines.extend([f"**{article['cite']}**", ""])
+                lines.extend(f"> {line}" for line in article["text"].splitlines())
+                lines.append("")
     atomic_write(path, "\n".join(lines))

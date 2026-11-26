@@ -15,6 +15,10 @@ SEEDS = SEED_TABLES["strict"]
 QUERY_ALIASES = SEED_TABLES["query"]
 SEED_NAMES = {alias: name for name, aliases in SEEDS.items() for alias in aliases}
 TEMPLATE_WORDS = re.compile(r"用人单位|劳动者|用工单位|劳务派遣单位|职工|人民法院|应当|可以|依法")
+BLOCKED_MERGES = {
+    frozenset(("用人单位未依法缴纳工伤保险费发生工伤事故", "用人单位未参加工伤保险职工发生工伤")),
+    frozenset(("职工被诊断鉴定为职业病", "职工患职业病")),
+}
 
 
 def strict_name(label, name, original_text=None):
@@ -65,7 +69,7 @@ def align_terms(terms, encoder, api, original_text=None):
         cache_key = hashlib.sha256(key.encode("utf-8")).hexdigest()
         return pair, key, api.call("align", cache_key, content)
 
-    with ThreadPoolExecutor(max_workers=8) as pool:
+    with ThreadPoolExecutor(max_workers=24) as pool:
         judged = list(pool.map(judge, pairs))
 
     groups, calls, decisions = {}, [], []
@@ -77,13 +81,15 @@ def align_terms(terms, encoder, api, original_text=None):
             decision not in ("yes", "no") or not isinstance(reason, str) or not reason.strip()
         ):
             call["failure"] = "invalid_verdict"
+        members = groups.get((label, left), {left}) | groups.get((label, right), {right})
+        blocked = any(pair <= members for pair in BLOCKED_MERGES)
         decisions.append({
             "label": label, "left": left, "right": right, "similarity": round(similarity, 6),
             "decision": decision, "reason": reason, "failure": call.get("failure"),
+            "blocked_by_review": blocked,
         })
-        if decision != "yes" or call.get("failure"):
+        if decision != "yes" or call.get("failure") or blocked:
             continue
-        members = groups.get((label, left), {left}) | groups.get((label, right), {right})
         for name in members:
             groups[label, name] = members
 

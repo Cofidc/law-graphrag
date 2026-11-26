@@ -1,0 +1,52 @@
+{
+  "model": "deepseek-flash",
+  "called_at": "2026-11-26T06:49:27+00:00",
+  "prompt_hash": "ef860cb8e1edef958424b49bee6dec2c6172d7d4d0f398befb10c4fe69587d29",
+  "request": {
+    "model": "deepseek-flash",
+    "temperature": 0,
+    "thinking": {
+      "type": "disabled"
+    },
+    "response_format": {
+      "type": "json_object"
+    },
+    "max_tokens": 1024,
+    "messages": [
+      {
+        "role": "user",
+        "content": "你是劳动法律知识图谱的标注员。只依据所给两条有效原文、法规和日期，从下列三种关系中选一种，无法确立时选 NONE。禁止仅凭主题相似、常识推断、平行重复或引文猜测连边。\n- SUPERSEDES：新法或特别法对同一事项与旧法规定不一致，未明文废止，但在一定范围内替代旧法。方向是优先适用条文→实际被替代条文。scope 必须写具体被替代范围，保留旧条在范围外的适用可能。只有时间更新、一般性差异或规定互补不组成替代。《劳动争议调解仲裁法》第27条的一年仲裁时效替代《劳动法》第82条六十日是例子。\n- ELABORATES：只有不同法规可用。无显式引用且不冲突，一条增添程序、要件、标准等具体内容以细化或执行另一条；方向为细化条文→基础条文。不要求特定法规层级。相似主题、完全平行的表达、或明示引用另一条不构成。引用法规名称而未明确指向该条时，仍可判断相应实体细化。\n- SANCTIONS：一条明确规定违反另一条行为规范（义务、禁止或法定限度）的法律责任、罚则或赔偿；两条可以属同一法规。方向是罚则→行为规范。违法解除赔偿规则可指向具体的试用期解除限制和解除的法定条件；违法约定试用期的后果可指向试用期上限。不要把后果计算公式、事实认定或一般待遇当作行为规范。\n\n【A】《工伤保险条例》第六十一条；法规 工伤保险条例；语料版本施行日期 2011-01-01；章节 第七章 法律责任\n【第1款】\n从事劳动能力鉴定的组织或者个人有下列情形之一的，由社会保险行政部门责令改正，处2000元以上1万元以下的罚款；情节严重，构成犯罪的，依法追究刑事责任：\n(一)提供虚假鉴定意见的；\n(二)提供虚假诊断证明的；\n(三)收受当事人财物的。\n\n【B】《工伤保险条例》第二十二条；法规 工伤保险条例；语料版本施行日期 2011-01-01；章节 第四章 劳动能力鉴定\n【第1款】\n劳动能力鉴定是指劳动功能障碍程度和生活自理障碍程度的等级鉴定。\n【第2款】\n劳动功能障碍分为十个伤残等级，最重的为一级，最轻的为十级。\n【第3款】\n生活自理障碍分为三个等级：生活完全不能自理、生活大部分不能自理和生活部分不能自理。\n【第4款】\n劳动能力鉴定标准由国务院社会保险行政部门会同国务院卫生行政部门等部门制定。\n\n日期是语料版本的施行日期，不是每款首次生效日期。reason 解释具体连接机制，confidence 为 0 到 1 的数字。不需要款号、项号或逐字证据。scope 仅 SUPERSEDES 要填，其他填空字符串。NONE 的 direction 约定填 A->B。\n只输出 JSON：{\"relation\":\"SUPERSEDES|ELABORATES|SANCTIONS|NONE\",\"direction\":\"A->B|B->A\",\"scope\":\"\",\"reason\":\"...\",\"confidence\":0.0}\n"
+      }
+    ]
+  },
+  "response": {
+    "id": "66ca7dc8-1da3-421f-9c5f-1c15ce8372a5",
+    "object": "chat.completion",
+    "created": 1795675765,
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"relation\":\"SANCTIONS\",\"direction\":\"A->B\",\"scope\":\"\",\"reason\":\"A条（第六十一条）规定劳动能力鉴定组织或个人提供虚假鉴定意见、虚假诊断证明、收受财物等违法行为的行政罚款和刑事责任，这些行为直接违反B条（第二十二条）确立的劳动能力鉴定定义与等级鉴定制度所要求的鉴定职责规范，属于对违反劳动能力鉴定行为规范的法律责任规定。\",\"confidence\":0.82}"
+        },
+        "logprobs": null,
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 689,
+      "completion_tokens": 94,
+      "total_tokens": 783,
+      "prompt_tokens_details": {
+        "cached_tokens": 256
+      },
+      "prompt_cache_hit_tokens": 256,
+      "prompt_cache_miss_tokens": 433
+    },
+    "system_fingerprint": "bc19ba97cbe016479903222bb1578db6"
+  },
+  "attempts": 1,
+  "request_errors": []
+}

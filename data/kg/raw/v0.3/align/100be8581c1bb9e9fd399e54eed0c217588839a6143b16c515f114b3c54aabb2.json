@@ -1,0 +1,52 @@
+{
+  "model": "deepseek-flash",
+  "called_at": "2026-11-26T07:06:38+00:00",
+  "prompt_hash": "8e91058cd8930fae7d1aad6461242a6f0731279df152da8d489edf75647e8528",
+  "request": {
+    "model": "deepseek-flash",
+    "temperature": 0,
+    "thinking": {
+      "type": "disabled"
+    },
+    "response_format": {
+      "type": "json_object"
+    },
+    "max_tokens": 1024,
+    "messages": [
+      {
+        "role": "user",
+        "content": "你是劳动法律知识图谱标注员。只有两个名称法律含义完全相同、可以在各自法条语境互换时，才判 yes。主体、承担方、适用范围、构成要件、后果或分档数字有差异，一律判 no。并列事项、上下位关系、部分重叠或不确定均判 no。\n反例：“用人单位作出辞退决定”≠“用人单位作出开除决定”；“职工因工作原因受到事故伤害”≠“职工发生工伤”。“经济补偿”≠“竞业限制经济补偿”。事故伤害也不能替代职业病等其他工伤情形。\n“用人单位未依法缴纳工伤保险费发生工伤事故”≠“用人单位未参加工伤保险职工发生工伤”，欠缴情形并不等于从未参保。\n“职工被诊断鉴定为职业病”≠“职工患职业病”，经诊断鉴定是额外的法律事实。\n\n类型：Situation\nA：劳动者与用人单位达成解除或终止劳动合同协议\nB：用人单位与劳动者订立和解除劳动合同\n\n只输出 JSON，例如 {\"decision\":\"no\",\"reason\":\"两者适用人群不同\"}。\n"
+      }
+    ]
+  },
+  "response": {
+    "id": "13b0183f-2cd0-4414-bd17-af78c2786c9b",
+    "object": "chat.completion",
+    "created": 1795676796,
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"decision\":\"no\",\"reason\":\"A指双方协商一致达成解除或终止协议，B指用人单位与劳动者订立和解除劳动合同，后者包含订立环节且解除主体与方式不同，法律含义与构成要件不一致\"}"
+        },
+        "logprobs": null,
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 239,
+      "completion_tokens": 46,
+      "total_tokens": 285,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 239
+    },
+    "system_fingerprint": "bc19ba97cbe016479903222bb1578db6"
+  },
+  "attempts": 1,
+  "request_errors": []
+}

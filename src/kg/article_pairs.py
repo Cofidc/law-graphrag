@@ -3,6 +3,7 @@ from math import isfinite
 
 from src.kg.api import prompt
 from src.kg.extraction import valid_text
+from src.kg.sanctions import is_liability
 
 CROSS_TOP_K = 5
 LIABILITY_TOP_K = 8
@@ -10,7 +11,7 @@ MIN_CONFIDENCE = 0.7
 PAIR_TYPES = ("SUPERSEDES", "ELABORATES", "SANCTIONS")
 
 
-def candidate_pairs(articles, selected, references, vectors):
+def candidate_pairs(articles, selected, references, vectors, sanctions=()):
     indexed = {article["id"]: article for article in articles if article["id"] in vectors}
     citations = {frozenset((ref["src"], ref["dst"])) for ref in references if ref["resolved"]}
     pairs = {}
@@ -22,12 +23,17 @@ def candidate_pairs(articles, selected, references, vectors):
                   if dst in indexed and dst != src and frozenset((src, dst)) not in citations}
         ranked = sorted(scores, key=lambda dst: (-scores[dst], dst))
         groups = {"cross": [dst for dst in ranked if indexed[dst]["slug"] != source["slug"]][:CROSS_TOP_K]}
-        if "法律责任" in (source["chapter"] or ""):
+        if is_liability(source):
             groups["liability"] = ranked[:LIABILITY_TOP_K]
         for route, candidates in groups.items():
             for rank, dst in enumerate(candidates, 1):
                 pair = pairs.setdefault(frozenset((src, dst)), (source, indexed[dst], []))
                 pair[2].append({"route": route, "seed": src, "rank": rank, "similarity": round(scores[dst], 6)})
+    for src, dst, reason in sanctions:
+        key = frozenset((src, dst))
+        if src != dst and src in indexed and dst in indexed and key not in citations:
+            pair = pairs.setdefault(key, (indexed[src], indexed[dst], []))
+            pair[2].append({"route": "liability_model", "seed": src, "reason": reason})
     return list(pairs.values())
 
 
@@ -63,6 +69,10 @@ def judge_pairs(pairs, api, laws):
     def judge(pair):
         a, b, routes = pair
         key = f"{a['id']}--{b['id']}"
+        reverse_key = f"{b['id']}--{a['id']}"
+        has_cache = getattr(api, "has_cache", None)
+        if has_cache and not has_cache("article_pairs", key) and has_cache("article_pairs", reverse_key):
+            a, b, key = b, a, reverse_key
         content = prompt(
             "article_pairs", a_cite=a["cite"], b_cite=b["cite"],
             a_law=laws[a["slug"]]["title"], b_law=laws[b["slug"]]["title"],
@@ -79,6 +89,6 @@ def judge_pairs(pairs, api, laws):
         }
         return verdict, ("article_pairs", key, call)
 
-    with ThreadPoolExecutor(max_workers=12) as pool:
+    with ThreadPoolExecutor(max_workers=24) as pool:
         results = list(pool.map(judge, pairs))
     return [result[0] for result in results], [result[1] for result in results]

@@ -71,10 +71,18 @@ class DeepSeek:
 
 
 class CachedCalls:
-    def __init__(self, client, raw_dir, model=MODEL):
+    def __init__(self, client, raw_dir, model=MODEL, *, allow_network=True):
         self.client = client
         self.raw_dir = raw_dir
         self.model = model
+        self.allow_network = allow_network
+        self.billing_blocked = False
+
+    def has_cache(self, stage, key):
+        return self.cache_path(stage, key).exists()
+
+    def cache_path(self, stage, key):
+        return self.raw_dir / stage / (key.replace(":", "_") + ".json")
 
     def call(self, stage, key, content):
         prompt_hash = hashlib.sha256(content.encode("utf-8")).hexdigest()
@@ -83,10 +91,10 @@ class CachedCalls:
             "temperature": 0,
             "thinking": {"type": "disabled"},
             "response_format": {"type": "json_object"},
-            "max_tokens": 4096 if stage == "extract" else 1024,
+            "max_tokens": 4096 if stage in ("extract", "sanctions_candidates") else 1024,
             "messages": [{"role": "user", "content": content}],
         }
-        path = self.raw_dir / stage / (key.replace(":", "_") + ".json")
+        path = self.cache_path(stage, key)
         if path.exists():
             cached = json.loads(path.read_text(encoding="utf-8"))
             if cached.get("prompt_hash") == prompt_hash and cached.get("request") == request:
@@ -99,6 +107,9 @@ class CachedCalls:
                 cached = json.loads(path.read_text(encoding="utf-8"))
                 return self.parse(cached, hit=True, attempts=0, errors=[])
 
+        if not self.allow_network or self.billing_blocked:
+            return {"attempts": 0, "errors": [], "value": None,
+                    "failure": "billing_blocked" if self.billing_blocked else "cache_miss"}
         errors = []
         for attempt in range(1, 4):
             try:
@@ -106,6 +117,9 @@ class CachedCalls:
                 break
             except RequestFailed as error:
                 errors.append(str(error))
+                if str(error) == "HTTP 402":
+                    self.billing_blocked = True
+                    return {"attempts": attempt, "errors": errors, "failure": "billing_blocked", "value": None}
                 if attempt < 3:
                     time.sleep(2 ** (attempt - 1))
         else:
@@ -140,7 +154,8 @@ class CachedCalls:
 
 
 def call_summary(records):
-    counts, usage, current_usage = Counter(), Counter(), Counter()
+    counts = Counter(attempts=0, generation_attempts=0, cache_hits=0, responses=0)
+    usage, current_usage = Counter(), Counter()
     dates, response_models = set(), set()
     for record in records:
         counts["attempts"] += record["attempts"]

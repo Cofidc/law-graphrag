@@ -1,0 +1,52 @@
+{
+  "model": "deepseek-flash",
+  "called_at": "2026-11-26T07:06:41+00:00",
+  "prompt_hash": "1968a46aa64191f8e0c30408d67e2230c9a1cc9bfc16ad4ad280ef81753ed28c",
+  "request": {
+    "model": "deepseek-flash",
+    "temperature": 0,
+    "thinking": {
+      "type": "disabled"
+    },
+    "response_format": {
+      "type": "json_object"
+    },
+    "max_tokens": 1024,
+    "messages": [
+      {
+        "role": "user",
+        "content": "你是劳动法律知识图谱标注员。只有两个名称法律含义完全相同、可以在各自法条语境互换时，才判 yes。主体、承担方、适用范围、构成要件、后果或分档数字有差异，一律判 no。并列事项、上下位关系、部分重叠或不确定均判 no。\n反例：“用人单位作出辞退决定”≠“用人单位作出开除决定”；“职工因工作原因受到事故伤害”≠“职工发生工伤”。“经济补偿”≠“竞业限制经济补偿”。事故伤害也不能替代职业病等其他工伤情形。\n“用人单位未依法缴纳工伤保险费发生工伤事故”≠“用人单位未参加工伤保险职工发生工伤”，欠缴情形并不等于从未参保。\n“职工被诊断鉴定为职业病”≠“职工患职业病”，经诊断鉴定是额外的法律事实。\n\n类型：Situation\nA：依法订立集体合同\nB：用人单位报送集体合同\n\n只输出 JSON，例如 {\"decision\":\"no\",\"reason\":\"两者适用人群不同\"}。\n"
+      }
+    ]
+  },
+  "response": {
+    "id": "99e2d443-0e64-4fbd-8796-8a852c2f6b83",
+    "object": "chat.completion",
+    "created": 1795676799,
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"decision\":\"no\",\"reason\":\"两者主体与法律行为不同：A为订立集体合同的行为，B为用人单位向劳动行政部门报送集体合同的程序义务，不能互换。\"}"
+        },
+        "logprobs": null,
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 231,
+      "completion_tokens": 37,
+      "total_tokens": 268,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 231
+    },
+    "system_fingerprint": "bc19ba97cbe016479903222bb1578db6"
+  },
+  "attempts": 1,
+  "request_errors": []
+}

@@ -1,0 +1,55 @@
+{
+  "model": "deepseek-flash",
+  "called_at": "2026-11-26T06:49:30+00:00",
+  "prompt_hash": "e1c19f8bb196e50eceda8cc7238691e6e507f259b1429cd4d2e82b8f81042fe9",
+  "request": {
+    "model": "deepseek-flash",
+    "temperature": 0,
+    "thinking": {
+      "type": "disabled"
+    },
+    "response_format": {
+      "type": "json_object"
+    },
+    "max_tokens": 1024,
+    "messages": [
+      {
+        "role": "user",
+        "content": "你是劳动法律知识图谱的标注员。只依据所给两条有效原文、法规和日期，从下列三种关系中选一种，无法确立时选 NONE。禁止仅凭主题相似、常识推断、平行重复或引文猜测连边。\n- SUPERSEDES：新法或特别法对同一事项与旧法规定不一致，未明文废止，但在一定范围内替代旧法。方向是优先适用条文→实际被替代条文。scope 必须写具体被替代范围，保留旧条在范围外的适用可能。只有时间更新、一般性差异或规定互补不组成替代。《劳动争议调解仲裁法》第27条的一年仲裁时效替代《劳动法》第82条六十日是例子。\n- ELABORATES：只有不同法规可用。无显式引用且不冲突，一条增添程序、要件、标准等具体内容以细化或执行另一条；方向为细化条文→基础条文。不要求特定法规层级。相似主题、完全平行的表达、或明示引用另一条不构成。引用法规名称而未明确指向该条时，仍可判断相应实体细化。\n- SANCTIONS：一条明确规定违反另一条行为规范（义务、禁止或法定限度）的法律责任、罚则或赔偿；两条可以属同一法规。方向是罚则→行为规范。违法解除赔偿规则可指向具体的试用期解除限制和解除的法定条件；违法约定试用期的后果可指向试用期上限。不要把后果计算公式、事实认定或一般待遇当作行为规范。\n\n【A】《工伤保险条例》第六十四条；法规 工伤保险条例；语料版本施行日期 2011-01-01；章节 第八章 附则\n【第1款】\n本条例所称工资总额，是指用人单位直接支付给本单位全部职工的劳动报酬总额。\n【第2款】\n本条例所称本人工资，是指工伤职工因工作遭受事故伤害或者患职业病前12个月平均月缴费工资。本人工资高于统筹地区职工平均工资300%的，按照统筹地区职工平均工资的300%计算；本人工资低于统筹地区职工平均工资60%的，按照统筹地区职工平均工资的60%计算。\n\n【B】《社会保险法》第三十五条；法规 中华人民共和国社会保险法；语料版本施行日期 2018-12-29；章节 第四章 工伤保险\n【第1款】\n用人单位应当按照本单位职工工资总额，根据社会保险经办机构确定的费率缴纳工伤保险费。\n\n日期是语料版本的施行日期，不是每款首次生效日期。reason 解释具体连接机制，confidence 为 0 到 1 的数字。不需要款号、项号或逐字证据。scope 仅 SUPERSEDES 要填，其他填空字符串。NONE 的 direction 约定填 A->B。\n只输出 JSON：{\"relation\":\"SUPERSEDES|ELABORATES|SANCTIONS|NONE\",\"direction\":\"A->B|B->A\",\"scope\":\"\",\"reason\":\"...\",\"confidence\":0.0}\n"
+      }
+    ]
+  },
+  "response": {
+    "id": "7122aefb-b3c1-44bc-9f83-787c1de419f6",
+    "object": "chat.completion",
+    "created": 1795675768,
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"relation\":\"ELABORATES\",\"direction\":\"A->B\",\"scope\":\"\",\"reason\":\"《工伤保险条例》第六十四条对“工资总额”作出定义，明确其指用人单位直接支付给本单位全部职工的劳动报酬总额，为《社会保险法》第三十五条中用人单位按“本单位职工工资总额”缴纳工伤保险费的计算基础提供了具体界定，属于对基础条文用语的细化，二者不冲突。\",\"confidence\":0.82}"
+        },
+        "logprobs": null,
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 653,
+      "completion_tokens": 91,
+      "total_tokens": 744,
+      "prompt_tokens_details": {
+        "cached_tokens": 256
+      },
+      "prompt_cache_hit_tokens": 256,
+      "prompt_cache_miss_tokens": 397
+    },
+    "system_fingerprint": "bc19ba97cbe016479903222bb1578db6"
+  },
+  "attempts": 3,
+  "request_errors": [
+    "HTTP 429",
+    "HTTP 429"
+  ]
+}
