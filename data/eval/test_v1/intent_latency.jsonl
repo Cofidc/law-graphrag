@@ -1,0 +1,80 @@
+{"qid": "N001", "seconds": 0.6509976999986975, "cache_hit": false, "attempts": 1, "failure": null, "errors": [], "source": "deepseek", "intents": ["condition"], "out_of_scope": false}
+{"qid": "N002", "seconds": 0.8482586999998603, "cache_hit": false, "attempts": 1, "failure": null, "errors": [], "source": "deepseek", "intents": ["condition"], "out_of_scope": false}
+{"qid": "N003", "seconds": 0.9684443999994983, "cache_hit": false, "attempts": 1, "failure": null, "errors": [], "source": "deepseek", "intents": ["condition"], "out_of_scope": false}
+{"qid": "N004", "seconds": 1.11897449999924, "cache_hit": false, "attempts": 1, "failure": null, "errors": [], "source": "deepseek", "intents": ["condition"], "out_of_scope": false}
+{"qid": "N005", "seconds": 1.1033150000002934, "cache_hit": false, "attempts": 1, "failure": null, "errors": [], "source": "deepseek", "intents": ["condition", "consequence"], "out_of_scope": false}
+{"qid": "N006", "seconds": 0.9337797999996837, "cache_hit": false, "attempts": 1, "failure": null, "errors": [], "source": "deepseek", "intents": ["condition"], "out_of_scope": false}
+{"qid": "N007", "seconds": 1.220623200000773, "cache_hit": false, "attempts": 1, "failure": null, "errors": [], "source": "deepseek", "intents": ["calculation"], "out_of_scope": false}
+{"qid": "N010", "seconds": 1.0447970000004716, "cache_hit": false, "attempts": 1, "failure": null, "errors": [], "source": "deepseek", "intents": ["condition"], "out_of_scope": false}
+{"qid": "N011", "seconds": 1.447730900001261, "cache_hit": false, "attempts": 1, "failure": null, "errors": [], "source": "deepseek", "intents": ["condition"], "out_of_scope": false}
+{"qid": "N013", "seconds": 1.148545500000182, "cache_hit": false, "attempts": 1, "failure": null, "errors": [], "source": "deepseek", "intents": ["condition"], "out_of_scope": false}
+{"qid": "N014", "seconds": 0.9295711000013398, "cache_hit": false, "attempts": 1, "failure": null, "errors": [], "source": "deepseek", "intents": ["definition"], "out_of_scope": false}
+{"qid": "N015", "seconds": 1.1532068999986222, "cache_hit": false, "attempts": 1, "failure": null, "errors": [], "source": "deepseek", "intents": ["condition"], "out_of_scope": false}
+{"qid": "N016", "seconds": 0.8963621000002604, "cache_hit": false, "attempts": 1, "failure": null, "errors": [], "source": "deepseek", "intents": ["definition"], "out_of_scope": false}
+{"qid": "N017", "seconds": 1.1596119999994698, "cache_hit": false, "attempts": 1, "failure": null, "errors": [], "source": "deepseek", "intents": ["condition"], "out_of_scope": false}
+{"qid": "N018", "seconds": 1.0446917999997822, "cache_hit": false, "attempts": 1, "failure": null, "errors": [], "source": "deepseek", "intents": ["condition"], "out_of_scope": false}
+{"qid": "N019", "seconds": 0.9470122999991872, "cache_hit": false, "attempts": 1, "failure": null, "errors": [], "source": "deepseek", "intents": ["consequence"], "out_of_scope": true}
+{"qid": "N020", "seconds": 0.9634876000000077, "cache_hit": false, "attempts": 1, "failure": null, "errors": [], "source": "deepseek", "intents": ["condition"], "out_of_scope": false}
+{"qid": "N021", "seconds": 1.080464500000744, "cache_hit": false, "attempts": 1, "failure": null, "errors": [], "source": "deepseek", "intents": ["condition", "consequence"], "out_of_scope": false}
+{"qid": "N022", "seconds": 1.1692621999991388, "cache_hit": false, "attempts": 1, "failure": null, "errors": [], "source": "deepseek", "intents": ["condition", "definition"], "out_of_scope": false}
+{"qid": "N023", "seconds": 1.1407253999987006, "cache_hit": false, "attempts": 1, "failure": null, "errors": [], "source": "deepseek", "intents": ["condition", "definition"], "out_of_scope": false}
+{"qid": "N024", "seconds": 1.29036140000062, "cache_hit": false, "attempts": 1, "failure": null, "errors": [], "source": "deepseek", "intents": ["condition", "consequence"], "out_of_scope": false}
+{"qid": "N025", "seconds": 47.34403659999953, "cache_hit": false, "attempts": 2, "failure": null, "errors": ["URLError"], "source": "deepseek", "intents": ["calculation", "condition"], "out_of_scope": false}
+{"qid": "N026", "seconds": 0.8381550999984029, "cache_hit": false, "attempts": 1, "failure": null, "errors": [], "source": "deepseek", "intents": ["condition"], "out_of_scope": false}
+{"qid": "N027", "seconds": 0.9789593999994395, "cache_hit": false, "attempts": 1, "failure": null, "errors": [], "source": "deepseek", "intents": ["condition", "consequence", "procedure"], "out_of_scope": false}
+{"qid": "N028", "seconds": 0.9149586999992607, "cache_hit": false, "attempts": 1, "failure": null, "errors": [], "source": "deepseek", "intents": ["condition", "consequence"], "out_of_scope": false}
+{"qid": "N029", "seconds": 0.7634419000005437, "cache_hit": false, "attempts": 1, "failure": null, "errors": [], "source": "deepseek", "intents": ["condition", "consequence"], "out_of_scope": false}
+{"qid": "N030", "seconds": 0.894735199999559, "cache_hit": false, "attempts": 1, "failure": null, "errors": [], "source": "deepseek", "intents": ["condition", "consequence"], "out_of_scope": false}
+{"qid": "N031", "seconds": 0.9103009999998903, "cache_hit": false, "attempts": 1, "failure": null, "errors": [], "source": "deepseek", "intents": ["condition", "consequence"], "out_of_scope": false}
+{"qid": "N032", "seconds": 0.9371447000012267, "cache_hit": false, "attempts": 1, "failure": null, "errors": [], "source": "deepseek", "intents": ["condition", "consequence"], "out_of_scope": false}
+{"qid": "N033", "seconds": 1.1116136000000552, "cache_hit": false, "attempts": 1, "failure": null, "errors": [], "source": "deepseek", "intents": ["calculation", "definition"], "out_of_scope": false}
+{"qid": "N034", "seconds": 0.5113866000010603, "cache_hit": false, "attempts": 1, "failure": null, "errors": [], "source": "deepseek", "intents": ["condition", "procedure"], "out_of_scope": false}
+{"qid": "N035", "seconds": 0.9907005000004574, "cache_hit": false, "attempts": 1, "failure": null, "errors": [], "source": "deepseek", "intents": ["condition", "consequence"], "out_of_scope": false}
+{"qid": "N036", "seconds": 1.0038361000006262, "cache_hit": false, "attempts": 1, "failure": null, "errors": [], "source": "deepseek", "intents": ["condition", "consequence"], "out_of_scope": false}
+{"qid": "N037", "seconds": 0.8299699999988661, "cache_hit": false, "attempts": 1, "failure": null, "errors": [], "source": "deepseek", "intents": ["calculation", "condition"], "out_of_scope": false}
+{"qid": "N038", "seconds": 0.8883819000002404, "cache_hit": false, "attempts": 1, "failure": null, "errors": [], "source": "deepseek", "intents": ["calculation", "condition", "definition"], "out_of_scope": false}
+{"qid": "N039", "seconds": 0.6090480999991996, "cache_hit": false, "attempts": 1, "failure": null, "errors": [], "source": "deepseek", "intents": ["condition"], "out_of_scope": false}
+{"qid": "N040", "seconds": 0.9651513999997405, "cache_hit": false, "attempts": 1, "failure": null, "errors": [], "source": "deepseek", "intents": ["calculation", "condition", "consequence"], "out_of_scope": false}
+{"qid": "N042", "seconds": 0.9879046999994898, "cache_hit": false, "attempts": 1, "failure": null, "errors": [], "source": "deepseek", "intents": ["calculation", "condition", "consequence"], "out_of_scope": false}
+{"qid": "N043", "seconds": 0.5363183999998, "cache_hit": false, "attempts": 1, "failure": null, "errors": [], "source": "deepseek", "intents": ["condition", "consequence"], "out_of_scope": false}
+{"qid": "N044", "seconds": 0.9819915999996738, "cache_hit": false, "attempts": 1, "failure": null, "errors": [], "source": "deepseek", "intents": ["calculation", "condition", "consequence"], "out_of_scope": false}
+{"qid": "N045", "seconds": 1.234880099998918, "cache_hit": false, "attempts": 1, "failure": null, "errors": [], "source": "deepseek", "intents": ["calculation", "consequence", "definition"], "out_of_scope": false}
+{"qid": "N046", "seconds": 1.0218846000007034, "cache_hit": false, "attempts": 1, "failure": null, "errors": [], "source": "deepseek", "intents": ["condition", "consequence", "definition"], "out_of_scope": true}
+{"qid": "N047", "seconds": 1.1331795999994938, "cache_hit": false, "attempts": 1, "failure": null, "errors": [], "source": "deepseek", "intents": ["calculation", "condition", "consequence"], "out_of_scope": false}
+{"qid": "N048", "seconds": 0.7470420000008744, "cache_hit": false, "attempts": 1, "failure": null, "errors": [], "source": "deepseek", "intents": ["condition", "consequence"], "out_of_scope": false}
+{"qid": "N049", "seconds": 0.9804084999996121, "cache_hit": false, "attempts": 1, "failure": null, "errors": [], "source": "deepseek", "intents": ["consequence", "procedure"], "out_of_scope": true}
+{"qid": "N050", "seconds": 0.805482399999164, "cache_hit": false, "attempts": 1, "failure": null, "errors": [], "source": "deepseek", "intents": ["condition"], "out_of_scope": false}
+{"qid": "N051", "seconds": 1.0522901999993337, "cache_hit": false, "attempts": 1, "failure": null, "errors": [], "source": "deepseek", "intents": ["condition", "consequence", "procedure"], "out_of_scope": false}
+{"qid": "N052", "seconds": 1.2980956999999762, "cache_hit": false, "attempts": 1, "failure": null, "errors": [], "source": "deepseek", "intents": ["condition", "consequence"], "out_of_scope": false}
+{"qid": "N053", "seconds": 0.6410372000009374, "cache_hit": false, "attempts": 1, "failure": null, "errors": [], "source": "deepseek", "intents": ["condition", "consequence"], "out_of_scope": false}
+{"qid": "N054", "seconds": 1.0999210999998468, "cache_hit": false, "attempts": 1, "failure": null, "errors": [], "source": "deepseek", "intents": ["condition"], "out_of_scope": true}
+{"qid": "N055", "seconds": 0.5777371000003768, "cache_hit": false, "attempts": 1, "failure": null, "errors": [], "source": "deepseek", "intents": ["procedure"], "out_of_scope": false}
+{"qid": "N057", "seconds": 0.9302987000010035, "cache_hit": false, "attempts": 1, "failure": null, "errors": [], "source": "deepseek", "intents": ["procedure"], "out_of_scope": false}
+{"qid": "N058", "seconds": 0.7688369000006787, "cache_hit": false, "attempts": 1, "failure": null, "errors": [], "source": "deepseek", "intents": ["procedure"], "out_of_scope": false}
+{"qid": "N059", "seconds": 0.9415532999992138, "cache_hit": false, "attempts": 1, "failure": null, "errors": [], "source": "deepseek", "intents": ["condition", "procedure"], "out_of_scope": false}
+{"qid": "N060", "seconds": 0.8105104000005667, "cache_hit": false, "attempts": 1, "failure": null, "errors": [], "source": "deepseek", "intents": ["procedure"], "out_of_scope": false}
+{"qid": "N061", "seconds": 1.0972882999994908, "cache_hit": false, "attempts": 1, "failure": null, "errors": [], "source": "deepseek", "intents": ["procedure"], "out_of_scope": false}
+{"qid": "N062", "seconds": 0.8915262999998959, "cache_hit": false, "attempts": 1, "failure": null, "errors": [], "source": "deepseek", "intents": ["condition", "procedure"], "out_of_scope": true}
+{"qid": "N063", "seconds": 0.9575820999998541, "cache_hit": false, "attempts": 1, "failure": null, "errors": [], "source": "deepseek", "intents": ["procedure"], "out_of_scope": false}
+{"qid": "N064", "seconds": 0.9285188999983802, "cache_hit": false, "attempts": 1, "failure": null, "errors": [], "source": "deepseek", "intents": ["procedure"], "out_of_scope": false}
+{"qid": "N065", "seconds": 1.0004191999996692, "cache_hit": false, "attempts": 1, "failure": null, "errors": [], "source": "deepseek", "intents": ["condition", "consequence"], "out_of_scope": true}
+{"qid": "N066", "seconds": 1.312073999999484, "cache_hit": false, "attempts": 1, "failure": null, "errors": [], "source": "deepseek", "intents": ["procedure"], "out_of_scope": false}
+{"qid": "N067", "seconds": 1.1650423999999475, "cache_hit": false, "attempts": 1, "failure": null, "errors": [], "source": "deepseek", "intents": ["procedure"], "out_of_scope": false}
+{"qid": "N068", "seconds": 1.0524389000001975, "cache_hit": false, "attempts": 1, "failure": null, "errors": [], "source": "deepseek", "intents": ["condition", "procedure"], "out_of_scope": true}
+{"qid": "N071", "seconds": 1.0345389000012801, "cache_hit": false, "attempts": 1, "failure": null, "errors": [], "source": "deepseek", "intents": ["consequence", "procedure"], "out_of_scope": false}
+{"qid": "N072", "seconds": 0.945197900000494, "cache_hit": false, "attempts": 1, "failure": null, "errors": [], "source": "deepseek", "intents": ["procedure"], "out_of_scope": false}
+{"qid": "N073", "seconds": 0.6208643000009033, "cache_hit": false, "attempts": 1, "failure": null, "errors": [], "source": "deepseek", "intents": ["procedure"], "out_of_scope": true}
+{"qid": "N074", "seconds": 1.0257429999983287, "cache_hit": false, "attempts": 1, "failure": null, "errors": [], "source": "deepseek", "intents": ["procedure"], "out_of_scope": false}
+{"qid": "N075", "seconds": 0.7342096000011225, "cache_hit": false, "attempts": 1, "failure": null, "errors": [], "source": "deepseek", "intents": ["procedure"], "out_of_scope": false}
+{"qid": "N076", "seconds": 0.7155335999996169, "cache_hit": false, "attempts": 1, "failure": null, "errors": [], "source": "deepseek", "intents": ["consequence", "procedure"], "out_of_scope": false}
+{"qid": "N077", "seconds": 0.8173545000008744, "cache_hit": false, "attempts": 1, "failure": null, "errors": [], "source": "deepseek", "intents": ["consequence", "procedure"], "out_of_scope": false}
+{"qid": "N078", "seconds": 0.8592442000008305, "cache_hit": false, "attempts": 1, "failure": null, "errors": [], "source": "deepseek", "intents": ["calculation"], "out_of_scope": true}
+{"qid": "N081", "seconds": 0.9723038000011002, "cache_hit": false, "attempts": 1, "failure": null, "errors": [], "source": "deepseek", "intents": ["calculation"], "out_of_scope": true}
+{"qid": "N082", "seconds": 0.6102745999996841, "cache_hit": false, "attempts": 1, "failure": null, "errors": [], "source": "deepseek", "intents": ["calculation"], "out_of_scope": true}
+{"qid": "N083", "seconds": 2.9854734000000462, "cache_hit": false, "attempts": 1, "failure": null, "errors": [], "source": "deepseek", "intents": ["calculation"], "out_of_scope": true}
+{"qid": "N084", "seconds": 1.2033917999997357, "cache_hit": false, "attempts": 1, "failure": null, "errors": [], "source": "deepseek", "intents": ["calculation"], "out_of_scope": true}
+{"qid": "N086", "seconds": 0.9246621000002051, "cache_hit": false, "attempts": 1, "failure": null, "errors": [], "source": "deepseek", "intents": ["calculation"], "out_of_scope": false}
+{"qid": "N087", "seconds": 0.9923517999995966, "cache_hit": false, "attempts": 1, "failure": null, "errors": [], "source": "deepseek", "intents": ["condition"], "out_of_scope": true}
+{"qid": "N088", "seconds": 1.057819699999527, "cache_hit": false, "attempts": 1, "failure": null, "errors": [], "source": "deepseek", "intents": ["calculation"], "out_of_scope": true}
+{"qid": "N089", "seconds": 0.8921848000009049, "cache_hit": false, "attempts": 1, "failure": null, "errors": [], "source": "deepseek", "intents": ["calculation"], "out_of_scope": false}
+{"qid": "N090", "seconds": 0.9580205000002024, "cache_hit": false, "attempts": 1, "failure": null, "errors": [], "source": "deepseek", "intents": ["calculation"], "out_of_scope": true}
