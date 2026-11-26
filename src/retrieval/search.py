@@ -9,6 +9,7 @@ from rank_bm25 import BM25Okapi
 from .corpus import index_text, read_jsonl
 from .embeddings import BgeM3, article_embeddings
 from .graph import DATA, ROOT, citation_neighbors
+from .dynamic import DEGREE_CAP
 from .kg import KG_SEEDS, kg_paths, rank_kg_paths
 from .reranker import BgeReranker
 
@@ -83,13 +84,22 @@ def fuse_rerank(full_ranking, reranking, k=60):
     )
 
 
-def graph_rrf(bm25_ids, vector_ids, hybrid, neighbors, seed_ids, k=60):
+def graph_rrf(bm25_ids, vector_ids, hybrid, neighbors, seed_ids, k=60, *, per_seed=None):
     positions = {row["id"]: rank for rank, row in enumerate(hybrid)}
     seed_positions = {seed_id: rank for rank, seed_id in enumerate(seed_ids)}
     eligible = sorted(
         (row for row in neighbors if row["id"] in positions),
         key=lambda row: (seed_positions[row["seed_id"]], positions[row["id"]]),
     )
+    if per_seed is not None:
+        counts = dict.fromkeys(seed_ids, 0)
+        limited = []
+        for row in eligible:
+            seed = row["seed_id"]
+            if counts[seed] < per_seed:
+                limited.append(row)
+                counts[seed] += 1
+        eligible = limited
     graph = {row["id"]: row["expansions"] for row in merge_candidate_pool([], eligible, positions)}
     ranking = rrf(bm25_ids, vector_ids, k, graph_ids=graph)
     return [
@@ -153,10 +163,10 @@ class SearchEngine:
     def hybrid(self, question, rrf_k=60):
         return rrf(*self.retrieval_ranks(question), rrf_k)
 
-    def graph_rrf(self, ranks, results, driver, rrf_k, seeds):
+    def graph_rrf(self, ranks, results, driver, rrf_k, seeds, *, per_seed=None):
         seed_ids = [row["id"] for row in results[:seeds]]
         neighbors = citation_neighbors(driver, seed_ids) if seed_ids else []
-        return graph_rrf(*ranks, results, neighbors, seed_ids, rrf_k)
+        return graph_rrf(*ranks, results, neighbors, seed_ids, rrf_k, per_seed=per_seed)
 
     def kg_rrf(self, ranks, results, driver, rrf_k):
         seed_ids = [row["id"] for row in results[:KG_SEEDS]]
@@ -164,6 +174,15 @@ class SearchEngine:
         graph = rank_kg_paths(paths, seed_ids, [row["id"] for row in results])
         ranking = rrf(*ranks, rrf_k, graph_ids=graph)
         return [{**row, "expansions": graph[row["id"]]} if row["id"] in graph else row for row in ranking]
+
+    def dynamic_rrf(self, ranks, results, graph, intents, mode, *, k=10, rrf_k=60, seeds=KG_SEEDS,
+                    degree_cap=DEGREE_CAP):
+        provenance = graph.expand_mode([row["id"] for row in results], intents, mode,
+                                       seeds=seeds, degree_cap=degree_cap)
+        ranking = rrf(*ranks, rrf_k, graph_ids=provenance)
+        enriched = [{**row, "expansions": provenance[row["id"]]} if row["id"] in provenance else row
+                    for row in ranking]
+        return graph.apply_supersedes(enriched, k)
 
     def expand(self, results, driver, decay=0.5):
         seeds = [result["id"] for result in results[:5]]

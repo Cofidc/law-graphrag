@@ -10,8 +10,12 @@ if __package__ in (None, ""):
     sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from src.retrieval.corpus import read_jsonl
-from src.retrieval.graph import connect_graph
-from src.retrieval.kg import KG_RRF_MODE
+from src.retrieval.dynamic import (
+    ALL_INTENTS_MODE, DEGREE_CAP, DEGREE_OPTIONS, DYNAMIC_MODE, DYNAMIC_MODES, DynamicGraph, ORACLE_MODE,
+)
+from src.retrieval.graph import DATA, connect_graph
+from src.retrieval.intent import INTENTS, IntentClassifier
+from src.retrieval.kg import KG_PER_SEED, KG_RRF_MODE
 from src.retrieval.reranker import WEIGHTS_BY_PRECISION
 from src.retrieval.search import (
     EXPAND_MODES, FUSION_MODES, GRAPH_RRF_MODE, MODES, RERANK_MODES, SearchEngine,
@@ -24,7 +28,12 @@ GROUPS = (
     ("无引用边", lambda row: row["has_ref_edge"] is False),
 )
 DIAGNOSTICS = {"d1": RERANK_MODES, "d2": FUSION_MODES, "d3": ("hybrid", GRAPH_RRF_MODE),
-               "kg_compare": ("hybrid", GRAPH_RRF_MODE, KG_RRF_MODE)}
+               "kg_compare": ("hybrid", GRAPH_RRF_MODE, KG_RRF_MODE),
+               "dynamic_compare": ("hybrid", GRAPH_RRF_MODE, KG_RRF_MODE, *DYNAMIC_MODES)}
+FORMAL_MODES = DIAGNOSTICS["dynamic_compare"]
+FORMAL_GROUPS = (*GROUPS, *((kind, lambda row, kind=kind: row["type"] == kind)
+                             for kind in ("single", "cross", "procedure", "insufficient")),
+                 ("引用不适用", lambda row: row["has_ref_edge"] is None))
 
 
 def recall_at_k(results, gold_articles, k):
@@ -35,6 +44,126 @@ def recall_at_k(results, gold_articles, k):
 
 def average(values):
     return mean(values) if values else None
+
+
+def require_split_confirmation(split, confirm_test):
+    if split in ("test", "all") and not confirm_test:
+        raise ValueError("--split test 或 all 必须显式加 --confirm-test。")
+
+
+def select_split(rows, split="tune", confirm_test=False):
+    require_split_confirmation(split, confirm_test)
+    if rows and all("split" not in row for row in rows):
+        if split != "tune":
+            raise ValueError("历史评测集没有 split 字段，仅支持默认入口。")
+        return rows
+    if any(row.get("split") not in ("tune", "test") for row in rows):
+        raise ValueError("评测集含无效或缺失的 split 字段。")
+    return [row for row in rows if split == "all" or row["split"] == split]
+
+
+def intent_metrics(details):
+    pairs = [(set(row["intents"]), set(row["intent_prediction"]["intents"]))
+             for row in details if "intent_prediction" in row]
+    if not pairs:
+        return None
+    result = {}
+    for intent in sorted(INTENTS):
+        tp = sum(intent in gold and intent in predicted for gold, predicted in pairs)
+        predicted = sum(intent in values for _, values in pairs)
+        support = sum(intent in values for values, _ in pairs)
+        result[intent] = {"tp": tp, "predicted": predicted, "support": support,
+                          "precision": tp / predicted if predicted else None,
+                          "recall": tp / support if support else None}
+    exact = sum(gold == predicted for gold, predicted in pairs)
+    insufficient = [row for row in details if row["type"] == "insufficient" and "intent_prediction" in row]
+    outside = sum(row["intent_prediction"]["out_of_scope"] for row in insufficient)
+    return {"classes": result, "questions": len(pairs), "exact": exact, "exact_rate": exact / len(pairs),
+            "insufficient": len(insufficient), "insufficient_out_of_scope": outside,
+            "insufficient_rate": outside / len(insufficient) if insufficient else None,
+            "other_out_of_scope": sum(row["intent_prediction"]["out_of_scope"] for row in details
+                                      if row["type"] != "insufficient" and "intent_prediction" in row)}
+
+
+def evaluate_formal(questions, engine, driver, graph, classifier, *, modes=FORMAL_MODES, sweep=False):
+    options = ({f"{DYNAMIC_MODE}@{cap}": (DYNAMIC_MODE, cap) for cap in DEGREE_OPTIONS} if sweep else
+               {mode: (mode, DEGREE_CAP) for mode in dict.fromkeys((GRAPH_RRF_MODE, *modes))})
+    details = []
+    for question in questions:
+        gold = question["gold_articles"]
+        query = question["question"]
+        started = perf_counter()
+        ranks = engine.retrieval_ranks(query)
+        hybrid = rrf(*ranks)
+        hybrid_seconds = perf_counter() - started
+        row = {field: question[field] for field in ("qid", "type", "intents", "has_ref_edge", "gold_articles")}
+        prediction, intent_seconds = None, 0.0
+        if classifier is not None:
+            started = perf_counter()
+            prediction = classifier.classify(query)
+            intent_seconds = perf_counter() - started
+            row["intent_prediction"] = {"intents": sorted(prediction.intents), "out_of_scope": prediction.out_of_scope,
+                                        "source": prediction.source, "seconds": intent_seconds}
+        for name, (mode, cap) in options.items():
+            started = perf_counter()
+            elapsed_intent = 0.0
+            if mode == GRAPH_RRF_MODE:
+                ranking = engine.graph_rrf(ranks, hybrid, driver, 60, 5, per_seed=KG_PER_SEED)
+            elif mode == KG_RRF_MODE:
+                ranking = engine.kg_rrf(ranks, hybrid, driver, 60)
+            elif mode in DYNAMIC_MODES:
+                if mode == ORACLE_MODE:
+                    intents = frozenset(question["intents"])
+                elif mode == ALL_INTENTS_MODE:
+                    intents = INTENTS
+                else:
+                    intents = prediction.intents
+                    elapsed_intent = intent_seconds
+                ranking = engine.dynamic_rrf(ranks, hybrid, graph, intents, mode, degree_cap=cap)
+            else:
+                ranking = hybrid
+            seconds = hybrid_seconds + (perf_counter() - started) + elapsed_intent
+            measured = {**recall_at_k(ranking, gold, 10), "seconds": seconds}
+            if not sweep and mode in DYNAMIC_MODES:
+                measured["top"] = ranking[:10]
+            row[name] = measured
+        if not sweep:
+            baseline_hits = set(row[GRAPH_RRF_MODE]["hits"])
+            for mode in options:
+                hits = set(row[mode]["hits"])
+                row[mode]["recovered"] = sorted(hits - baseline_hits)
+                row[mode]["lost"] = sorted(baseline_hits - hits)
+        details.append(row)
+    reported = options if sweep else modes
+    summary = {}
+    for group, includes in FORMAL_GROUPS:
+        group_rows = [row for row in details if includes(row)]
+        summary[group] = {"query_count": len(group_rows), "modes": {}}
+        for mode in reported:
+            results = [row[mode] for row in group_rows]
+            recalls = [result["recall"] for result in results if result["recall"] is not None]
+            summary[group]["modes"][mode] = {
+                "questions": len(recalls), "recall": average(recalls),
+                "seconds": average([result["seconds"] for result in results]),
+            }
+    return {"details": details, "summary": summary, "intent": intent_metrics(details),
+            "api": classifier.summary() if classifier is not None else None}
+
+
+def print_formal(report):
+    for row in report["details"]:
+        print(json.dumps(row, ensure_ascii=False))
+    print(json.dumps({key: value for key, value in report.items() if key != "details"}, ensure_ascii=False))
+    modes = list(report["summary"]["全部"]["modes"])
+    print("| 题组 / 指标 | " + " | ".join(modes) + " |")
+    print("| --- | " + " | ".join("---" for _ in modes) + " |")
+    for group, data in report["summary"].items():
+        for metric, label in (("recall", "Recall@10"), ("seconds", "秒/题"), ("questions", "计入 Recall")):
+            values = [data["modes"][mode][metric] for mode in modes]
+            print(f"| {group} · {label} | " + " | ".join(
+                "—" if value is None else (str(value) if metric == "questions" else f"{value:.4f}")
+                for value in values
+            ) + " |")
 
 
 def evaluate(testset, modes, k, engine, driver=None, rrf_k=60, decay=0.5, pool=30, seeds=5):
@@ -111,8 +240,12 @@ def evaluate(testset, modes, k, engine, driver=None, rrf_k=60, decay=0.5, pool=3
 
 def main():
     parser = argparse.ArgumentParser(description="计算逐题以及宏平均法条 Recall@K")
-    parser.add_argument("--testset", type=Path, required=True)
-    parser.add_argument("--mode", choices=(*MODES, GRAPH_RRF_MODE, KG_RRF_MODE, "all", *DIAGNOSTICS), default="all")
+    parser.add_argument("--testset", type=Path, default=DATA / "testset" / "testset_v1.jsonl")
+    parser.add_argument("--mode", choices=(*MODES, GRAPH_RRF_MODE, KG_RRF_MODE, "all", *DIAGNOSTICS,
+                                           *DYNAMIC_MODES, "dynamic_tune"))
+    parser.add_argument("--split", choices=("tune", "test", "all"), default="tune")
+    parser.add_argument("--confirm-test", action="store_true")
+    parser.add_argument("--cache-only-intent", action="store_true", help="意图识别只读缓存，缺失时走关键词兜底")
     parser.add_argument(
         "--precision", choices=WEIGHTS_BY_PRECISION, default="int8", help="D1、D2 的重排权重精度"
     )
@@ -122,9 +255,15 @@ def main():
     if args.precision != "int8" and args.mode not in ("d1", "d2"):
         parser.error("--precision fp16 仅用于 D1、D2。")
 
-    testset = read_jsonl(args.testset)
+    try:
+        require_split_confirmation(args.split, args.confirm_test)
+        testset = select_split(read_jsonl(args.testset), args.split, args.confirm_test)
+    except ValueError as error:
+        parser.error(str(error))
     if not testset:
         parser.error("测试集不能为空。")
+    formal = "split" in testset[0]
+    args.mode = args.mode or ("dynamic_compare" if formal else "all")
     for row in testset:
         if (
             not isinstance(row.get("qid"), str)
@@ -132,11 +271,40 @@ def main():
             or not row["question"].strip()
             or not isinstance(row.get("gold_articles"), list)
             or not all(isinstance(article_id, str) for article_id in row["gold_articles"])
-            or ("has_ref_edge" in row and not isinstance(row["has_ref_edge"], bool))
+            or (row.get("has_ref_edge") is not None and type(row["has_ref_edge"]) is not bool)
         ):
             parser.error(f"测试集记录格式无效，qid={row.get('qid')!r}。")
+        if formal and (
+            row.get("type") not in ("single", "cross", "procedure", "insufficient")
+            or not isinstance(row.get("intents"), list)
+            or any(not isinstance(value, str) or value not in INTENTS for value in row["intents"])
+            or bool(row["gold_articles"]) == (row["type"] == "insufficient")
+            or "has_ref_edge" not in row
+        ):
+            parser.error(f"评测记录缺少有效的题型、意图或标准法条，qid={row.get('qid')!r}。")
 
-    modes = MODES if args.mode == "all" else DIAGNOSTICS.get(args.mode, (args.mode,))
+    modes = ((FORMAL_MODES if formal else MODES) if args.mode == "all"
+             else DIAGNOSTICS.get(args.mode, (args.mode,)))
+    sweep = args.mode == "dynamic_tune"
+    dynamic_request = sweep or any(mode in DYNAMIC_MODES for mode in modes)
+    if dynamic_request and not formal:
+        parser.error("动态图评估需要带 split、type 和 intents 的评测集。")
+    if sweep and args.split != "tune":
+        parser.error("度数上限比较只能使用 tune。")
+    if formal and (sweep or all(mode in FORMAL_MODES for mode in modes)):
+        if (args.k, args.rrf_k, args.seeds) != (10, 60, 5):
+            parser.error("阶段 3 评测固定 -k 10、--rrf-k 60、--seeds 5。")
+        engine = SearchEngine()
+        graph = DynamicGraph.load(engine.documents) if dynamic_request else None
+        classifier = (IntentClassifier(cache_only=args.cache_only_intent)
+                      if sweep or any(mode in DYNAMIC_MODES and mode not in (ORACLE_MODE, ALL_INTENTS_MODE)
+                                      for mode in modes) else None)
+        with (nullcontext() if sweep else connect_graph()) as driver:
+            report = evaluate_formal(testset, engine, driver, graph, classifier, modes=modes, sweep=sweep)
+        if report["api"] and report["api"]["billing_blocked"]:
+            print("DeepSeek HTTP 402：已停止新增请求，缺失缓存的问题使用关键词兜底。", file=sys.stderr)
+        print_formal(report)
+        return
     engine = SearchEngine(
         rerank=any(mode in (*RERANK_MODES, *FUSION_MODES) for mode in modes),
         rerank_precision=args.precision,
