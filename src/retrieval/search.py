@@ -15,6 +15,8 @@ jieba.setLogLevel(logging.WARNING)
 RERANK_MODES = ("hybrid_rerank", "hybrid_expand_rerank")
 EXPAND_MODES = ("hybrid_expand", "hybrid_expand_rerank")
 MODES = ("hybrid", "hybrid_expand", *RERANK_MODES)
+FUSION_MODES = ("hybrid_rerank_rrf", "hybrid_expand_rerank_rrf")
+GRAPH_RRF_MODE = "hybrid_graph_rrf"
 
 
 def tokenize(text):
@@ -28,9 +30,9 @@ def ranked(results):
     return sorted(results, key=lambda result: (-result["score"], result["id"]))
 
 
-def rrf(bm25_ids, vector_ids, k=60):
+def rrf(bm25_ids, vector_ids, k=60, *, graph_ids=()):
     fused = {}
-    for source, article_ids in (("bm25", bm25_ids), ("vector", vector_ids)):
+    for source, article_ids in (("bm25", bm25_ids), ("vector", vector_ids), ("expand", graph_ids)):
         for rank, article_id in enumerate(article_ids, start=1):
             result = fused.setdefault(article_id, {"id": article_id, "score": 0.0, "sources": []})
             result["score"] += 1 / (k + rank)
@@ -72,6 +74,29 @@ def merge_candidate_pool(results, neighbors, eligible_ids):
     return list(merged.values())
 
 
+def fuse_rerank(full_ranking, reranking, k=60):
+    positions = {row["id"]: rank for rank, row in enumerate(full_ranking, start=1)}
+    return ranked(
+        {**row, "score": 1 / (k + positions[row["id"]]) + 1 / (k + rank)}
+        for rank, row in enumerate(reranking, start=1)
+    )
+
+
+def graph_rrf(bm25_ids, vector_ids, hybrid, neighbors, seed_ids, k=60):
+    positions = {row["id"]: rank for rank, row in enumerate(hybrid)}
+    seed_positions = {seed_id: rank for rank, seed_id in enumerate(seed_ids)}
+    eligible = sorted(
+        (row for row in neighbors if row["id"] in positions),
+        key=lambda row: (seed_positions[row["seed_id"]], positions[row["id"]]),
+    )
+    graph = {row["id"]: row["expansions"] for row in merge_candidate_pool([], eligible, positions)}
+    ranking = rrf(bm25_ids, vector_ids, k, graph_ids=graph)
+    return [
+        {**row, "expansions": graph[row["id"]]} if row["id"] in graph else row
+        for row in ranking
+    ]
+
+
 def add_search_options(parser):
     parser.add_argument("-k", type=int, default=10, help="证据条数")
     parser.add_argument("--rrf-k", type=int, default=60)
@@ -88,7 +113,7 @@ def validate_search_options(parser, args):
 
 
 class SearchEngine:
-    def __init__(self, rerank=False):
+    def __init__(self, rerank=False, *, rerank_precision="int8"):
         load_dotenv(ROOT / ".env")
         documents = {}
         self.cites = {}
@@ -102,9 +127,9 @@ class SearchEngine:
         self.bm25 = BM25Okapi([tokenize(content) for content in documents.values()])
         self.encoder = BgeM3()
         self.vectors = article_embeddings(self.encoder, documents, DATA / "cache")
-        self.reranker = BgeReranker() if rerank else None
+        self.reranker = BgeReranker(rerank_precision) if rerank else None
 
-    def hybrid(self, question, rrf_k=60):
+    def retrieval_ranks(self, question):
         terms = tokenize(question)
         bm25_scores = self.bm25.get_scores(terms)
         hits = [
@@ -122,7 +147,15 @@ class SearchEngine:
                 range(len(self.ids)), key=lambda index: (-vector_scores[index], self.ids[index])
             )
         ]
-        return rrf(bm25_ids, vector_ids, rrf_k)
+        return bm25_ids, vector_ids
+
+    def hybrid(self, question, rrf_k=60):
+        return rrf(*self.retrieval_ranks(question), rrf_k)
+
+    def graph_rrf(self, ranks, results, driver, rrf_k, seeds):
+        seed_ids = [row["id"] for row in results[:seeds]]
+        neighbors = citation_neighbors(driver, seed_ids) if seed_ids else []
+        return graph_rrf(*ranks, results, neighbors, seed_ids, rrf_k)
 
     def expand(self, results, driver, decay=0.5):
         seeds = [result["id"] for result in results[:5]]
@@ -143,11 +176,15 @@ class SearchEngine:
             for candidate, score in zip(candidates, scores, strict=True)
         ), candidates
 
-    def rank_candidates(self, question, results, mode, driver, decay, pool, seeds):
-        if mode in RERANK_MODES:
-            return self.rerank(
-                question, results, pool, driver if mode == "hybrid_expand_rerank" else None, seeds
+    def rank_candidates(self, question, results, mode, driver, decay, pool, seeds, *, rrf_k=60):
+        if mode in (*RERANK_MODES, *FUSION_MODES):
+            graph_driver = driver if mode in (RERANK_MODES[1], FUSION_MODES[1]) else None
+            ranking, candidates = self.rerank(
+                question, results, pool, graph_driver, seeds
             )
+            if mode in FUSION_MODES:
+                ranking = fuse_rerank(results, ranking, rrf_k)
+            return ranking, candidates
         if mode == "hybrid_expand":
             results = self.expand(results, driver, decay)
         return results, results
