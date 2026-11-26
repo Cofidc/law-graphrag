@@ -108,6 +108,13 @@ def graph_rrf(bm25_ids, vector_ids, hybrid, neighbors, seed_ids, k=60, *, per_se
     ]
 
 
+def order_by_hybrid(ranking, hybrid_ids, k=10):
+    """v0.3 第 ⑤′ 步：前 k 条入选集合不变，按混合检索名次重排；未出现在混合排名中的保持原相对顺序排最后。"""
+    position = {article_id: rank for rank, article_id in enumerate(hybrid_ids)}
+    head = sorted(ranking[:k], key=lambda row: position.get(row["id"], len(position)))
+    return head + ranking[k:]
+
+
 def add_search_options(parser):
     parser.add_argument("-k", type=int, default=10, help="证据条数")
     parser.add_argument("--rrf-k", type=int, default=60)
@@ -163,25 +170,29 @@ class SearchEngine:
     def hybrid(self, question, rrf_k=60):
         return rrf(*self.retrieval_ranks(question), rrf_k)
 
-    def graph_rrf(self, ranks, results, driver, rrf_k, seeds, *, per_seed=None):
+    def graph_rrf(self, ranks, results, driver, rrf_k, seeds, *, per_seed=None, hybrid_order=False, k=10):
         seed_ids = [row["id"] for row in results[:seeds]]
         neighbors = citation_neighbors(driver, seed_ids) if seed_ids else []
-        return graph_rrf(*ranks, results, neighbors, seed_ids, rrf_k, per_seed=per_seed)
+        ranking = graph_rrf(*ranks, results, neighbors, seed_ids, rrf_k, per_seed=per_seed)
+        return order_by_hybrid(ranking, [row["id"] for row in results], k) if hybrid_order else ranking
 
-    def kg_rrf(self, ranks, results, driver, rrf_k):
+    def kg_rrf(self, ranks, results, driver, rrf_k, *, hybrid_order=False, k=10):
         seed_ids = [row["id"] for row in results[:KG_SEEDS]]
         paths = kg_paths(driver, seed_ids) if seed_ids else []
         graph = rank_kg_paths(paths, seed_ids, [row["id"] for row in results])
         ranking = rrf(*ranks, rrf_k, graph_ids=graph)
-        return [{**row, "expansions": graph[row["id"]]} if row["id"] in graph else row for row in ranking]
+        ranking = [{**row, "expansions": graph[row["id"]]} if row["id"] in graph else row for row in ranking]
+        return order_by_hybrid(ranking, [row["id"] for row in results], k) if hybrid_order else ranking
 
     def dynamic_rrf(self, ranks, results, graph, intents, mode, *, k=10, rrf_k=60, seeds=KG_SEEDS,
-                    degree_cap=DEGREE_CAP, budget=BUDGET):
+                    degree_cap=DEGREE_CAP, budget=BUDGET, hybrid_order=True):
         provenance = graph.expand_mode([row["id"] for row in results], intents, mode,
                                        seeds=seeds, degree_cap=degree_cap, budget=budget)
         ranking = rrf(*ranks, rrf_k, graph_ids=provenance)
         enriched = [{**row, "expansions": provenance[row["id"]]} if row["id"] in provenance else row
                     for row in ranking]
+        if hybrid_order:
+            enriched = order_by_hybrid(enriched, [row["id"] for row in results], k)
         return graph.apply_supersedes(enriched, k)
 
     def expand(self, results, driver, decay=0.5):

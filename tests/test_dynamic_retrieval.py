@@ -183,3 +183,38 @@ def test_budget_mode_wiring_and_zero_budget_matches_citation_order():
     assert list(graph.expand(ids, {"condition"}, seeds=2, budget=0)) == ["b", "c", "a"]
     assert list(graph.expand_mode(ids, {"condition"}, DYNAMIC_MODE, seeds=2, budget=1)) == ["b", "c", "a", "y"]
     assert set(graph.expand_mode(ids, {"condition"}, NO_BUDGET_MODE, seeds=2, budget=1)) == set(ids) - {"s", "t"}
+
+
+def test_order_by_hybrid_keeps_top_k_set_and_sorts_by_hybrid_rank():
+    from src.retrieval.search import order_by_hybrid
+    ranking = [{"id": key} for key in ("x", "c", "a", "y", "b", "z")]
+    ordered = order_by_hybrid(ranking, ["a", "b", "c", "d", "x"], k=4)
+    assert [row["id"] for row in ordered] == ["a", "c", "x", "y", "b", "z"]
+    assert {row["id"] for row in ordered[:4]} == {row["id"] for row in ranking[:4]}
+    assert ordered[4:] == ranking[4:]
+
+
+def test_dynamic_rrf_order_switch_matches_v02_and_runs_before_supersedes():
+    from src.retrieval.dynamic import DYNAMIC_MODE
+    from src.retrieval.search import SearchEngine
+    ids = ["s", "a", "b", "c", "new", "old", "x"]
+    graph = DynamicGraph([
+        edge("CITES", "s", "x"), edge("CITES", "s", "old"), edge("SUPERSEDES", "new", "old"),
+    ], set(ids))
+    bm25, vector = ids[:6], ["a", "s", "old", "b", "c", "new"]
+    hybrid = rrf(bm25, vector)
+    engine = SearchEngine.__new__(SearchEngine)
+    v02 = engine.dynamic_rrf((bm25, vector), hybrid, graph, {"condition"}, DYNAMIC_MODE, k=6,
+                             hybrid_order=False)
+    provenance = graph.expand_mode([row["id"] for row in hybrid], {"condition"}, DYNAMIC_MODE)
+    manual = rrf(bm25, vector, graph_ids=provenance)
+    manual = [{**row, "expansions": provenance[row["id"]]} if row["id"] in provenance else row for row in manual]
+    assert v02 == graph.apply_supersedes(manual, 6)
+    v03 = engine.dynamic_rrf((bm25, vector), hybrid, graph, {"condition"}, DYNAMIC_MODE, k=6)
+    assert {row["id"] for row in v03[:6]} == {row["id"] for row in v02[:6]}
+    position = {row["id"]: rank for rank, row in enumerate(hybrid)}
+    assert position["old"] < position["new"]
+    # 先按混合名次重排，再做 SUPERSEDES 后处理：旧条文仍被移到前 K 末尾。
+    assert v03[5]["id"] == "old" and v03[5]["superseded_by"] == ["new"]
+    head = [row["id"] for row in v03[:5]]
+    assert head == sorted(head, key=position.__getitem__)
