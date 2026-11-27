@@ -219,7 +219,9 @@ onMounted(async () => {
   <div class="layout">
     <header class="topbar">
       <div class="title">
-        劳动争议法律问答（GraphRAG）
+        <span class="seal" aria-hidden="true">劳</span>
+        <span class="name">劳动争议法律问答</span>
+        <span class="sub">GraphRAG</span>
         <el-tag v-if="api.MOCK" size="small" type="warning" effect="plain">演示数据</el-tag>
       </div>
       <div class="auth">
@@ -268,39 +270,72 @@ onMounted(async () => {
 .layout {
   height: 100vh;
   display: grid;
-  grid-template-rows: 52px minmax(0, 1fr);
-  background: var(--c-bg);
+  grid-template-rows: 56px minmax(0, 1fr);
+  background: var(--c-paper);
 }
 .topbar {
   display: flex;
   align-items: center;
   justify-content: space-between;
   padding: 0 20px;
-  background: #1f3a5f;
-  color: #fff;
+  background: var(--c-surface);
+  border-bottom: 1px solid var(--c-border);
+  box-shadow: inset 0 -3px 0 var(--c-ink);
+  color: var(--c-ink);
   min-width: 0;
 }
 .title {
-  font-size: 18px;
-  font-weight: 600;
-  letter-spacing: 1px;
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 10px;
   white-space: nowrap;
+  min-width: 0;
+}
+.seal {
+  flex: none;
+  width: 30px;
+  height: 30px;
+  display: grid;
+  place-items: center;
+  border-radius: 3px;
+  background: var(--c-seal);
+  color: #fff;
+  font-family: var(--font-serif);
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1;
+  box-shadow: inset 0 0 0 2px var(--c-seal), inset 0 0 0 3px rgba(255, 255, 255, 0.55);
+}
+.name {
+  font-family: var(--font-serif);
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+.sub {
+  padding-left: 10px;
+  border-left: 1px solid var(--c-border);
+  font-size: 13px;
+  color: var(--c-muted);
+  letter-spacing: 0.04em;
 }
 .auth {
   display: flex;
   align-items: center;
   gap: 8px;
 }
+.auth .el-button {
+  margin: 0;
+}
 .username {
   font-size: 14px;
   margin-right: 4px;
+  color: var(--c-ink);
+  font-weight: 600;
 }
 .main {
   display: grid;
-  grid-template-columns: 210px minmax(0, 1fr) minmax(380px, 33%);
+  grid-template-columns: 228px minmax(0, 1fr) minmax(400px, 34%);
   min-height: 0;
   min-width: 0;
 }
@@ -311,10 +346,10 @@ onMounted(async () => {
 }
 .col-left {
   border-right: 1px solid var(--c-border);
-  background: #fff;
+  background: var(--c-sunken);
 }
 .col-right {
   border-left: 1px solid var(--c-border);
-  background: #fff;
+  background: var(--c-surface);
 }
 </style>

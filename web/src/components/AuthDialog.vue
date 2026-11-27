@@ -36,7 +36,7 @@ async function submit() {
 </script>
 
 <template>
-  <el-dialog v-model="show" width="380px" :close-on-click-modal="false" append-to-body>
+  <el-dialog v-model="show" width="400px" :close-on-click-modal="false" append-to-body class="auth-dialog">
     <el-tabs v-model="active" stretch>
       <el-tab-pane label="登录" name="login" />
       <el-tab-pane label="注册" name="register" />
@@ -67,8 +67,24 @@ async function submit() {
 
 <style scoped>
 .tip {
-  font-size: 12px;
-  color: #909399;
+  font-size: 12.5px;
+  color: var(--c-muted);
   padding-left: 64px;
+}
+</style>
+
+<style>
+.auth-dialog {
+  border-top: 3px solid var(--c-ink);
+  border-radius: 4px;
+}
+.auth-dialog .el-dialog__body {
+  padding-top: 0;
+}
+.auth-dialog .el-tabs__item {
+  font-size: 15px;
+}
+.auth-dialog .el-tabs__header {
+  margin-bottom: 20px;
 }
 </style>

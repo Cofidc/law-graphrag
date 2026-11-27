@@ -15,13 +15,18 @@ const el = ref(null)
 let chart = null
 let observer = null
 
+// 颜色与 style.css 中的角色色变量保持一致
 const CATS = [
-  { key: 'seed', name: '种子', color: '#2f6fde' },
-  { key: 'hybrid', name: '混合命中', color: '#2aa876' },
-  { key: 'expanded', name: '图扩展拉入', color: '#e8872b' },
-  { key: 'demoted', name: '新法取代降位', color: '#9aa0a6' },
-  { key: 'bridge', name: '桥接节点', color: '#8b5cf6' },
+  { key: 'seed', name: '种子', color: '#1f4e8c' },
+  { key: 'hybrid', name: '混合命中', color: '#2f7d62' },
+  { key: 'expanded', name: '图扩展拉入', color: '#b86e12' },
+  { key: 'demoted', name: '新法取代降位', color: '#98a2b0' },
+  { key: 'bridge', name: '桥接节点', color: '#6a55a3' },
 ]
+const INK = '#26313f'
+const MUTED = '#5e6b7d'
+const SEAL = '#a8322d'
+const FONT = "'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', sans-serif"
 const CAT_INDEX = Object.fromEntries(CATS.map((c, i) => [c.key, i]))
 const KIND_LABEL = { Concept: '概念', Situation: '情形', Consequence: '后果', Procedure: '程序' }
 
@@ -32,8 +37,8 @@ function shortCite(name) {
 }
 
 // 确定性分层：左列种子，中列桥接节点（NEXT_STEP 第二个桥接再右移），右列其余证据
-const MARGIN = { top: 40, bottom: 40, left: 64, right: 64 }
-const ROW = 66
+const MARGIN = { top: 40, bottom: 40, left: 76, right: 76 }
+const ROW = 70
 const isArticle = (n) => n.kind === 'article'
 const isSeed = (n) => n.hybrid_rank == null ? n.role === 'seed' : n.hybrid_rank <= 5
 
@@ -139,13 +144,18 @@ function option() {
       category: cat,
       symbol: article ? 'circle' : 'diamond',
       symbolSize: article ? (isSeed(n) ? 22 : 18) : 16,
+      itemStyle: { borderColor: '#fff', borderWidth: 2 },
       raw: n,
       label: {
         show: true,
         position: 'bottom',
-        fontSize: 10,
-        lineHeight: 12,
-        color: n.role === 'demoted' ? '#909399' : '#303133',
+        distance: 4,
+        // 左右两列的标签略向外侧偏移，给同列弧线让出位置
+        offset: article ? [p.x === 0 ? -12 : p.x >= width ? 12 : 0, 0] : [0, 0],
+        fontSize: 11,
+        lineHeight: 13,
+        fontFamily: FONT,
+        color: n.role === 'demoted' ? '#8a95a5' : article ? INK : CATS[CAT_INDEX.bridge].color,
         formatter: article ? `[${n.n ?? '?'}] ${shortCite(n.name)}` : n.name,
       },
     }
@@ -161,19 +171,22 @@ function option() {
       const target = pos.get(e.target)
       const sameCol = source.x === target.x
       const across = Math.abs(source.x - target.x) === width
+      // 同列边向列间弯出；跨过中间节点时弯得更大，避开中间节点的标签
+      const span = Math.abs(target.y - source.y)
+      const bend = Math.min(width - 40, (span > ROW * 1.5 ? 185 : 100) + Math.min(k, 3) * 18)
       const curveness = sameCol
         ? Math.sign(target.y - source.y) * (source.x <= width / 2 ? 1 : -1)
-          * (e.style === 'supersedes' ? 108 : 56 + Math.min(k, 3) * 16)
-          / Math.max(1, Math.abs(target.y - source.y))
+          * (e.style === 'supersedes' ? Math.max(120, bend) : bend)
+          / Math.max(1, span)
         : across && e.style !== 'path'
           ? crossColumnCurve(source, target, bridgePositions, k, (maxCount - 1) * ROW)
           : k * 0.16
       const style =
         e.style === 'supersedes'
-          ? { color: '#e03131', width: 3, type: 'solid' }
+          ? { color: SEAL, width: 2.6, type: 'solid' }
           : e.style === 'path'
-            ? { color: '#555b66', width: 1.6, type: 'solid' }
-            : { color: '#a3a9b3', width: 1.2, type: 'dashed' }
+            ? { color: '#4a5668', width: 1.6, type: 'solid' }
+            : { color: '#a3adbb', width: 1.2, type: 'dashed' }
       return {
         source: e.source,
         target: e.target,
@@ -182,10 +195,12 @@ function option() {
         label: {
           show: e.style !== 'direct',
           formatter: e.label || e.relation,
-          fontSize: 10,
-          color: e.style === 'supersedes' ? '#e03131' : '#606266',
-          backgroundColor: 'rgba(255,255,255,0.85)',
-          padding: [1, 2],
+          fontSize: 11,
+          fontFamily: FONT,
+          color: e.style === 'supersedes' ? SEAL : MUTED,
+          backgroundColor: 'rgba(255,255,255,0.9)',
+          padding: [1, 3],
+          borderRadius: 2,
         },
       }
     })
@@ -197,18 +212,21 @@ function option() {
       left: 'center',
       itemWidth: 10,
       itemHeight: 10,
-      textStyle: { fontSize: 11 },
+      itemGap: 14,
+      textStyle: { fontSize: 12, color: INK, fontFamily: FONT },
       data: CATS.map((c) => c.name),
       selectedMode: false,
     },
     tooltip: {
       confine: true,
+      borderColor: '#d8dee7',
+      textStyle: { fontSize: 12, color: INK, fontFamily: FONT },
       formatter(p) {
         if (p.dataType === 'node') {
           const n = p.data.raw
           if (n.kind === 'article') {
             const rank = n.hybrid_rank != null ? `<br/>混合检索第 ${n.hybrid_rank} 名` : ''
-            return `[${n.n ?? '?'}] ${n.name}<br/>${ROLE_LABEL[n.role] || ''}${rank}<br/><span style="color:#999">点击查看原文</span>`
+            return `[${n.n ?? '?'}] ${n.name}<br/>${ROLE_LABEL[n.role] || ''}${rank}<br/><span style="color:#8a95a5">点击查看原文</span>`
           }
           return `${KIND_LABEL[n.kind] || n.kind}：${n.name}`
         }
@@ -280,8 +298,9 @@ onBeforeUnmount(() => {
 <style scoped>
 .subgraph {
   border: 1px solid var(--c-border);
-  border-radius: 6px;
-  padding: 6px 4px 8px;
+  border-radius: 4px;
+  padding: 10px 4px 10px;
+  background: var(--c-surface);
 }
 .chart {
   width: 100%;
@@ -289,28 +308,30 @@ onBeforeUnmount(() => {
 .line-legend {
   display: flex;
   flex-wrap: wrap;
-  gap: 4px 14px;
-  padding: 4px 10px 0;
+  gap: 4px 16px;
+  margin: 4px 10px 0;
+  padding-top: 8px;
+  border-top: 1px solid var(--c-rule);
   font-size: 12px;
-  color: #606266;
+  color: var(--c-text);
 }
 .line {
   display: inline-block;
   width: 26px;
-  margin-right: 4px;
+  margin-right: 5px;
   vertical-align: middle;
 }
 .line.path {
-  border-top: 2px solid #555b66;
+  border-top: 2px solid #4a5668;
 }
 .line.direct {
-  border-top: 2px dashed #a3a9b3;
+  border-top: 2px dashed #a3adbb;
 }
 .line.supersedes {
-  border-top: 3px solid #e03131;
+  border-top: 3px solid var(--c-seal);
 }
 .tip {
   flex-basis: 100%;
-  color: #909399;
+  color: var(--c-muted);
 }
 </style>

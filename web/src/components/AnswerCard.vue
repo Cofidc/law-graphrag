@@ -74,12 +74,14 @@ function sec(v) {
 
         <div v-if="turn.status === 'aborted'" class="muted">已中断。</div>
 
-        <div class="disclaimer">⚠ 本回答仅供参考，不构成法律意见</div>
+        <div class="foot">
+          <div class="disclaimer">⚠ 本回答仅供参考，不构成法律意见</div>
 
-        <div v-if="turn.done" class="stats">
-          首句 {{ sec(turn.done.first_sentence_seconds) }} · 总 {{ sec(turn.done.total_seconds) }} ·
-          {{ turn.done.cache_hit === true ? '缓存命中' : turn.done.cache_hit === false ? '实时生成' : '缓存未知' }}
-          <template v-if="turn.done.regenerated"> · 已重新生成一次</template>
+          <div v-if="turn.done" class="stats">
+            首句 {{ sec(turn.done.first_sentence_seconds) }} · 总 {{ sec(turn.done.total_seconds) }} ·
+            {{ turn.done.cache_hit === true ? '缓存命中' : turn.done.cache_hit === false ? '实时生成' : '缓存未知' }}
+            <template v-if="turn.done.regenerated"> · 已重新生成一次</template>
+          </div>
         </div>
       </div>
     </div>
@@ -88,74 +90,96 @@ function sec(v) {
 
 <style scoped>
 .card {
-  background: #fff;
+  background: var(--c-surface);
   border: 1px solid var(--c-border);
-  border-radius: 8px;
-  padding: 14px 16px;
-  margin-bottom: 14px;
+  border-left: 3px solid var(--c-border);
+  border-radius: 4px;
+  padding: 20px 24px 16px 21px;
+  margin-bottom: 16px;
   cursor: default;
   transition: border-color 0.2s;
 }
 .card.active {
-  border-color: var(--el-color-primary-light-5);
-  box-shadow: 0 1px 6px rgba(64, 158, 255, 0.12);
+  border-left-color: var(--c-primary);
 }
 .q,
 .a {
   display: flex;
-  gap: 10px;
+  gap: 14px;
   align-items: flex-start;
   min-width: 0;
 }
 .q {
-  margin-bottom: 12px;
+  padding-bottom: 14px;
+  margin-bottom: 14px;
+  border-bottom: 1px dashed var(--c-border);
   font-weight: 600;
+  color: var(--c-ink);
 }
 .q .text {
   flex: 1;
   min-width: 0;
   word-break: break-all;
-  line-height: 24px;
+  font-size: 16px;
+  line-height: 28px;
+}
+.q :deep(.el-tag) {
+  margin-top: 3px;
 }
 .who {
   flex: none;
-  width: 24px;
-  height: 24px;
-  line-height: 24px;
-  border-radius: 50%;
-  text-align: center;
-  font-size: 13px;
-  color: #fff;
-  background: #909399;
+  width: 28px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+  border: 1.5px solid var(--c-ink);
+  border-radius: 3px;
+  font-family: var(--font-serif);
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--c-ink);
+  background: var(--c-surface);
 }
 .who.ans {
-  background: #1f3a5f;
+  background: var(--c-ink);
+  color: #fff;
 }
 .body {
   flex: 1;
   min-width: 0;
 }
 .answer {
-  line-height: 1.9;
-  font-size: 15px;
+  font-family: var(--font-serif);
+  font-size: 16.5px;
+  line-height: 2;
+  color: var(--c-text);
   word-break: break-all;
+  margin-top: -2px;
+}
+.answer :deep(.cite-link) {
+  font-family: var(--font-sans);
+  font-size: 0.86em;
+  color: var(--c-primary);
+  padding: 0 1px;
 }
 .answer.refusal {
-  background: #fdf6e3;
-  border: 1px solid #f3d19e;
-  border-radius: 6px;
-  padding: 10px 14px;
+  margin-top: 0;
+  background: var(--c-amber-soft);
+  border: 1px solid var(--c-amber-line);
+  border-left: 3px solid var(--c-expanded);
+  border-radius: 4px;
+  padding: 10px 16px;
 }
 .block {
-  margin-bottom: 8px;
+  margin-bottom: 10px;
 }
 .muted {
-  color: #909399;
+  color: var(--c-muted);
   font-size: 14px;
-  line-height: 24px;
+  line-height: 28px;
 }
 .cursor {
-  color: var(--el-color-primary);
+  color: var(--c-primary);
   animation: blink 1s steps(1) infinite;
 }
 @keyframes blink {
@@ -165,27 +189,41 @@ function sec(v) {
 }
 .refs {
   margin-top: 8px;
+  padding-top: 6px;
+  border-top: 1px dashed var(--c-amber-line);
+  font-family: var(--font-sans);
   font-size: 13px;
-  line-height: 1.8;
+  line-height: 1.9;
 }
 .refs.plain {
   margin-top: 4px;
+  padding-top: 0;
+  border-top: 0;
 }
 .refs-title {
-  color: #8a6d3b;
+  color: var(--c-amber);
+  font-weight: 600;
 }
 .ref {
   display: inline-block;
-  margin-right: 12px;
+  margin-right: 14px;
+}
+.foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 16px;
+  margin-top: 14px;
+  padding-top: 10px;
+  border-top: 1px solid var(--c-rule);
+  font-size: 12.5px;
 }
 .disclaimer {
-  margin-top: 10px;
-  font-size: 12px;
-  color: #b88230;
+  color: var(--c-amber);
 }
 .stats {
-  margin-top: 4px;
-  font-size: 12px;
-  color: #909399;
+  color: var(--c-muted);
+  font-variant-numeric: tabular-nums;
 }
 </style>

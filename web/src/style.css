@@ -1,13 +1,62 @@
+/*
+ * 视觉方向：法规汇编 / 笔录。纸白底、墨蓝正文，朱红只用于印章标记和“新法取代”。
+ * 界面文字用无衬线，回答正文与法条原文用衬线（宋体系），便于投影阅读。
+ */
 :root {
-  --c-seed: #2f6fde;
-  --c-hybrid: #2aa876;
-  --c-expanded: #e8872b;
-  --c-demoted: #9aa0a6;
-  --c-bridge: #8b5cf6;
-  --c-border: #e4e7ed;
-  --c-bg: #f5f7fa;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif;
-  color: #303133;
+  /* 基础色 */
+  --c-ink: #1b2b44;
+  --c-text: #26313f;
+  --c-muted: #5e6b7d;
+  --c-faint: #8a95a5;
+  --c-paper: #eef1f5;
+  --c-surface: #ffffff;
+  --c-sunken: #f6f8fa;
+  --c-border: #d8dee7;
+  --c-rule: #e6eaf0;
+  --c-primary: #1f4e8c;
+  --c-primary-soft: #e8eef7;
+  --c-seal: #a8322d;
+  --c-seal-soft: #fbeeed;
+  --c-amber: #9a5b0c;
+  --c-amber-soft: #fdf5e4;
+  --c-amber-line: #ecd2a2;
+
+  /* 证据角色（证据列表与子图共用） */
+  --c-seed: #1f4e8c;
+  --c-hybrid: #2f7d62;
+  --c-expanded: #b86e12;
+  --c-demoted: #98a2b0;
+  --c-bridge: #6a55a3;
+
+  --font-sans: 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', 'Hiragino Sans GB', -apple-system, 'Segoe UI', sans-serif;
+  --font-serif: 'Noto Serif SC', 'Source Han Serif SC', 'Songti SC', 'STSong', 'SimSun', serif;
+
+  /* Element Plus 主题色 */
+  --el-color-primary: #1f4e8c;
+  --el-color-primary-light-3: #6283af;
+  --el-color-primary-light-5: #8fa7c6;
+  --el-color-primary-light-7: #bccadd;
+  --el-color-primary-light-8: #d2dce8;
+  --el-color-primary-light-9: #e8eef7;
+  --el-color-primary-dark-2: #193e70;
+  --el-color-danger: #a8322d;
+  --el-color-danger-light-3: #c2706c;
+  --el-color-danger-light-5: #d39996;
+  --el-color-danger-light-7: #e5c2c0;
+  --el-color-danger-light-8: #eed6d5;
+  --el-color-danger-light-9: #f6eaea;
+  --el-color-danger-dark-2: #862824;
+  --el-text-color-primary: #26313f;
+  --el-text-color-regular: #3d4a5c;
+  --el-border-color: #d0d7e1;
+  --el-border-color-light: #d8dee7;
+  --el-border-color-lighter: #e6eaf0;
+  --el-border-radius-base: 4px;
+  --el-font-family: var(--font-sans);
+
+  font-family: var(--font-sans);
+  color: var(--c-text);
+  -webkit-font-smoothing: antialiased;
 }
 html,
 body,
@@ -15,16 +64,30 @@ body,
   height: 100%;
   margin: 0;
   overflow: hidden;
+  background: var(--c-paper);
 }
 * {
   box-sizing: border-box;
 }
+:focus-visible {
+  outline: 2px solid var(--c-primary);
+  outline-offset: 2px;
+}
 .cite-link {
-  color: var(--el-color-primary);
+  color: var(--c-primary);
   cursor: pointer;
   font-weight: 600;
   padding: 0 1px;
 }
 .cite-link:hover {
   text-decoration: underline;
+  text-underline-offset: 3px;
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
 }

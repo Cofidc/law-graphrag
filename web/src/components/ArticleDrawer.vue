@@ -48,7 +48,13 @@ function go(id) {
 </script>
 
 <template>
-  <el-drawer v-model="visible" :title="article?.cite || '法条原文'" size="460px" direction="rtl">
+  <el-drawer
+    v-model="visible"
+    :title="article?.cite || '法条原文'"
+    size="480px"
+    direction="rtl"
+    class="article-drawer"
+  >
     <div v-loading="loading" class="drawer-body">
       <el-alert v-if="error" type="error" :closable="false" :title="`加载失败：${error}`" />
       <template v-if="article">
@@ -87,51 +93,81 @@ function go(id) {
   min-height: 120px;
 }
 .meta {
-  color: #606266;
+  color: var(--c-muted);
   font-size: 13px;
-  margin-bottom: 12px;
+  line-height: 1.6;
+  margin-bottom: 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--c-rule);
 }
 .chapter {
-  color: #909399;
+  color: var(--c-faint);
   margin-top: 2px;
 }
 .rel {
   font-size: 13px;
-  margin-bottom: 8px;
-  padding: 6px 10px;
-  background: #f4f4f5;
-  border-radius: 4px;
+  line-height: 1.7;
+  margin-bottom: 10px;
+  padding: 7px 12px;
+  background: var(--c-sunken);
+  border-left: 3px solid var(--c-border);
+  border-radius: 3px;
 }
 .rel.warn {
-  background: #fef0f0;
-  color: #c45656;
+  background: var(--c-seal-soft);
+  border-left-color: var(--c-seal);
+  color: var(--c-seal);
 }
 .rel .cite-link {
   margin-right: 8px;
 }
 .para {
-  margin-bottom: 14px;
-  line-height: 1.8;
-  font-size: 14px;
+  margin-bottom: 18px;
+  font-family: var(--font-serif);
+  font-size: 16px;
+  line-height: 1.95;
+  color: var(--c-text);
 }
 .para p {
   margin: 2px 0;
+  text-indent: 2em;
 }
 .para-head {
+  font-family: var(--font-sans);
   font-size: 12px;
-  color: #909399;
+  color: var(--c-faint);
   display: flex;
   gap: 6px;
   align-items: center;
+  margin-bottom: 2px;
 }
-.item {
-  padding-left: 1em;
+.para p.item {
+  text-indent: 0;
+  padding-left: 2em;
 }
 .para.invalid {
-  color: #b1b3b8;
+  color: #a7afbb;
 }
 .para.invalid p {
   text-decoration: line-through;
-  text-decoration-color: #d4d7de;
+  text-decoration-color: #c9cfd8;
+}
+</style>
+
+<style>
+.article-drawer .el-drawer__header {
+  margin-bottom: 0;
+  padding: 18px 24px 14px;
+  border-bottom: 3px solid var(--c-ink);
+  color: var(--c-ink);
+}
+.article-drawer .el-drawer__title {
+  font-family: var(--font-serif);
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+.article-drawer .el-drawer__body {
+  padding: 16px 24px 24px;
 }
 </style>

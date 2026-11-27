@@ -51,38 +51,44 @@ const groups = computed(() => {
 .example-groups {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 16px 14px;
+  gap: 20px 16px;
 }
 .example-group {
   display: grid;
   align-content: start;
-  gap: 6px;
+  gap: 8px;
   min-width: 0;
 }
 h3 {
-  margin: 0 0 2px;
+  margin: 0;
+  padding-left: 8px;
+  border-left: 3px solid var(--c-ink);
   font-size: 13px;
-  color: #465b73;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--c-ink);
 }
 .example-card {
   width: 100%;
-  min-height: 36px;
-  padding: 7px 10px;
-  border: 1px solid #d7e1ed;
-  border-radius: 6px;
-  background: #fff;
-  color: #264566;
+  min-height: 40px;
+  padding: 8px 12px;
+  border: 1px solid var(--c-border);
+  border-radius: 4px;
+  background: var(--c-surface);
+  color: var(--c-text);
   text-align: left;
   font: inherit;
   font-size: 14px;
   line-height: 1.5;
   cursor: pointer;
   overflow-wrap: anywhere;
+  transition: border-color 0.15s, background-color 0.15s, color 0.15s;
 }
 .example-card:hover,
 .example-card:focus-visible {
-  border-color: #7fa5d2;
-  background: #edf5ff;
+  border-color: var(--c-primary);
+  background: var(--c-primary-soft);
+  color: var(--c-primary);
 }
 .limitation {
   grid-column: 1 / -1;
@@ -90,17 +96,21 @@ h3 {
 }
 .limitation h3 {
   grid-column: 1 / -1;
-  color: #8a571a;
+  border-left-color: var(--c-expanded);
+  color: var(--c-amber);
 }
 .limitation .example-card {
-  background: #fff8eb;
-  border-color: #efdbb8;
-  color: #815319;
+  background: var(--c-amber-soft);
+  border-color: var(--c-amber-line);
+  border-style: dashed;
+  color: var(--c-amber);
 }
 .limitation .example-card:hover,
 .limitation .example-card:focus-visible {
-  background: #ffefd0;
-  border-color: #c89550;
+  background: #faeccc;
+  border-color: var(--c-expanded);
+  border-style: solid;
+  color: #7a4708;
 }
 .example-tooltip {
   max-width: min(400px, calc(100vw - 40px));
@@ -109,6 +119,6 @@ h3 {
 }
 .limitation-note {
   margin-top: 6px;
-  color: #ffdb9d;
+  color: #ffd98f;
 }
 </style>

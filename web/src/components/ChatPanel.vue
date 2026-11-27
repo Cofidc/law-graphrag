@@ -58,45 +58,49 @@ watch(
   <section class="chat">
     <div ref="scroller" class="turns" :class="{ 'empty-turns': !turns.length }">
       <section v-if="!turns.length" class="welcome">
-        <p>基于 8 部劳动法规、537 条法条的知识图谱问答，回答附法条引用。</p>
+        <p class="lede"><span>基于 8 部劳动法规、537 条法条的知识图谱问答，</span><span>回答附法条引用。</span></p>
         <ExampleGroups v-if="examples.length" :examples="examples" @select="submit" />
       </section>
-      <AnswerCard
-        v-for="(t, i) in turns"
-        :key="i"
-        :turn="t"
-        :active="i === activeIndex"
-        @click="emit('select', i)"
-        @cite="emit('cite', $event)"
-      />
+      <div v-else class="turns-inner">
+        <AnswerCard
+          v-for="(t, i) in turns"
+          :key="i"
+          :turn="t"
+          :active="i === activeIndex"
+          @click="emit('select', i)"
+          @cite="emit('cite', $event)"
+        />
+      </div>
     </div>
     <div class="composer">
-      <el-popover
-        v-if="turns.length && examples.length"
-        v-model:visible="examplesVisible"
-        trigger="click"
-        placement="top-start"
-        :width="460"
-        :disabled="busy"
-      >
-        <template #reference>
-          <el-button :disabled="busy" :aria-expanded="examplesVisible">示例题</el-button>
-        </template>
-        <ExampleGroups :examples="examples" @select="submit" />
-      </el-popover>
-      <el-input
-        ref="inputBox"
-        v-model="input"
-        type="textarea"
-        :autosize="{ minRows: 2, maxRows: 4 }"
-        resize="none"
-        maxlength="500"
-        placeholder="请输入问题，Enter 提问，Shift+Enter 换行"
-        @keydown="onKey"
-      />
-      <div class="actions">
-        <el-button v-if="busy" type="danger" plain @click="emit('stop')">停止</el-button>
-        <el-button type="primary" :disabled="!input.trim()" @click="submit()">提问</el-button>
+      <div class="composer-inner">
+        <el-popover
+          v-if="turns.length && examples.length"
+          v-model:visible="examplesVisible"
+          trigger="click"
+          placement="top-start"
+          :width="520"
+          :disabled="busy"
+        >
+          <template #reference>
+            <el-button :disabled="busy" :aria-expanded="examplesVisible">示例题</el-button>
+          </template>
+          <ExampleGroups :examples="examples" @select="submit" />
+        </el-popover>
+        <el-input
+          ref="inputBox"
+          v-model="input"
+          type="textarea"
+          :autosize="{ minRows: 2, maxRows: 4 }"
+          resize="none"
+          maxlength="500"
+          placeholder="请输入问题，Enter 提问，Shift+Enter 换行"
+          @keydown="onKey"
+        />
+        <div class="actions">
+          <el-button v-if="busy" type="danger" plain @click="emit('stop')">停止</el-button>
+          <el-button type="primary" :disabled="!input.trim()" @click="submit()">提问</el-button>
+        </div>
       </div>
     </div>
   </section>
@@ -106,37 +110,64 @@ watch(
 .chat {
   display: flex;
   flex-direction: column;
+  background: var(--c-paper);
 }
 .turns {
   flex: 1;
   overflow-y: auto;
   overflow-x: hidden;
-  padding: 16px;
+  padding: 24px 28px 8px;
+}
+.turns-inner {
+  max-width: 880px;
+  margin: 0 auto;
 }
 .empty-turns {
   display: flex;
   flex-direction: column;
-  padding: 24px;
+  padding: 32px 28px;
 }
 .welcome {
   width: 100%;
-  max-width: 580px;
+  max-width: 640px;
   margin: auto;
 }
-.welcome p {
-  margin: 0 0 24px;
-  font-size: 16px;
-  line-height: 1.6;
-  color: #1f3a5f;
+.lede {
+  margin: 0 0 32px;
+  padding-bottom: 22px;
+  border-bottom: 1px solid var(--c-border);
+  font-family: var(--font-serif);
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1.7;
+  color: var(--c-ink);
   text-align: center;
 }
+.lede span {
+  display: inline-block;
+}
 .composer {
+  padding: 12px 28px 16px;
+  border-top: 1px solid var(--c-border);
+  background: var(--c-surface);
+}
+.composer-inner {
   display: flex;
   gap: 10px;
   align-items: flex-end;
-  padding: 10px 16px 14px;
-  border-top: 1px solid var(--c-border);
-  background: #fff;
+  max-width: 880px;
+  margin: 0 auto;
+}
+.composer :deep(.el-textarea__inner) {
+  font-size: 15px;
+  line-height: 1.6;
+  padding: 8px 12px;
+}
+.composer > .composer-inner > .el-button,
+.actions .el-button {
+  height: 40px;
+  padding: 0 18px;
+  font-size: 15px;
 }
 .actions {
   display: flex;
