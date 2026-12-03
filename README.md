@@ -135,7 +135,7 @@ $env:PYTHONUTF8 = "1"
 | [`scripts/`](scripts/) | 建图、评测与服务启动脚本（[`serve.py`](scripts/serve.py)、[`serve.ps1`](scripts/serve.ps1)） |
 | [`web/`](web/) | Vue3 + Element Plus + ECharts 前端工程 |
 | [`tests/`](tests/) | 自动化测试（pytest，共 111 项） |
-| [`docs/`](docs/) | 各阶段设计与评测报告，总入口见 [`docs/交接文档.md`](docs/交接文档.md) |
+| [`docs/`](docs/) | 各阶段设计与评测报告 |
 | [`data/`](data/) | 法规原文、结构化法条、知识图谱、测试集与评测输出 |
 
 ## 声明
